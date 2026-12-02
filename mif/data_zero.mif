@@ -1,0 +1,10 @@
+-- Khoi tao bo nho du lieu = 0 (dung cho RAM: 1-PORT 32 bit x 256 tu)
+WIDTH=32;
+DEPTH=256;
+
+ADDRESS_RADIX=HEX;
+DATA_RADIX=HEX;
+
+CONTENT BEGIN
+	[00..FF]  :   00000000;
+END;
