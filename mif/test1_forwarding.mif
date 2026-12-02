@@ -1,0 +1,27 @@
+-- Chuong trinh kiem thu: test1_forwarding (16 lenh)
+-- Dung cho ROM: 1-PORT 32 bit x 256 tu
+WIDTH=32;
+DEPTH=256;
+
+ADDRESS_RADIX=HEX;
+DATA_RADIX=HEX;
+
+CONTENT BEGIN
+	00  :   20080005;   -- addi $t0, $zero, 5
+	01  :   20090003;   -- addi $t1, $zero, 3
+	02  :   01095020;   -- add $t2, $t0, $t1
+	03  :   01495822;   -- sub $t3, $t2, $t1
+	04  :   014B6024;   -- and $t4, $t2, $t3
+	05  :   014B6825;   -- or $t5, $t2, $t3
+	06  :   0128702A;   -- slt $t6, $t1, $t0
+	07  :   01AC782A;   -- slt $t7, $t5, $t4
+	08  :   01298020;   -- add $s0, $t1, $t1
+	09  :   02098020;   -- add $s0, $s0, $t1
+	0A  :   02098020;   -- add $s0, $s0, $t1
+	0B  :   02008822;   -- sub $s1, $s0, $zero
+	0C  :   20000007;   -- addi $zero, $zero, 7
+	0D  :   00009020;   -- add $s2, $zero, $zero
+	0E  :   2013FFFF;   -- addi $s3, $zero, -1
+	0F  :   0260A02A;   -- slt $s4, $s3, $zero
+	[10..FF]  :   00000000;
+END;
