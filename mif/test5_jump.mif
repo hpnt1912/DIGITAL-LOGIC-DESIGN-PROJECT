@@ -1,0 +1,18 @@
+-- Chuong trinh kiem thu: test5_jump (7 lenh)
+-- Dung cho ROM: 1-PORT 32 bit x 256 tu
+WIDTH=32;
+DEPTH=256;
+
+ADDRESS_RADIX=HEX;
+DATA_RADIX=HEX;
+
+CONTENT BEGIN
+	00  :   20080001;   -- addi $t0, $zero, 1
+	01  :   08000003;   -- j target
+	02  :   20080063;   -- addi $t0, $zero, 99
+	03  :   21090001;   -- addi $t1, $t0, 1
+	04  :   08000006;   -- j end
+	05  :   20090063;   -- addi $t1, $zero, 99
+	06  :   01285020;   -- add $t2, $t1, $t0
+	[07..FF]  :   00000000;
+END;

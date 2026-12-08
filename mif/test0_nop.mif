@@ -1,0 +1,19 @@
+-- Chuong trinh kiem thu: test0_nop (8 lenh)
+-- Dung cho ROM: 1-PORT 32 bit x 256 tu
+WIDTH=32;
+DEPTH=256;
+
+ADDRESS_RADIX=HEX;
+DATA_RADIX=HEX;
+
+CONTENT BEGIN
+	00  :   20080005;   -- addi $t0, $zero, 5
+	01  :   20090003;   -- addi $t1, $zero, 3
+	02  :   00000000;   -- nop
+	03  :   00000000;   -- nop
+	04  :   01095020;   -- add $t2, $t0, $t1
+	05  :   00000000;   -- nop
+	06  :   00000000;   -- nop
+	07  :   01495822;   -- sub $t3, $t2, $t1
+	[08..FF]  :   00000000;
+END;
