@@ -1,4 +1,3 @@
-/* Simulator = Quartus II Simulator */
 /*
 WARNING: Do NOT edit the input and output ports in this file in a text
 editor if you plan to continue editing the block that represents it in
@@ -40,7 +39,7 @@ SIGNAL("a[31]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[30]")
@@ -50,7 +49,7 @@ SIGNAL("a[30]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[29]")
@@ -60,7 +59,7 @@ SIGNAL("a[29]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[28]")
@@ -70,7 +69,7 @@ SIGNAL("a[28]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[27]")
@@ -80,7 +79,7 @@ SIGNAL("a[27]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[26]")
@@ -90,7 +89,7 @@ SIGNAL("a[26]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[25]")
@@ -100,7 +99,7 @@ SIGNAL("a[25]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[24]")
@@ -110,7 +109,7 @@ SIGNAL("a[24]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[23]")
@@ -120,7 +119,7 @@ SIGNAL("a[23]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[22]")
@@ -130,7 +129,7 @@ SIGNAL("a[22]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[21]")
@@ -140,7 +139,7 @@ SIGNAL("a[21]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[20]")
@@ -150,7 +149,7 @@ SIGNAL("a[20]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[19]")
@@ -160,7 +159,7 @@ SIGNAL("a[19]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[18]")
@@ -170,7 +169,7 @@ SIGNAL("a[18]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[17]")
@@ -180,7 +179,7 @@ SIGNAL("a[17]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[16]")
@@ -190,7 +189,7 @@ SIGNAL("a[16]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[15]")
@@ -200,7 +199,7 @@ SIGNAL("a[15]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[14]")
@@ -210,7 +209,7 @@ SIGNAL("a[14]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[13]")
@@ -220,7 +219,7 @@ SIGNAL("a[13]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[12]")
@@ -230,7 +229,7 @@ SIGNAL("a[12]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[11]")
@@ -240,7 +239,7 @@ SIGNAL("a[11]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[10]")
@@ -250,7 +249,7 @@ SIGNAL("a[10]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[9]")
@@ -260,7 +259,7 @@ SIGNAL("a[9]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[8]")
@@ -270,7 +269,7 @@ SIGNAL("a[8]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[7]")
@@ -280,7 +279,7 @@ SIGNAL("a[7]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[6]")
@@ -290,7 +289,7 @@ SIGNAL("a[6]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[5]")
@@ -300,7 +299,7 @@ SIGNAL("a[5]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[4]")
@@ -310,7 +309,7 @@ SIGNAL("a[4]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[3]")
@@ -320,7 +319,7 @@ SIGNAL("a[3]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[2]")
@@ -330,7 +329,7 @@ SIGNAL("a[2]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[1]")
@@ -340,7 +339,7 @@ SIGNAL("a[1]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("a[0]")
@@ -350,7 +349,7 @@ SIGNAL("a[0]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = INPUT;
-	PARENT = "a";
+	PARENT = "";
 }
 
 SIGNAL("y[31]")
@@ -360,7 +359,7 @@ SIGNAL("y[31]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[30]")
@@ -370,7 +369,7 @@ SIGNAL("y[30]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[29]")
@@ -380,7 +379,7 @@ SIGNAL("y[29]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[28]")
@@ -390,7 +389,7 @@ SIGNAL("y[28]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[27]")
@@ -400,7 +399,7 @@ SIGNAL("y[27]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[26]")
@@ -410,7 +409,7 @@ SIGNAL("y[26]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[25]")
@@ -420,7 +419,7 @@ SIGNAL("y[25]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[24]")
@@ -430,7 +429,7 @@ SIGNAL("y[24]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[23]")
@@ -440,7 +439,7 @@ SIGNAL("y[23]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[22]")
@@ -450,7 +449,7 @@ SIGNAL("y[22]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[21]")
@@ -460,7 +459,7 @@ SIGNAL("y[21]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[20]")
@@ -470,7 +469,7 @@ SIGNAL("y[20]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[19]")
@@ -480,7 +479,7 @@ SIGNAL("y[19]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[18]")
@@ -490,7 +489,7 @@ SIGNAL("y[18]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[17]")
@@ -500,7 +499,7 @@ SIGNAL("y[17]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[16]")
@@ -510,7 +509,7 @@ SIGNAL("y[16]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[15]")
@@ -520,7 +519,7 @@ SIGNAL("y[15]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[14]")
@@ -530,7 +529,7 @@ SIGNAL("y[14]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[13]")
@@ -540,7 +539,7 @@ SIGNAL("y[13]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[12]")
@@ -550,7 +549,7 @@ SIGNAL("y[12]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[11]")
@@ -560,7 +559,7 @@ SIGNAL("y[11]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[10]")
@@ -570,7 +569,7 @@ SIGNAL("y[10]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[9]")
@@ -580,7 +579,7 @@ SIGNAL("y[9]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[8]")
@@ -590,7 +589,7 @@ SIGNAL("y[8]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[7]")
@@ -600,7 +599,7 @@ SIGNAL("y[7]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[6]")
@@ -610,7 +609,7 @@ SIGNAL("y[6]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[5]")
@@ -620,7 +619,7 @@ SIGNAL("y[5]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[4]")
@@ -630,7 +629,7 @@ SIGNAL("y[4]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[3]")
@@ -640,7 +639,7 @@ SIGNAL("y[3]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[2]")
@@ -650,7 +649,7 @@ SIGNAL("y[2]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[1]")
@@ -660,7 +659,7 @@ SIGNAL("y[1]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 SIGNAL("y[0]")
@@ -670,7 +669,7 @@ SIGNAL("y[0]")
 	WIDTH = 1;
 	LSB_INDEX = -1;
 	DIRECTION = OUTPUT;
-	PARENT = "y";
+	PARENT = "";
 }
 
 GROUP("a")
@@ -864,8 +863,8 @@ TRANSITION_LIST("a[15]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 20.0;
-		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 30.0;
+		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 960.0;
 	}
 }
@@ -875,8 +874,8 @@ TRANSITION_LIST("a[14]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 20.0;
-		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 30.0;
+		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 960.0;
 	}
 }
@@ -886,8 +885,8 @@ TRANSITION_LIST("a[13]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 20.0;
-		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 30.0;
+		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 960.0;
 	}
 }
@@ -897,8 +896,8 @@ TRANSITION_LIST("a[12]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 20.0;
-		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 30.0;
+		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 960.0;
 	}
 }
@@ -908,8 +907,8 @@ TRANSITION_LIST("a[11]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 20.0;
-		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 30.0;
+		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 960.0;
 	}
 }
@@ -919,8 +918,8 @@ TRANSITION_LIST("a[10]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 20.0;
-		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 30.0;
+		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 960.0;
 	}
 }
@@ -930,8 +929,8 @@ TRANSITION_LIST("a[9]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 20.0;
-		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 30.0;
+		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 960.0;
 	}
 }
@@ -941,8 +940,8 @@ TRANSITION_LIST("a[8]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 20.0;
-		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 30.0;
+		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 960.0;
 	}
 }
@@ -952,8 +951,8 @@ TRANSITION_LIST("a[7]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 10.0;
-		LEVEL 1 FOR 30.0;
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 20.0;
 		LEVEL 0 FOR 960.0;
 	}
 }
@@ -963,8 +962,8 @@ TRANSITION_LIST("a[6]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 10.0;
-		LEVEL 1 FOR 30.0;
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 20.0;
 		LEVEL 0 FOR 960.0;
 	}
 }
@@ -974,8 +973,8 @@ TRANSITION_LIST("a[5]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 10.0;
-		LEVEL 1 FOR 30.0;
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 20.0;
 		LEVEL 0 FOR 960.0;
 	}
 }
@@ -985,8 +984,8 @@ TRANSITION_LIST("a[4]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 10.0;
-		LEVEL 1 FOR 30.0;
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 20.0;
 		LEVEL 0 FOR 960.0;
 	}
 }
@@ -996,8 +995,8 @@ TRANSITION_LIST("a[3]")
 	NODE
 	{
 		REPEAT = 1;
-		LEVEL 0 FOR 10.0;
-		LEVEL 1 FOR 30.0;
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 20.0;
 		LEVEL 0 FOR 960.0;
 	}
 }

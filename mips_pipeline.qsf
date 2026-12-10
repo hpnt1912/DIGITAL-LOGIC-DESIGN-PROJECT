@@ -31,6 +31,32 @@ set_global_assignment -name SIMULATION_MODE FUNCTIONAL
 set_global_assignment -name VECTOR_OUTPUT_FORMAT VWF
 
 
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+
+# Khoi co ban va khoi chuc nang cua TV1 (them vao project theo muc 4.1)
+
+# Khoi cua TV3 (lay tu nhanh gthinh)
+
+# Bo nho va bo dem cua TV1 (MegaWizard)
+
+# 5 khoi tang (gom san cac khoi cua tung tang)
+
+# Mo rong Lab 06: andi, ori, nor, sll, srl
+
+
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST ON -section_id eda_simulation
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test0.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test6.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test4.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test5.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test3.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test2.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test1.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/lab6.vwf
 set_global_assignment -name SDC_FILE mips_pipeline.sdc
 set_global_assignment -name BDF_FILE blocks/basic/ha.bdf
 set_global_assignment -name BDF_FILE blocks/basic/fa.bdf
@@ -45,8 +71,6 @@ set_global_assignment -name BDF_FILE blocks/basic/incre32.bdf
 set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv2/incre32.vwf
 set_global_assignment -name BDF_FILE blocks/basic/dec5_32.bdf
 set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv2/dec5_32.vwf
-set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
-set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_global_assignment -name BDF_FILE blocks/basic/mux2_1.bdf
 set_global_assignment -name BDF_FILE blocks/basic/mux4_1.bdf
 set_global_assignment -name BDF_FILE blocks/alu1.bdf
@@ -60,13 +84,7 @@ set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv2/alu_control.vwf
 set_global_assignment -name QIP_FILE ip/mux32_32.qip
 set_global_assignment -name QIP_FILE ip/const0.qip
 set_global_assignment -name BDF_FILE blocks/reg_file.bdf
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
-set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
 set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv2/reg_file.vwf
-
-# Khoi co ban va khoi chuc nang cua TV1 (them vao project theo muc 4.1)
 set_global_assignment -name BDF_FILE blocks/basic/reg1.bdf
 set_global_assignment -name BDF_FILE blocks/basic/reg2.bdf
 set_global_assignment -name BDF_FILE blocks/basic/reg4.bdf
@@ -80,8 +98,6 @@ set_global_assignment -name BDF_FILE blocks/basic/mux21_16bit.bdf
 set_global_assignment -name BDF_FILE blocks/basic/mux21_32bit.bdf
 set_global_assignment -name BDF_FILE blocks/decode_opcode.bdf
 set_global_assignment -name BDF_FILE blocks/control_unit.bdf
-
-# Khoi cua TV3 (lay tu nhanh gthinh)
 set_global_assignment -name BDF_FILE blocks/basic/eq5.bdf
 set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv3/eq5.vwf
 set_global_assignment -name BDF_FILE blocks/basic/nz5.bdf
@@ -99,22 +115,21 @@ set_global_assignment -name BDF_FILE blocks/hazard_unit.bdf
 set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv3/hazard_unit.vwf
 set_global_assignment -name BDF_FILE blocks/branch_unit.bdf
 set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv3/branch_unit.vwf
-
-# Bo nho va bo dem cua TV1 (MegaWizard)
 set_global_assignment -name QIP_FILE ip/rom256x32.qip
 set_global_assignment -name QIP_FILE ip/ram256x32.qip
 set_global_assignment -name QIP_FILE ip/cnt16.qip
-
-# 5 khoi tang (gom san cac khoi cua tung tang)
 set_global_assignment -name BDF_FILE blocks/if_stage.bdf
 set_global_assignment -name BDF_FILE blocks/id_stage.bdf
 set_global_assignment -name BDF_FILE blocks/ex_stage.bdf
 set_global_assignment -name BDF_FILE blocks/mem_stage.bdf
 set_global_assignment -name BDF_FILE blocks/wb_stage.bdf
-
-# Mo rong Lab 06: andi, ori, nor, sll, srl
 set_global_assignment -name BDF_FILE blocks/ext16.bdf
 set_global_assignment -name BDF_FILE blocks/basic/not32.bdf
 set_global_assignment -name BDF_FILE blocks/shifter32.bdf
-
 set_global_assignment -name BDF_FILE mips_pipeline.bdf
+set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv1/reg32.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv2/ext16.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv1/control_unit.vwf
+set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv2/shifter32.vwf
+set_global_assignment -name INCREMENTAL_VECTOR_INPUT_SOURCE "D:/github_git/repo/DIGITAL-LOGIC-DESIGN-PROJECT/sim/top/test0.vwf"
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
