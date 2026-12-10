@@ -262,7 +262,7 @@ applicable agreement for further details.
 (symbol
 	(rect 520 440 584 488)
 	(text "AND3" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "1and3" (rect 3 37 32 49)(font "Arial" ))
+	(text "inst6" (rect 3 37 32 49)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -748,7 +748,7 @@ applicable agreement for further details.
 (symbol
 	(rect 520 1400 584 1448)
 	(text "AND3" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "1and3" (rect 3 37 32 49)(font "Arial" ))
+	(text "inst16" (rect 3 37 32 49)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
