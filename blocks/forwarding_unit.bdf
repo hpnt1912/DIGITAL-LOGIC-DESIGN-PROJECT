@@ -829,11 +829,6 @@ applicable agreement for further details.
 	(bus)
 )
 (connector
-	(text "MEM_WB_RegWrite" (rect 272 -48 356 -38)(font "Arial" (font_size 6)))
-	(pt 264 -40)
-	(pt 360 -40)
-)
-(connector
 	(text "ForwardA[1..0]" (rect 924 240 981 250)(font "Arial" (font_size 6)))
 	(pt 896 256)
 	(pt 1024 256)
@@ -844,4 +839,9 @@ applicable agreement for further details.
 	(pt 1024 272)
 	(pt 944 272)
 	(bus)
+)
+(connector
+	(text "MEM_WB_RegWrite" (rect 272 -48 356 -38)(font "Arial" (font_size 6)))
+	(pt 368 -40)
+	(pt 264 -40)
 )

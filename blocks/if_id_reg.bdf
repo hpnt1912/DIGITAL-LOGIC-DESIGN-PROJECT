@@ -21,9 +21,9 @@ applicable agreement for further details.
 (header "graphic" (version "1.4"))
 (pin
 	(input)
-	(rect 136 160 304 176)
+	(rect 112 72 280 88)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "clk" (rect 5 0 20 12)(font "Arial" ))
+	(text "clk" (rect 5 0 19 12)(font "Arial" ))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -37,9 +37,9 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect 136 144 304 160)
+	(rect 112 56 280 72)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "rst" (rect 5 0 17 10)(font "Arial" (font_size 6)))
+	(text "rst" (rect 5 0 16 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -53,9 +53,9 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect 136 112 304 128)
+	(rect 112 24 280 40)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "en" (rect 5 0 15 10)(font "Arial" (font_size 6)))
+	(text "en" (rect 5 0 14 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -69,9 +69,9 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect 136 128 304 144)
+	(rect 112 40 280 56)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "clr" (rect 5 0 16 10)(font "Arial" (font_size 6)))
+	(text "clr" (rect 5 0 15 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -85,9 +85,9 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect 136 240 304 256)
+	(rect 88 128 256 144)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "pc4_in[31..0]" (rect 5 0 55 10)(font "Arial" (font_size 6)))
+	(text "pc4_in[31..0]" (rect 5 0 54 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -101,9 +101,9 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect 136 264 304 280)
+	(rect 88 256 256 272)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "instr_in[31..0]" (rect 5 0 59 10)(font "Arial" (font_size 6)))
+	(text "instr_in[31..0]" (rect 5 0 58 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -117,7 +117,7 @@ applicable agreement for further details.
 )
 (pin
 	(output)
-	(rect 592 128 775 144)
+	(rect 616 128 799 144)
 	(text "OUTPUT" (rect 1 0 39 10)(font "Arial" (font_size 6)))
 	(text "IF_ID_PC4[31..0]" (rect 90 0 177 12)(font "Arial" ))
 	(pt 0 8)
@@ -133,7 +133,7 @@ applicable agreement for further details.
 )
 (pin
 	(output)
-	(rect 600 256 776 272)
+	(rect 624 256 800 272)
 	(text "OUTPUT" (rect 1 0 39 10)(font "Arial" (font_size 6)))
 	(text "IF_ID_Instr[31..0]" (rect 90 0 158 10)(font "Arial" (font_size 6)))
 	(pt 0 8)
@@ -148,7 +148,7 @@ applicable agreement for further details.
 	)
 )
 (symbol
-	(rect 440 104 568 232)
+	(rect 424 104 552 232)
 	(text "reg32" (rect 5 0 38 14)(font "Arial" (font_size 8)))
 	(text "inst" (rect 8 112 25 124)(font "Arial" ))
 	(port
@@ -198,9 +198,9 @@ applicable agreement for further details.
 	)
 )
 (symbol
-	(rect 440 232 568 360)
+	(rect 424 232 552 360)
 	(text "reg32" (rect 5 0 38 14)(font "Arial" (font_size 8)))
-	(text "inst1" (rect 8 112 26 122)(font "Arial" (font_size 6)))
+	(text "inst1" (rect 8 112 31 124)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -248,96 +248,112 @@ applicable agreement for further details.
 	)
 )
 (connector
-	(text "pc4_in[31..0]" (rect 318 240 367 250)(font "Arial" (font_size 6)))
-	(pt 304 248)
-	(pt 344 248)
+	(pt 552 264)
+	(pt 624 264)
 	(bus)
 )
 (connector
-	(text "instr_in[31..0]" (rect 326 264 379 274)(font "Arial" (font_size 6)))
-	(pt 304 272)
-	(pt 352 272)
+	(pt 552 136)
+	(pt 616 136)
 	(bus)
 )
 (connector
-	(text "clr" (rect 317 128 327 138)(font "Arial" (font_size 6)))
-	(pt 304 136)
-	(pt 344 136)
-)
-(connector
-	(text "en" (rect 317 112 326 122)(font "Arial" (font_size 6)))
-	(pt 304 120)
-	(pt 344 120)
-)
-(connector
-	(text "rst" (rect 317 144 328 154)(font "Arial" (font_size 6)))
-	(pt 304 152)
-	(pt 344 152)
-)
-(connector
-	(text "clk" (rect 316 160 326 170)(font "Arial" (font_size 6)))
-	(pt 304 168)
-	(pt 344 168)
-)
-(connector
-	(text "pc4_in[31..0]" (rect 414 128 463 138)(font "Arial" (font_size 6)))
-	(pt 400 136)
-	(pt 440 136)
+	(text "<<__$DEF_ALIAS18>>" (rect 270 128 365 138)(font "Arial" (font_size 6))(invisible))
+	(pt 256 136)
+	(pt 424 136)
 	(bus)
 )
 (connector
-	(text "instr_in[31..0]" (rect 414 256 467 266)(font "Arial" (font_size 6)))
-	(pt 392 264)
-	(pt 440 264)
+	(text "<<__$DEF_ALIAS20>>" (rect 278 264 373 274)(font "Arial" (font_size 6))(invisible))
+	(pt 424 264)
+	(pt 256 264)
 	(bus)
 )
 (connector
-	(text "clr" (rect 413 160 423 170)(font "Arial" (font_size 6)))
-	(pt 400 168)
-	(pt 440 168)
+	(text "<<__$DEF_ALIAS22>>" (rect 293 24 388 34)(font "Arial" (font_size 6))(invisible))
+	(pt 416 32)
+	(pt 280 32)
 )
 (connector
-	(text "en" (rect 413 144 422 154)(font "Arial" (font_size 6)))
-	(pt 400 152)
-	(pt 440 152)
+	(pt 416 280)
+	(pt 424 280)
 )
 (connector
-	(text "rst" (rect 413 176 424 186)(font "Arial" (font_size 6)))
-	(pt 400 184)
-	(pt 440 184)
+	(pt 424 152)
+	(pt 416 152)
 )
 (connector
-	(text "clk" (rect 412 192 422 202)(font "Arial" (font_size 6)))
-	(pt 400 200)
-	(pt 440 200)
+	(pt 416 32)
+	(pt 416 152)
 )
 (connector
-	(text "clr" (rect 413 288 423 298)(font "Arial" (font_size 6)))
-	(pt 400 296)
-	(pt 440 296)
+	(pt 416 152)
+	(pt 416 280)
 )
 (connector
-	(text "en" (rect 413 272 422 282)(font "Arial" (font_size 6)))
-	(pt 400 280)
-	(pt 440 280)
+	(text "<<__$DEF_ALIAS24>>" (rect 293 40 388 50)(font "Arial" (font_size 6))(invisible))
+	(pt 408 48)
+	(pt 280 48)
 )
 (connector
-	(text "rst" (rect 413 304 424 314)(font "Arial" (font_size 6)))
+	(pt 408 296)
+	(pt 424 296)
+)
+(connector
+	(pt 424 168)
+	(pt 408 168)
+)
+(connector
+	(pt 408 48)
+	(pt 408 168)
+)
+(connector
+	(pt 408 168)
+	(pt 408 296)
+)
+(connector
+	(text "<<__$DEF_ALIAS26>>" (rect 293 56 388 66)(font "Arial" (font_size 6))(invisible))
+	(pt 400 64)
+	(pt 280 64)
+)
+(connector
 	(pt 400 312)
-	(pt 440 312)
+	(pt 424 312)
 )
 (connector
-	(text "clk" (rect 412 320 422 330)(font "Arial" (font_size 6)))
-	(pt 400 328)
-	(pt 440 328)
+	(pt 424 184)
+	(pt 400 184)
 )
 (connector
-	(pt 568 136)
-	(pt 592 136)
-	(bus)
+	(pt 400 64)
+	(pt 400 184)
 )
 (connector
-	(pt 568 264)
-	(pt 600 264)
-	(bus)
+	(pt 400 184)
+	(pt 400 312)
 )
+(connector
+	(text "<<__$DEF_ALIAS28>>" (rect 292 72 387 82)(font "Arial" (font_size 6))(invisible))
+	(pt 392 80)
+	(pt 280 80)
+)
+(connector
+	(pt 392 328)
+	(pt 424 328)
+)
+(connector
+	(pt 424 200)
+	(pt 392 200)
+)
+(connector
+	(pt 392 80)
+	(pt 392 200)
+)
+(connector
+	(pt 392 200)
+	(pt 392 328)
+)
+(junction (pt 416 152))
+(junction (pt 408 168))
+(junction (pt 400 184))
+(junction (pt 392 200))

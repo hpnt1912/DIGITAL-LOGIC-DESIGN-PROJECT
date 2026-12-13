@@ -44,19 +44,6 @@ set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 
 # Mo rong Lab 06: andi, ori, nor, sll, srl
 
-
-set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST ON -section_id eda_simulation
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test0.vwf
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test6.vwf
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test4.vwf
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test5.vwf
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test3.vwf
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test2.vwf
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/test1.vwf
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/top/lab6.vwf
 set_global_assignment -name SDC_FILE mips_pipeline.sdc
 set_global_assignment -name BDF_FILE blocks/basic/ha.bdf
 set_global_assignment -name BDF_FILE blocks/basic/fa.bdf
@@ -127,9 +114,8 @@ set_global_assignment -name BDF_FILE blocks/ext16.bdf
 set_global_assignment -name BDF_FILE blocks/basic/not32.bdf
 set_global_assignment -name BDF_FILE blocks/shifter32.bdf
 set_global_assignment -name BDF_FILE mips_pipeline.bdf
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv1/reg32.vwf
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv2/ext16.vwf
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv1/control_unit.vwf
-set_global_assignment -name VECTOR_WAVEFORM_FILE sim/tv2/shifter32.vwf
-set_global_assignment -name INCREMENTAL_VECTOR_INPUT_SOURCE "D:/github_git/repo/DIGITAL-LOGIC-DESIGN-PROJECT/sim/top/test0.vwf"
+set_global_assignment -name INCREMENTAL_VECTOR_INPUT_SOURCE "D:/TLHT/thiet ke luan ly so/DIGITAL-LOGIC-DESIGN-PROJECT_cpu_hoan_chinh/DIGITAL-LOGIC-DESIGN-PROJECT/sim/top/lab6_ce118.vwf"
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
