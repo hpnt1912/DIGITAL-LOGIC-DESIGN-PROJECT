@@ -5,3 +5,4 @@ DATE = "16:45:00  November 22, 2026"
 # Revisions
 
 PROJECT_REVISION = "mips_pipeline"
+PROJECT_REVISION = "de2_top"
