@@ -46,11 +46,41 @@ Project có 2 revision (Project → Revisions):
 
 (Thứ tự chân trong mỗi dòng là bit 0, 1, 2, …)
 
-## Các bước nạp
-1. Project → Revisions → chọn `de2_top` → Set Current.
-2. Chép chương trình cần chạy vào `mif/program.mif`, rồi Processing → Start Compilation.
-3. Cắm nguồn và cáp USB vào cổng USB Blaster của kit, gạt RUN/PROG sang RUN, bật nguồn.
-4. Tools → Programmer → Hardware Setup chọn USB-Blaster, Mode JTAG → Add File `output_files/de2_top.sof` → tích Program/Configure → Start.
-5. Nhấn KEY[0] để reset, nhấn KEY[1] để chạy từng chu kỳ, gạt SW để xem giá trị.
+## Chương trình demo: `mif/lab6_de2.mif`
+Lab 06 (24 lệnh) thêm lệnh `beq $0, $0, done` ở địa chỉ 0x60 để CPU dừng tại chỗ khi chạy xong.
+Kết quả nằm ở $1 – $7 nên đọc trực tiếp bằng SW = 4 … 10. (Không dùng `test4_de2.mif` để demo vì kết quả nằm ở $8 – $17, kit không hiển thị được.)
 
-Muốn mô phỏng lại bằng VWF thì chuyển revision về `mips_pipeline`.
+## Các bước nạp
+0. Chuẩn bị: kit DE2, adapter 9 V, cáp USB. Nếu máy chưa nhận USB-Blaster: Device Manager → Update driver → trỏ tới `C:\altera\13.0sp1\quartus\drivers`.
+1. Chép nội dung `mif/lab6_de2.mif` đè lên `mif/program.mif`.
+2. Project → Revisions → chọn `de2_top` → Set Current → Processing → Start Compilation (phải biên dịch lại toàn bộ thì ROM mới nhận chương trình mới).
+3. Kiểm tra Assignments → Pin Planner: KEY, SW, LEDR, LEDG, HEX0…HEX7 đều có Location.
+4. Cắm nguồn và cáp USB vào cổng USB Blaster của kit, gạt RUN/PROG sang RUN, bật nguồn.
+5. Tools → Programmer → Hardware Setup chọn USB-Blaster, Mode JTAG → Add File `output_files/de2_top.sof` → tích Program/Configure → Start, chờ Progress 100 %.
+6. Reset: giữ KEY[0], nhấn KEY[1] một lần rồi thả KEY[0].
+7. Nhấn – thả KEY[1] khoảng 30 lần (mỗi lần 1 chu kỳ), rồi gạt SW để đọc kết quả.
+
+## Kết quả mong đợi (lab6_de2.mif, sau khi chạy xong)
+
+| SW[4..0] | Giá trị | HEX hiển thị |
+|---|---|---|
+| 4 | \$1 | 00000000 |
+| 5 | \$2 | 00000002 |
+| 6 | \$3 | 00000008 |
+| 7 | \$4 | 0000000A |
+| 8 | \$5 | 0000000B |
+| 9 | \$6 | 0000000C |
+| 10 | \$7 | 0000000E |
+| 0 | PC | 00000060 → 00000064 → 00000068 lặp lại |
+
+Khi đã dừng ở vòng `done`, cứ 3 lần nhấn KEY[1] thì LEDG[1] (Taken) sáng 1 lần (flush 2 lệnh của beq).
+
+## Lỗi thường gặp
+- Programmer báo "No Hardware" / "Can't access JTAG chain": chưa cài driver, chưa gạt RUN, hoặc kit chưa bật nguồn.
+- Nhấn KEY[1] mà không có gì thay đổi: nạp nhầm `.sof` của `mips_pipeline` – kiểm tra lại bước 2.
+- Giá trị khác bảng trên: `program.mif` chưa thay hoặc chưa biên dịch lại sau khi thay.
+
+## Gán chân
+Toàn bộ 83 phép gán trong `de2_top.qsf` đã được đối chiếu với `DE2_pin_assignments.csv` của kit DE2 (khớp 83/83).
+
+Muốn mô phỏng lại bằng VWF thì chuyển revision về `mips_pipeline` và chép lại `test4_array.mif` (hoặc test cần chạy) vào `program.mif`.
