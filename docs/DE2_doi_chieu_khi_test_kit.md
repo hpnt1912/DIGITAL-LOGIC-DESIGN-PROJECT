@@ -190,7 +190,7 @@ Có giá trị FF, AA, EE, DD, CC hoặc FFFFFFFB → tra mục 11. Ví dụ \$1
 | **clk = NOT KEY[1], reset = NOT KEY[0]** | Nút KEY trên DE2 ra mức **1 khi thả, 0 khi nhấn** (tích cực mức thấp). CPU cần clk = 1 và reset = 1 khi nhấn, nên phải đảo. |
 | **Nhấn = cạnh lên, thả = cạnh xuống** | Mạch dùng cả 2 cạnh clock. Lúc **nhấn** (cạnh lên): PC và 4 thanh ghi pipeline IF/ID, ID/EX, EX/MEM, MEM/WB nhận giá trị mới, bộ đếm o_cycle tăng 1. Lúc **thả** (cạnh xuống, clk_n lên): Register File ghi kết quả của lệnh ở WB, ROM chốt địa chỉ lệnh, RAM chốt địa chỉ/ghi dữ liệu. → **Luôn đọc giá trị sau khi đã thả KEY[1]**; nếu đang giữ nút, \$1 … \$7 chưa được cập nhật. |
 | **Reset: giữ KEY[0], nhấn – thả KEY[1] một lần, rồi thả KEY[0]** | ROM là bộ nhớ đồng bộ, chỉ ra lệnh sau một cạnh xuống. Lần nhấn – thả trong lúc reset giúp ROM chốt địa chỉ 0, đúng như trên waveform (reset = 1 trong 2 chu kỳ đầu). Sau đó o_cycle = 0, PC = 0. |
-| **Khối `de2_top` bọc `mips_pipeline`** | `mips_pipeline` có 440 chân quan sát (R01 – R07 đã 224 chân) – kit không đủ chân. `de2_top` gom còn **83 chân**: 2 nút, 5 công tắc, 15 đèn đỏ, 5 đèn xanh, 8 LED 7 đoạn × 7 đoạn. |
+| **Khối `de2_top` bọc `mips_pipeline`** | `mips_pipeline` có 440 chân quan sát (R01 – R07 đã 224 chân) – kit không đủ chân. `de2_top` gom còn **87 chân**: 2 nút, 5 công tắc, 15 đèn đỏ, 9 đèn xanh, 8 LED 7 đoạn × 7 đoạn. |
 | **SW[4..0] chọn 1 trong 15 giá trị 32 bit** | 8 LED 7 đoạn chỉ hiện được 32 bit (8 số hex) một lúc, nên dùng MUX 32-1 (`mux32_32`, chân sel = SW) chọn giá trị cần xem: PC, lệnh, ALU, WB_Data, \$1 – \$7, o_cycle, địa chỉ/dữ liệu ghi RAM, ForwardA/B. |
 | **8 khối hex7seg** | Mỗi khối đổi 4 bit thành 7 đoạn của một chữ số hex (0 – F). LED 7 đoạn trên DE2 **sáng ở mức 0**, hex7seg xuất đúng mức này. |
 | **Chương trình kết thúc bằng `beq $0, $0, done`** | Nhảy về chính nó → CPU đứng yên, kết quả đứng yên để đọc. Nếu không có lệnh này, PC chạy qua vùng lệnh 0 (nop), hết 256 ô ROM thì quay về 0 và chạy lại chương trình, giá trị đang đọc sẽ đổi. |
@@ -222,7 +222,7 @@ Các ngõ vào MUX còn trống (16 – 31) nối hằng 0 (`const0`). Bus ngắ
 
 ## 3. Bảng chân đầy đủ (lấy từ `de2_top.qsf`)
 
-Cả 83 phép gán đã được đối chiếu với file `DE2_pin_assignments.csv` của kit DE2: **khớp 83 / 83**. CLOCK_50 (PIN_N2) không dùng.
+Cả 87 phép gán đã được đối chiếu với file `DE2_pin_assignments.csv` của kit DE2: **khớp 87 / 87**. CLOCK_50 (PIN_N2) không dùng.
 
 ### 3.1 Ngõ vào (INPUT) – 7 chân
 
@@ -236,7 +236,7 @@ Cả 83 phép gán đã được đối chiếu với file `DE2_pin_assignments.
 | SW[3] | PIN_AE14 | Công tắc gạt SW3 (gạt lên = 1) | `sel[3]` của MUX 32-1 (trong de2_top) | Bit 3 của số chọn giá trị hiển thị |
 | SW[4] | PIN_AF14 | Công tắc gạt SW4 (gạt lên = 1) | `sel[4]` của MUX 32-1 (trong de2_top) | Bit 4 của số chọn giá trị hiển thị |
 
-### 3.2 Ngõ ra đèn LED (OUTPUT) – 20 chân
+### 3.2 Ngõ ra đèn LED (OUTPUT) – 24 chân
 
 | Chân de2_top | Chân FPGA | Thiết bị trên kit | Lấy từ | Ý nghĩa |
 |---|---|---|---|---|
@@ -259,7 +259,8 @@ Cả 83 phép gán đã được đối chiếu với file `DE2_pin_assignments.
 | LEDG[1] | PIN_AF22 | Đèn xanh LEDG1 | `o_Taken` | Sáng = beq/bne ở EX đang nhảy (TH7) |
 | LEDG[2] | PIN_W19 | Đèn xanh LEDG2 | `o_WB_RegWrite` | Sáng = lệnh ở WB có ghi thanh ghi |
 | LEDG[3] | PIN_V18 | Đèn xanh LEDG3 | `o_MemWrite` | Sáng = lệnh ở MEM đang ghi RAM (sw) |
-| LEDG[8] | PIN_Y12 | Đèn xanh LEDG8 | `clk` | Sáng trong lúc đang giữ KEY1 |
+| LEDG[4] – LEDG[7] | PIN_U18, PIN_U17, PIN_AA20, PIN_Y18 | Đèn xanh LEDG4 – LEDG7 | không nối (Quartus nối GND) | Luôn tắt. Phải có trong chân `LEDG[8..0]` vì một top-level chỉ được có 1 cổng tên LEDG |
+| LEDG[8] | PIN_Y12 | Đèn xanh LEDG8 (đứng riêng, giữa HEX3 và HEX4) | `clk` | Sáng trong lúc đang giữ KEY1 |
 
 ### 3.3 Ngõ ra LED 7 đoạn (OUTPUT) – 56 chân
 
@@ -621,6 +622,7 @@ TH1 và TH3 là cách tổ chức phần cứng (2 bộ nhớ, 3 bộ cộng), k
 | HEX hiện đúng nhưng chương trình khác | `program.mif` chưa thay hoặc chưa biên dịch lại | Chép `demo8_de2.mif` đè `program.mif`, Start Compilation |
 | o_cycle tăng 2 khi nhấn 1 lần | Nút bị dội (hiếm trên DE2) | Nhấn dứt khoát; kiểm tra bằng SW 11 |
 | Giá trị lệch 1 nhịp so với bảng | Quên bước nhấn KEY[1] trong lúc reset, hoặc đọc khi đang giữ nút | Reset lại đúng bước; đọc sau khi thả |
+| Pin Planner: một số chân có Direction = **Unknown**, không có Fitter Location | Tên chân trong `.bdf` không khớp phép gán (ví dụ 2 chân cùng tên gốc `LEDG[3..0]` và `LEDG[8]`) | Mỗi tên chỉ dùng **một** chân bus, ví dụ `LEDG[8..0]`; đã sửa trong `de2_top.bdf` |
 | Các nét LED 7 đoạn sáng ngược (khó đọc) | Mức sáng bị đảo | LED 7 đoạn DE2 sáng mức 0 – kiểm tra hex7seg |
 
 ---
