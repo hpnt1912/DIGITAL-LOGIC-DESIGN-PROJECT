@@ -21,9 +21,9 @@ applicable agreement for further details.
 (header "graphic" (version "1.4"))
 (pin
 	(input)
-	(rect 40 40 208 56)
+	(rect 48 336 216 352)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "a[4..0]" (rect 5 0 47 12)(font "Arial" ))
+	(text "a[4..0]" (rect 5 0 36 12)(font "Arial" ))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -34,18 +34,12 @@ applicable agreement for further details.
 		(line (pt 109 12)(pt 113 8))
 	)
 	(text "VCC" (rect 128 7 148 17)(font "Arial" (font_size 6)))
-)
-(connector
-	(text "a[4..0]" (rect 210 35 252 47)(font "Arial" ))
-	(pt 208 48)
-	(pt 272 48)
-	(bus)
 )
 (pin
 	(input)
-	(rect 40 80 208 96)
+	(rect 48 376 216 392)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "en" (rect 5 0 17 12)(font "Arial" ))
+	(text "en" (rect 5 0 16 12)(font "Arial" ))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -57,16 +51,11 @@ applicable agreement for further details.
 	)
 	(text "VCC" (rect 128 7 148 17)(font "Arial" (font_size 6)))
 )
-(connector
-	(text "en" (rect 210 75 222 87)(font "Arial" ))
-	(pt 208 88)
-	(pt 272 88)
-)
 (pin
 	(output)
-	(rect 1400 40 1576 56)
+	(rect 1312 504 1488 520)
 	(text "OUTPUT" (rect 1 0 39 10)(font "Arial" (font_size 6)))
-	(text "eq[31..0]" (rect 90 0 144 12)(font "Arial" ))
+	(text "eq[31..0]" (rect 90 0 133 12)(font "Arial" ))
 	(pt 0 8)
 	(drawing
 		(line (pt 0 8)(pt 52 8))
@@ -78,21 +67,15 @@ applicable agreement for further details.
 		(line (pt 78 12)(pt 82 8))
 	)
 )
-(connector
-	(text "eq[31..0]" (rect 1330 35 1384 47)(font "Arial" ))
-	(pt 1328 48)
-	(pt 1400 48)
-	(bus)
-)
 (symbol
-	(rect 120 160 176 192)
-	(text "NOT" (rect 1 0 19 10)(font "Arial" (font_size 6)))
-	(text "inst1" (rect 3 21 33 33)(font "Arial" ))
+	(rect 128 456 184 488)
+	(text "NOT" (rect 1 0 21 10)(font "Arial" (font_size 6)))
+	(text "inst1" (rect 3 21 26 33)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
-		(text "IN" (rect 2 7 14 19)(font "Courier New" (bold))(invisible))
-		(text "IN" (rect 2 7 14 19)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 13 19)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 13 19)(font "Courier New" (bold))(invisible))
 		(line (pt 0 16)(pt 13 16))
 	)
 	(port
@@ -109,25 +92,15 @@ applicable agreement for further details.
 		(circle (rect 31 12 39 20))
 	)
 )
-(connector
-	(text "a[4]" (rect 74 163 98 175)(font "Arial" ))
-	(pt 72 176)
-	(pt 120 176)
-)
-(connector
-	(text "a4n" (rect 178 163 196 175)(font "Arial" ))
-	(pt 176 176)
-	(pt 224 176)
-)
 (symbol
-	(rect 120 216 176 248)
-	(text "NOT" (rect 1 0 19 10)(font "Arial" (font_size 6)))
-	(text "inst2" (rect 3 21 33 33)(font "Arial" ))
+	(rect 128 512 184 544)
+	(text "NOT" (rect 1 0 21 10)(font "Arial" (font_size 6)))
+	(text "inst2" (rect 3 21 26 33)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
-		(text "IN" (rect 2 7 14 19)(font "Courier New" (bold))(invisible))
-		(text "IN" (rect 2 7 14 19)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 13 19)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 13 19)(font "Courier New" (bold))(invisible))
 		(line (pt 0 16)(pt 13 16))
 	)
 	(port
@@ -144,25 +117,15 @@ applicable agreement for further details.
 		(circle (rect 31 12 39 20))
 	)
 )
-(connector
-	(text "a[3]" (rect 74 219 98 231)(font "Arial" ))
-	(pt 72 232)
-	(pt 120 232)
-)
-(connector
-	(text "a3n" (rect 178 219 196 231)(font "Arial" ))
-	(pt 176 232)
-	(pt 224 232)
-)
 (symbol
-	(rect 120 272 176 304)
-	(text "NOT" (rect 1 0 19 10)(font "Arial" (font_size 6)))
-	(text "inst3" (rect 3 21 33 33)(font "Arial" ))
+	(rect 128 568 184 600)
+	(text "NOT" (rect 1 0 21 10)(font "Arial" (font_size 6)))
+	(text "inst3" (rect 3 21 26 33)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
-		(text "IN" (rect 2 7 14 19)(font "Courier New" (bold))(invisible))
-		(text "IN" (rect 2 7 14 19)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 13 19)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 13 19)(font "Courier New" (bold))(invisible))
 		(line (pt 0 16)(pt 13 16))
 	)
 	(port
@@ -179,25 +142,15 @@ applicable agreement for further details.
 		(circle (rect 31 12 39 20))
 	)
 )
-(connector
-	(text "a[2]" (rect 74 275 98 287)(font "Arial" ))
-	(pt 72 288)
-	(pt 120 288)
-)
-(connector
-	(text "a2n" (rect 178 275 196 287)(font "Arial" ))
-	(pt 176 288)
-	(pt 224 288)
-)
 (symbol
-	(rect 120 328 176 360)
-	(text "NOT" (rect 1 0 19 10)(font "Arial" (font_size 6)))
-	(text "inst4" (rect 3 21 33 33)(font "Arial" ))
+	(rect 128 624 184 656)
+	(text "NOT" (rect 1 0 21 10)(font "Arial" (font_size 6)))
+	(text "inst4" (rect 3 21 26 33)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
-		(text "IN" (rect 2 7 14 19)(font "Courier New" (bold))(invisible))
-		(text "IN" (rect 2 7 14 19)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 13 19)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 13 19)(font "Courier New" (bold))(invisible))
 		(line (pt 0 16)(pt 13 16))
 	)
 	(port
@@ -214,25 +167,15 @@ applicable agreement for further details.
 		(circle (rect 31 12 39 20))
 	)
 )
-(connector
-	(text "a[1]" (rect 74 331 98 343)(font "Arial" ))
-	(pt 72 344)
-	(pt 120 344)
-)
-(connector
-	(text "a1n" (rect 178 331 196 343)(font "Arial" ))
-	(pt 176 344)
-	(pt 224 344)
-)
 (symbol
-	(rect 120 384 176 416)
-	(text "NOT" (rect 1 0 19 10)(font "Arial" (font_size 6)))
-	(text "inst5" (rect 3 21 33 33)(font "Arial" ))
+	(rect 128 680 184 712)
+	(text "NOT" (rect 1 0 21 10)(font "Arial" (font_size 6)))
+	(text "inst5" (rect 3 21 26 33)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
-		(text "IN" (rect 2 7 14 19)(font "Courier New" (bold))(invisible))
-		(text "IN" (rect 2 7 14 19)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 13 19)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 13 19)(font "Courier New" (bold))(invisible))
 		(line (pt 0 16)(pt 13 16))
 	)
 	(port
@@ -248,21 +191,11 @@ applicable agreement for further details.
 		(line (pt 13 25)(pt 31 16))
 		(circle (rect 31 12 39 20))
 	)
-)
-(connector
-	(text "a[0]" (rect 74 387 98 399)(font "Arial" ))
-	(pt 72 400)
-	(pt 120 400)
-)
-(connector
-	(text "a0n" (rect 178 387 196 399)(font "Arial" ))
-	(pt 176 400)
-	(pt 224 400)
 )
 (symbol
 	(rect 420 120 484 192)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst6" (rect 3 61 33 73)(font "Arial" ))
+	(text "inst6" (rect 3 61 26 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -318,46 +251,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 382 123 394 135)(font "Arial" ))
-	(pt 380 136)
-	(pt 420 136)
-)
-(connector
-	(text "a4n" (rect 326 131 344 143)(font "Arial" ))
-	(pt 324 144)
-	(pt 420 144)
-)
-(connector
-	(text "a3n" (rect 382 139 400 151)(font "Arial" ))
-	(pt 380 152)
-	(pt 420 152)
-)
-(connector
-	(text "a2n" (rect 326 147 344 159)(font "Arial" ))
-	(pt 324 160)
-	(pt 420 160)
-)
-(connector
-	(text "a1n" (rect 382 155 400 167)(font "Arial" ))
-	(pt 380 168)
-	(pt 420 168)
-)
-(connector
-	(text "a0n" (rect 326 163 344 175)(font "Arial" ))
-	(pt 324 176)
-	(pt 420 176)
-)
-(connector
-	(text "eq[0]" (rect 486 143 516 155)(font "Arial" ))
-	(pt 484 156)
-	(pt 540 156)
 )
 (symbol
 	(rect 420 220 484 292)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst7" (rect 3 61 33 73)(font "Arial" ))
+	(text "inst7" (rect 3 61 26 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -413,46 +311,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 382 223 394 235)(font "Arial" ))
-	(pt 380 236)
-	(pt 420 236)
-)
-(connector
-	(text "a4n" (rect 326 231 344 243)(font "Arial" ))
-	(pt 324 244)
-	(pt 420 244)
-)
-(connector
-	(text "a3n" (rect 382 239 400 251)(font "Arial" ))
-	(pt 380 252)
-	(pt 420 252)
-)
-(connector
-	(text "a2n" (rect 326 247 344 259)(font "Arial" ))
-	(pt 324 260)
-	(pt 420 260)
-)
-(connector
-	(text "a1n" (rect 382 255 400 267)(font "Arial" ))
-	(pt 380 268)
-	(pt 420 268)
-)
-(connector
-	(text "a[0]" (rect 326 263 350 275)(font "Arial" ))
-	(pt 324 276)
-	(pt 420 276)
-)
-(connector
-	(text "eq[1]" (rect 486 243 516 255)(font "Arial" ))
-	(pt 484 256)
-	(pt 540 256)
 )
 (symbol
 	(rect 420 320 484 392)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst8" (rect 3 61 33 73)(font "Arial" ))
+	(text "inst8" (rect 3 61 26 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -508,46 +371,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 382 323 394 335)(font "Arial" ))
-	(pt 380 336)
-	(pt 420 336)
-)
-(connector
-	(text "a4n" (rect 326 331 344 343)(font "Arial" ))
-	(pt 324 344)
-	(pt 420 344)
-)
-(connector
-	(text "a3n" (rect 382 339 400 351)(font "Arial" ))
-	(pt 380 352)
-	(pt 420 352)
-)
-(connector
-	(text "a2n" (rect 326 347 344 359)(font "Arial" ))
-	(pt 324 360)
-	(pt 420 360)
-)
-(connector
-	(text "a[1]" (rect 382 355 406 367)(font "Arial" ))
-	(pt 380 368)
-	(pt 420 368)
-)
-(connector
-	(text "a0n" (rect 326 363 344 375)(font "Arial" ))
-	(pt 324 376)
-	(pt 420 376)
-)
-(connector
-	(text "eq[2]" (rect 486 343 516 355)(font "Arial" ))
-	(pt 484 356)
-	(pt 540 356)
 )
 (symbol
 	(rect 420 420 484 492)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst9" (rect 3 61 33 73)(font "Arial" ))
+	(text "inst9" (rect 3 61 26 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -603,46 +431,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 382 423 394 435)(font "Arial" ))
-	(pt 380 436)
-	(pt 420 436)
-)
-(connector
-	(text "a4n" (rect 326 431 344 443)(font "Arial" ))
-	(pt 324 444)
-	(pt 420 444)
-)
-(connector
-	(text "a3n" (rect 382 439 400 451)(font "Arial" ))
-	(pt 380 452)
-	(pt 420 452)
-)
-(connector
-	(text "a2n" (rect 326 447 344 459)(font "Arial" ))
-	(pt 324 460)
-	(pt 420 460)
-)
-(connector
-	(text "a[1]" (rect 382 455 406 467)(font "Arial" ))
-	(pt 380 468)
-	(pt 420 468)
-)
-(connector
-	(text "a[0]" (rect 326 463 350 475)(font "Arial" ))
-	(pt 324 476)
-	(pt 420 476)
-)
-(connector
-	(text "eq[3]" (rect 486 443 516 455)(font "Arial" ))
-	(pt 484 456)
-	(pt 540 456)
 )
 (symbol
 	(rect 420 520 484 592)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst10" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst10" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -698,46 +491,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 382 523 394 535)(font "Arial" ))
-	(pt 380 536)
-	(pt 420 536)
-)
-(connector
-	(text "a4n" (rect 326 531 344 543)(font "Arial" ))
-	(pt 324 544)
-	(pt 420 544)
-)
-(connector
-	(text "a3n" (rect 382 539 400 551)(font "Arial" ))
-	(pt 380 552)
-	(pt 420 552)
-)
-(connector
-	(text "a[2]" (rect 326 547 350 559)(font "Arial" ))
-	(pt 324 560)
-	(pt 420 560)
-)
-(connector
-	(text "a1n" (rect 382 555 400 567)(font "Arial" ))
-	(pt 380 568)
-	(pt 420 568)
-)
-(connector
-	(text "a0n" (rect 326 563 344 575)(font "Arial" ))
-	(pt 324 576)
-	(pt 420 576)
-)
-(connector
-	(text "eq[4]" (rect 486 543 516 555)(font "Arial" ))
-	(pt 484 556)
-	(pt 540 556)
 )
 (symbol
 	(rect 420 620 484 692)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst11" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst11" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -793,46 +551,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 382 623 394 635)(font "Arial" ))
-	(pt 380 636)
-	(pt 420 636)
-)
-(connector
-	(text "a4n" (rect 326 631 344 643)(font "Arial" ))
-	(pt 324 644)
-	(pt 420 644)
-)
-(connector
-	(text "a3n" (rect 382 639 400 651)(font "Arial" ))
-	(pt 380 652)
-	(pt 420 652)
-)
-(connector
-	(text "a[2]" (rect 326 647 350 659)(font "Arial" ))
-	(pt 324 660)
-	(pt 420 660)
-)
-(connector
-	(text "a1n" (rect 382 655 400 667)(font "Arial" ))
-	(pt 380 668)
-	(pt 420 668)
-)
-(connector
-	(text "a[0]" (rect 326 663 350 675)(font "Arial" ))
-	(pt 324 676)
-	(pt 420 676)
-)
-(connector
-	(text "eq[5]" (rect 486 643 516 655)(font "Arial" ))
-	(pt 484 656)
-	(pt 540 656)
 )
 (symbol
 	(rect 420 720 484 792)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst12" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst12" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -888,46 +611,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 382 723 394 735)(font "Arial" ))
-	(pt 380 736)
-	(pt 420 736)
-)
-(connector
-	(text "a4n" (rect 326 731 344 743)(font "Arial" ))
-	(pt 324 744)
-	(pt 420 744)
-)
-(connector
-	(text "a3n" (rect 382 739 400 751)(font "Arial" ))
-	(pt 380 752)
-	(pt 420 752)
-)
-(connector
-	(text "a[2]" (rect 326 747 350 759)(font "Arial" ))
-	(pt 324 760)
-	(pt 420 760)
-)
-(connector
-	(text "a[1]" (rect 382 755 406 767)(font "Arial" ))
-	(pt 380 768)
-	(pt 420 768)
-)
-(connector
-	(text "a0n" (rect 326 763 344 775)(font "Arial" ))
-	(pt 324 776)
-	(pt 420 776)
-)
-(connector
-	(text "eq[6]" (rect 486 743 516 755)(font "Arial" ))
-	(pt 484 756)
-	(pt 540 756)
 )
 (symbol
 	(rect 420 820 484 892)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst13" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst13" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -983,46 +671,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 382 823 394 835)(font "Arial" ))
-	(pt 380 836)
-	(pt 420 836)
-)
-(connector
-	(text "a4n" (rect 326 831 344 843)(font "Arial" ))
-	(pt 324 844)
-	(pt 420 844)
-)
-(connector
-	(text "a3n" (rect 382 839 400 851)(font "Arial" ))
-	(pt 380 852)
-	(pt 420 852)
-)
-(connector
-	(text "a[2]" (rect 326 847 350 859)(font "Arial" ))
-	(pt 324 860)
-	(pt 420 860)
-)
-(connector
-	(text "a[1]" (rect 382 855 406 867)(font "Arial" ))
-	(pt 380 868)
-	(pt 420 868)
-)
-(connector
-	(text "a[0]" (rect 326 863 350 875)(font "Arial" ))
-	(pt 324 876)
-	(pt 420 876)
-)
-(connector
-	(text "eq[7]" (rect 486 843 516 855)(font "Arial" ))
-	(pt 484 856)
-	(pt 540 856)
 )
 (symbol
 	(rect 660 120 724 192)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst14" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst14" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -1078,46 +731,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 622 123 634 135)(font "Arial" ))
-	(pt 620 136)
-	(pt 660 136)
-)
-(connector
-	(text "a4n" (rect 566 131 584 143)(font "Arial" ))
-	(pt 564 144)
-	(pt 660 144)
-)
-(connector
-	(text "a[3]" (rect 622 139 646 151)(font "Arial" ))
-	(pt 620 152)
-	(pt 660 152)
-)
-(connector
-	(text "a2n" (rect 566 147 584 159)(font "Arial" ))
-	(pt 564 160)
-	(pt 660 160)
-)
-(connector
-	(text "a1n" (rect 622 155 640 167)(font "Arial" ))
-	(pt 620 168)
-	(pt 660 168)
-)
-(connector
-	(text "a0n" (rect 566 163 584 175)(font "Arial" ))
-	(pt 564 176)
-	(pt 660 176)
-)
-(connector
-	(text "eq[8]" (rect 726 143 756 155)(font "Arial" ))
-	(pt 724 156)
-	(pt 780 156)
 )
 (symbol
 	(rect 660 220 724 292)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst15" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst15" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -1173,46 +791,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 622 223 634 235)(font "Arial" ))
-	(pt 620 236)
-	(pt 660 236)
-)
-(connector
-	(text "a4n" (rect 566 231 584 243)(font "Arial" ))
-	(pt 564 244)
-	(pt 660 244)
-)
-(connector
-	(text "a[3]" (rect 622 239 646 251)(font "Arial" ))
-	(pt 620 252)
-	(pt 660 252)
-)
-(connector
-	(text "a2n" (rect 566 247 584 259)(font "Arial" ))
-	(pt 564 260)
-	(pt 660 260)
-)
-(connector
-	(text "a1n" (rect 622 255 640 267)(font "Arial" ))
-	(pt 620 268)
-	(pt 660 268)
-)
-(connector
-	(text "a[0]" (rect 566 263 590 275)(font "Arial" ))
-	(pt 564 276)
-	(pt 660 276)
-)
-(connector
-	(text "eq[9]" (rect 726 243 756 255)(font "Arial" ))
-	(pt 724 256)
-	(pt 780 256)
 )
 (symbol
 	(rect 660 320 724 392)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst16" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst16" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -1268,46 +851,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 622 323 634 335)(font "Arial" ))
-	(pt 620 336)
-	(pt 660 336)
-)
-(connector
-	(text "a4n" (rect 566 331 584 343)(font "Arial" ))
-	(pt 564 344)
-	(pt 660 344)
-)
-(connector
-	(text "a[3]" (rect 622 339 646 351)(font "Arial" ))
-	(pt 620 352)
-	(pt 660 352)
-)
-(connector
-	(text "a2n" (rect 566 347 584 359)(font "Arial" ))
-	(pt 564 360)
-	(pt 660 360)
-)
-(connector
-	(text "a[1]" (rect 622 355 646 367)(font "Arial" ))
-	(pt 620 368)
-	(pt 660 368)
-)
-(connector
-	(text "a0n" (rect 566 363 584 375)(font "Arial" ))
-	(pt 564 376)
-	(pt 660 376)
-)
-(connector
-	(text "eq[10]" (rect 726 343 762 355)(font "Arial" ))
-	(pt 724 356)
-	(pt 780 356)
 )
 (symbol
 	(rect 660 420 724 492)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst17" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst17" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -1363,46 +911,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 622 423 634 435)(font "Arial" ))
-	(pt 620 436)
-	(pt 660 436)
-)
-(connector
-	(text "a4n" (rect 566 431 584 443)(font "Arial" ))
-	(pt 564 444)
-	(pt 660 444)
-)
-(connector
-	(text "a[3]" (rect 622 439 646 451)(font "Arial" ))
-	(pt 620 452)
-	(pt 660 452)
-)
-(connector
-	(text "a2n" (rect 566 447 584 459)(font "Arial" ))
-	(pt 564 460)
-	(pt 660 460)
-)
-(connector
-	(text "a[1]" (rect 622 455 646 467)(font "Arial" ))
-	(pt 620 468)
-	(pt 660 468)
-)
-(connector
-	(text "a[0]" (rect 566 463 590 475)(font "Arial" ))
-	(pt 564 476)
-	(pt 660 476)
-)
-(connector
-	(text "eq[11]" (rect 726 443 762 455)(font "Arial" ))
-	(pt 724 456)
-	(pt 780 456)
 )
 (symbol
 	(rect 660 520 724 592)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst18" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst18" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -1458,46 +971,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 622 523 634 535)(font "Arial" ))
-	(pt 620 536)
-	(pt 660 536)
-)
-(connector
-	(text "a4n" (rect 566 531 584 543)(font "Arial" ))
-	(pt 564 544)
-	(pt 660 544)
-)
-(connector
-	(text "a[3]" (rect 622 539 646 551)(font "Arial" ))
-	(pt 620 552)
-	(pt 660 552)
-)
-(connector
-	(text "a[2]" (rect 566 547 590 559)(font "Arial" ))
-	(pt 564 560)
-	(pt 660 560)
-)
-(connector
-	(text "a1n" (rect 622 555 640 567)(font "Arial" ))
-	(pt 620 568)
-	(pt 660 568)
-)
-(connector
-	(text "a0n" (rect 566 563 584 575)(font "Arial" ))
-	(pt 564 576)
-	(pt 660 576)
-)
-(connector
-	(text "eq[12]" (rect 726 543 762 555)(font "Arial" ))
-	(pt 724 556)
-	(pt 780 556)
 )
 (symbol
 	(rect 660 620 724 692)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst19" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst19" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -1553,46 +1031,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 622 623 634 635)(font "Arial" ))
-	(pt 620 636)
-	(pt 660 636)
-)
-(connector
-	(text "a4n" (rect 566 631 584 643)(font "Arial" ))
-	(pt 564 644)
-	(pt 660 644)
-)
-(connector
-	(text "a[3]" (rect 622 639 646 651)(font "Arial" ))
-	(pt 620 652)
-	(pt 660 652)
-)
-(connector
-	(text "a[2]" (rect 566 647 590 659)(font "Arial" ))
-	(pt 564 660)
-	(pt 660 660)
-)
-(connector
-	(text "a1n" (rect 622 655 640 667)(font "Arial" ))
-	(pt 620 668)
-	(pt 660 668)
-)
-(connector
-	(text "a[0]" (rect 566 663 590 675)(font "Arial" ))
-	(pt 564 676)
-	(pt 660 676)
-)
-(connector
-	(text "eq[13]" (rect 726 643 762 655)(font "Arial" ))
-	(pt 724 656)
-	(pt 780 656)
 )
 (symbol
 	(rect 660 720 724 792)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst20" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst20" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -1648,46 +1091,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 622 723 634 735)(font "Arial" ))
-	(pt 620 736)
-	(pt 660 736)
-)
-(connector
-	(text "a4n" (rect 566 731 584 743)(font "Arial" ))
-	(pt 564 744)
-	(pt 660 744)
-)
-(connector
-	(text "a[3]" (rect 622 739 646 751)(font "Arial" ))
-	(pt 620 752)
-	(pt 660 752)
-)
-(connector
-	(text "a[2]" (rect 566 747 590 759)(font "Arial" ))
-	(pt 564 760)
-	(pt 660 760)
-)
-(connector
-	(text "a[1]" (rect 622 755 646 767)(font "Arial" ))
-	(pt 620 768)
-	(pt 660 768)
-)
-(connector
-	(text "a0n" (rect 566 763 584 775)(font "Arial" ))
-	(pt 564 776)
-	(pt 660 776)
-)
-(connector
-	(text "eq[14]" (rect 726 743 762 755)(font "Arial" ))
-	(pt 724 756)
-	(pt 780 756)
 )
 (symbol
 	(rect 660 820 724 892)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst21" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst21" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -1743,46 +1151,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 622 823 634 835)(font "Arial" ))
-	(pt 620 836)
-	(pt 660 836)
-)
-(connector
-	(text "a4n" (rect 566 831 584 843)(font "Arial" ))
-	(pt 564 844)
-	(pt 660 844)
-)
-(connector
-	(text "a[3]" (rect 622 839 646 851)(font "Arial" ))
-	(pt 620 852)
-	(pt 660 852)
-)
-(connector
-	(text "a[2]" (rect 566 847 590 859)(font "Arial" ))
-	(pt 564 860)
-	(pt 660 860)
-)
-(connector
-	(text "a[1]" (rect 622 855 646 867)(font "Arial" ))
-	(pt 620 868)
-	(pt 660 868)
-)
-(connector
-	(text "a[0]" (rect 566 863 590 875)(font "Arial" ))
-	(pt 564 876)
-	(pt 660 876)
-)
-(connector
-	(text "eq[15]" (rect 726 843 762 855)(font "Arial" ))
-	(pt 724 856)
-	(pt 780 856)
 )
 (symbol
 	(rect 900 120 964 192)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst22" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst22" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -1838,46 +1211,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 862 123 874 135)(font "Arial" ))
-	(pt 860 136)
-	(pt 900 136)
-)
-(connector
-	(text "a[4]" (rect 806 131 830 143)(font "Arial" ))
-	(pt 804 144)
-	(pt 900 144)
-)
-(connector
-	(text "a3n" (rect 862 139 880 151)(font "Arial" ))
-	(pt 860 152)
-	(pt 900 152)
-)
-(connector
-	(text "a2n" (rect 806 147 824 159)(font "Arial" ))
-	(pt 804 160)
-	(pt 900 160)
-)
-(connector
-	(text "a1n" (rect 862 155 880 167)(font "Arial" ))
-	(pt 860 168)
-	(pt 900 168)
-)
-(connector
-	(text "a0n" (rect 806 163 824 175)(font "Arial" ))
-	(pt 804 176)
-	(pt 900 176)
-)
-(connector
-	(text "eq[16]" (rect 966 143 1002 155)(font "Arial" ))
-	(pt 964 156)
-	(pt 1020 156)
 )
 (symbol
 	(rect 900 220 964 292)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst23" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst23" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -1933,46 +1271,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 862 223 874 235)(font "Arial" ))
-	(pt 860 236)
-	(pt 900 236)
-)
-(connector
-	(text "a[4]" (rect 806 231 830 243)(font "Arial" ))
-	(pt 804 244)
-	(pt 900 244)
-)
-(connector
-	(text "a3n" (rect 862 239 880 251)(font "Arial" ))
-	(pt 860 252)
-	(pt 900 252)
-)
-(connector
-	(text "a2n" (rect 806 247 824 259)(font "Arial" ))
-	(pt 804 260)
-	(pt 900 260)
-)
-(connector
-	(text "a1n" (rect 862 255 880 267)(font "Arial" ))
-	(pt 860 268)
-	(pt 900 268)
-)
-(connector
-	(text "a[0]" (rect 806 263 830 275)(font "Arial" ))
-	(pt 804 276)
-	(pt 900 276)
-)
-(connector
-	(text "eq[17]" (rect 966 243 1002 255)(font "Arial" ))
-	(pt 964 256)
-	(pt 1020 256)
 )
 (symbol
 	(rect 900 320 964 392)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst24" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst24" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -2028,46 +1331,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 862 323 874 335)(font "Arial" ))
-	(pt 860 336)
-	(pt 900 336)
-)
-(connector
-	(text "a[4]" (rect 806 331 830 343)(font "Arial" ))
-	(pt 804 344)
-	(pt 900 344)
-)
-(connector
-	(text "a3n" (rect 862 339 880 351)(font "Arial" ))
-	(pt 860 352)
-	(pt 900 352)
-)
-(connector
-	(text "a2n" (rect 806 347 824 359)(font "Arial" ))
-	(pt 804 360)
-	(pt 900 360)
-)
-(connector
-	(text "a[1]" (rect 862 355 886 367)(font "Arial" ))
-	(pt 860 368)
-	(pt 900 368)
-)
-(connector
-	(text "a0n" (rect 806 363 824 375)(font "Arial" ))
-	(pt 804 376)
-	(pt 900 376)
-)
-(connector
-	(text "eq[18]" (rect 966 343 1002 355)(font "Arial" ))
-	(pt 964 356)
-	(pt 1020 356)
 )
 (symbol
 	(rect 900 420 964 492)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst25" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst25" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -2123,46 +1391,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 862 423 874 435)(font "Arial" ))
-	(pt 860 436)
-	(pt 900 436)
-)
-(connector
-	(text "a[4]" (rect 806 431 830 443)(font "Arial" ))
-	(pt 804 444)
-	(pt 900 444)
-)
-(connector
-	(text "a3n" (rect 862 439 880 451)(font "Arial" ))
-	(pt 860 452)
-	(pt 900 452)
-)
-(connector
-	(text "a2n" (rect 806 447 824 459)(font "Arial" ))
-	(pt 804 460)
-	(pt 900 460)
-)
-(connector
-	(text "a[1]" (rect 862 455 886 467)(font "Arial" ))
-	(pt 860 468)
-	(pt 900 468)
-)
-(connector
-	(text "a[0]" (rect 806 463 830 475)(font "Arial" ))
-	(pt 804 476)
-	(pt 900 476)
-)
-(connector
-	(text "eq[19]" (rect 966 443 1002 455)(font "Arial" ))
-	(pt 964 456)
-	(pt 1020 456)
 )
 (symbol
 	(rect 900 520 964 592)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst26" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst26" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -2218,46 +1451,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 862 523 874 535)(font "Arial" ))
-	(pt 860 536)
-	(pt 900 536)
-)
-(connector
-	(text "a[4]" (rect 806 531 830 543)(font "Arial" ))
-	(pt 804 544)
-	(pt 900 544)
-)
-(connector
-	(text "a3n" (rect 862 539 880 551)(font "Arial" ))
-	(pt 860 552)
-	(pt 900 552)
-)
-(connector
-	(text "a[2]" (rect 806 547 830 559)(font "Arial" ))
-	(pt 804 560)
-	(pt 900 560)
-)
-(connector
-	(text "a1n" (rect 862 555 880 567)(font "Arial" ))
-	(pt 860 568)
-	(pt 900 568)
-)
-(connector
-	(text "a0n" (rect 806 563 824 575)(font "Arial" ))
-	(pt 804 576)
-	(pt 900 576)
-)
-(connector
-	(text "eq[20]" (rect 966 543 1002 555)(font "Arial" ))
-	(pt 964 556)
-	(pt 1020 556)
 )
 (symbol
 	(rect 900 620 964 692)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst27" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst27" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -2313,46 +1511,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 862 623 874 635)(font "Arial" ))
-	(pt 860 636)
-	(pt 900 636)
-)
-(connector
-	(text "a[4]" (rect 806 631 830 643)(font "Arial" ))
-	(pt 804 644)
-	(pt 900 644)
-)
-(connector
-	(text "a3n" (rect 862 639 880 651)(font "Arial" ))
-	(pt 860 652)
-	(pt 900 652)
-)
-(connector
-	(text "a[2]" (rect 806 647 830 659)(font "Arial" ))
-	(pt 804 660)
-	(pt 900 660)
-)
-(connector
-	(text "a1n" (rect 862 655 880 667)(font "Arial" ))
-	(pt 860 668)
-	(pt 900 668)
-)
-(connector
-	(text "a[0]" (rect 806 663 830 675)(font "Arial" ))
-	(pt 804 676)
-	(pt 900 676)
-)
-(connector
-	(text "eq[21]" (rect 966 643 1002 655)(font "Arial" ))
-	(pt 964 656)
-	(pt 1020 656)
 )
 (symbol
 	(rect 900 720 964 792)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst28" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst28" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -2408,46 +1571,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 862 723 874 735)(font "Arial" ))
-	(pt 860 736)
-	(pt 900 736)
-)
-(connector
-	(text "a[4]" (rect 806 731 830 743)(font "Arial" ))
-	(pt 804 744)
-	(pt 900 744)
-)
-(connector
-	(text "a3n" (rect 862 739 880 751)(font "Arial" ))
-	(pt 860 752)
-	(pt 900 752)
-)
-(connector
-	(text "a[2]" (rect 806 747 830 759)(font "Arial" ))
-	(pt 804 760)
-	(pt 900 760)
-)
-(connector
-	(text "a[1]" (rect 862 755 886 767)(font "Arial" ))
-	(pt 860 768)
-	(pt 900 768)
-)
-(connector
-	(text "a0n" (rect 806 763 824 775)(font "Arial" ))
-	(pt 804 776)
-	(pt 900 776)
-)
-(connector
-	(text "eq[22]" (rect 966 743 1002 755)(font "Arial" ))
-	(pt 964 756)
-	(pt 1020 756)
 )
 (symbol
 	(rect 900 820 964 892)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst29" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst29" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -2503,46 +1631,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 862 823 874 835)(font "Arial" ))
-	(pt 860 836)
-	(pt 900 836)
-)
-(connector
-	(text "a[4]" (rect 806 831 830 843)(font "Arial" ))
-	(pt 804 844)
-	(pt 900 844)
-)
-(connector
-	(text "a3n" (rect 862 839 880 851)(font "Arial" ))
-	(pt 860 852)
-	(pt 900 852)
-)
-(connector
-	(text "a[2]" (rect 806 847 830 859)(font "Arial" ))
-	(pt 804 860)
-	(pt 900 860)
-)
-(connector
-	(text "a[1]" (rect 862 855 886 867)(font "Arial" ))
-	(pt 860 868)
-	(pt 900 868)
-)
-(connector
-	(text "a[0]" (rect 806 863 830 875)(font "Arial" ))
-	(pt 804 876)
-	(pt 900 876)
-)
-(connector
-	(text "eq[23]" (rect 966 843 1002 855)(font "Arial" ))
-	(pt 964 856)
-	(pt 1020 856)
 )
 (symbol
 	(rect 1140 120 1204 192)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst30" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst30" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -2598,46 +1691,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 1102 123 1114 135)(font "Arial" ))
-	(pt 1100 136)
-	(pt 1140 136)
-)
-(connector
-	(text "a[4]" (rect 1046 131 1070 143)(font "Arial" ))
-	(pt 1044 144)
-	(pt 1140 144)
-)
-(connector
-	(text "a[3]" (rect 1102 139 1126 151)(font "Arial" ))
-	(pt 1100 152)
-	(pt 1140 152)
-)
-(connector
-	(text "a2n" (rect 1046 147 1064 159)(font "Arial" ))
-	(pt 1044 160)
-	(pt 1140 160)
-)
-(connector
-	(text "a1n" (rect 1102 155 1120 167)(font "Arial" ))
-	(pt 1100 168)
-	(pt 1140 168)
-)
-(connector
-	(text "a0n" (rect 1046 163 1064 175)(font "Arial" ))
-	(pt 1044 176)
-	(pt 1140 176)
-)
-(connector
-	(text "eq[24]" (rect 1206 143 1242 155)(font "Arial" ))
-	(pt 1204 156)
-	(pt 1260 156)
 )
 (symbol
 	(rect 1140 220 1204 292)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst31" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst31" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -2693,46 +1751,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 1102 223 1114 235)(font "Arial" ))
-	(pt 1100 236)
-	(pt 1140 236)
-)
-(connector
-	(text "a[4]" (rect 1046 231 1070 243)(font "Arial" ))
-	(pt 1044 244)
-	(pt 1140 244)
-)
-(connector
-	(text "a[3]" (rect 1102 239 1126 251)(font "Arial" ))
-	(pt 1100 252)
-	(pt 1140 252)
-)
-(connector
-	(text "a2n" (rect 1046 247 1064 259)(font "Arial" ))
-	(pt 1044 260)
-	(pt 1140 260)
-)
-(connector
-	(text "a1n" (rect 1102 255 1120 267)(font "Arial" ))
-	(pt 1100 268)
-	(pt 1140 268)
-)
-(connector
-	(text "a[0]" (rect 1046 263 1070 275)(font "Arial" ))
-	(pt 1044 276)
-	(pt 1140 276)
-)
-(connector
-	(text "eq[25]" (rect 1206 243 1242 255)(font "Arial" ))
-	(pt 1204 256)
-	(pt 1260 256)
 )
 (symbol
 	(rect 1140 320 1204 392)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst32" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst32" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -2788,46 +1811,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 1102 323 1114 335)(font "Arial" ))
-	(pt 1100 336)
-	(pt 1140 336)
-)
-(connector
-	(text "a[4]" (rect 1046 331 1070 343)(font "Arial" ))
-	(pt 1044 344)
-	(pt 1140 344)
-)
-(connector
-	(text "a[3]" (rect 1102 339 1126 351)(font "Arial" ))
-	(pt 1100 352)
-	(pt 1140 352)
-)
-(connector
-	(text "a2n" (rect 1046 347 1064 359)(font "Arial" ))
-	(pt 1044 360)
-	(pt 1140 360)
-)
-(connector
-	(text "a[1]" (rect 1102 355 1126 367)(font "Arial" ))
-	(pt 1100 368)
-	(pt 1140 368)
-)
-(connector
-	(text "a0n" (rect 1046 363 1064 375)(font "Arial" ))
-	(pt 1044 376)
-	(pt 1140 376)
-)
-(connector
-	(text "eq[26]" (rect 1206 343 1242 355)(font "Arial" ))
-	(pt 1204 356)
-	(pt 1260 356)
 )
 (symbol
 	(rect 1140 420 1204 492)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst33" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst33" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -2883,46 +1871,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 1102 423 1114 435)(font "Arial" ))
-	(pt 1100 436)
-	(pt 1140 436)
-)
-(connector
-	(text "a[4]" (rect 1046 431 1070 443)(font "Arial" ))
-	(pt 1044 444)
-	(pt 1140 444)
-)
-(connector
-	(text "a[3]" (rect 1102 439 1126 451)(font "Arial" ))
-	(pt 1100 452)
-	(pt 1140 452)
-)
-(connector
-	(text "a2n" (rect 1046 447 1064 459)(font "Arial" ))
-	(pt 1044 460)
-	(pt 1140 460)
-)
-(connector
-	(text "a[1]" (rect 1102 455 1126 467)(font "Arial" ))
-	(pt 1100 468)
-	(pt 1140 468)
-)
-(connector
-	(text "a[0]" (rect 1046 463 1070 475)(font "Arial" ))
-	(pt 1044 476)
-	(pt 1140 476)
-)
-(connector
-	(text "eq[27]" (rect 1206 443 1242 455)(font "Arial" ))
-	(pt 1204 456)
-	(pt 1260 456)
 )
 (symbol
 	(rect 1140 520 1204 592)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst34" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst34" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -2978,46 +1931,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 1102 523 1114 535)(font "Arial" ))
-	(pt 1100 536)
-	(pt 1140 536)
-)
-(connector
-	(text "a[4]" (rect 1046 531 1070 543)(font "Arial" ))
-	(pt 1044 544)
-	(pt 1140 544)
-)
-(connector
-	(text "a[3]" (rect 1102 539 1126 551)(font "Arial" ))
-	(pt 1100 552)
-	(pt 1140 552)
-)
-(connector
-	(text "a[2]" (rect 1046 547 1070 559)(font "Arial" ))
-	(pt 1044 560)
-	(pt 1140 560)
-)
-(connector
-	(text "a1n" (rect 1102 555 1120 567)(font "Arial" ))
-	(pt 1100 568)
-	(pt 1140 568)
-)
-(connector
-	(text "a0n" (rect 1046 563 1064 575)(font "Arial" ))
-	(pt 1044 576)
-	(pt 1140 576)
-)
-(connector
-	(text "eq[28]" (rect 1206 543 1242 555)(font "Arial" ))
-	(pt 1204 556)
-	(pt 1260 556)
 )
 (symbol
 	(rect 1140 620 1204 692)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst35" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst35" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -3073,46 +1991,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 1102 623 1114 635)(font "Arial" ))
-	(pt 1100 636)
-	(pt 1140 636)
-)
-(connector
-	(text "a[4]" (rect 1046 631 1070 643)(font "Arial" ))
-	(pt 1044 644)
-	(pt 1140 644)
-)
-(connector
-	(text "a[3]" (rect 1102 639 1126 651)(font "Arial" ))
-	(pt 1100 652)
-	(pt 1140 652)
-)
-(connector
-	(text "a[2]" (rect 1046 647 1070 659)(font "Arial" ))
-	(pt 1044 660)
-	(pt 1140 660)
-)
-(connector
-	(text "a1n" (rect 1102 655 1120 667)(font "Arial" ))
-	(pt 1100 668)
-	(pt 1140 668)
-)
-(connector
-	(text "a[0]" (rect 1046 663 1070 675)(font "Arial" ))
-	(pt 1044 676)
-	(pt 1140 676)
-)
-(connector
-	(text "eq[29]" (rect 1206 643 1242 655)(font "Arial" ))
-	(pt 1204 656)
-	(pt 1260 656)
 )
 (symbol
 	(rect 1140 720 1204 792)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst36" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst36" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -3168,46 +2051,11 @@ applicable agreement for further details.
 		(line (pt 14 12)(pt 14 60))
 		(arc (pt 30 60)(pt 30 12)(rect 6 12 54 60))
 	)
-)
-(connector
-	(text "en" (rect 1102 723 1114 735)(font "Arial" ))
-	(pt 1100 736)
-	(pt 1140 736)
-)
-(connector
-	(text "a[4]" (rect 1046 731 1070 743)(font "Arial" ))
-	(pt 1044 744)
-	(pt 1140 744)
-)
-(connector
-	(text "a[3]" (rect 1102 739 1126 751)(font "Arial" ))
-	(pt 1100 752)
-	(pt 1140 752)
-)
-(connector
-	(text "a[2]" (rect 1046 747 1070 759)(font "Arial" ))
-	(pt 1044 760)
-	(pt 1140 760)
-)
-(connector
-	(text "a[1]" (rect 1102 755 1126 767)(font "Arial" ))
-	(pt 1100 768)
-	(pt 1140 768)
-)
-(connector
-	(text "a0n" (rect 1046 763 1064 775)(font "Arial" ))
-	(pt 1044 776)
-	(pt 1140 776)
-)
-(connector
-	(text "eq[30]" (rect 1206 743 1242 755)(font "Arial" ))
-	(pt 1204 756)
-	(pt 1260 756)
 )
 (symbol
 	(rect 1140 820 1204 892)
 	(text "AND6" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "inst37" (rect 3 61 39 73)(font "Arial" ))
+	(text "inst37" (rect 3 61 32 73)(font "Arial" ))
 	(port
 		(pt 0 16)
 		(input)
@@ -3265,37 +2113,1189 @@ applicable agreement for further details.
 	)
 )
 (connector
-	(text "en" (rect 1102 823 1114 835)(font "Arial" ))
+	(text "a[4..0]" (rect 218 331 249 343)(font "Arial" ))
+	(pt 216 344)
+	(pt 280 344)
+	(bus)
+)
+(connector
+	(text "en" (rect 218 371 229 383)(font "Arial" ))
+	(pt 216 384)
+	(pt 280 384)
+)
+(connector
+	(text "eq[31..0]" (rect 1242 499 1285 511)(font "Arial" ))
+	(pt 1240 512)
+	(pt 1312 512)
+	(bus)
+)
+(connector
+	(text "a[4]" (rect 82 459 100 471)(font "Arial" ))
+	(pt 80 472)
+	(pt 128 472)
+)
+(connector
+	(text "a4n" (rect 186 459 203 471)(font "Arial" ))
+	(pt 184 472)
+	(pt 232 472)
+)
+(connector
+	(text "a[3]" (rect 82 515 100 527)(font "Arial" ))
+	(pt 80 528)
+	(pt 128 528)
+)
+(connector
+	(text "a3n" (rect 186 515 203 527)(font "Arial" ))
+	(pt 184 528)
+	(pt 232 528)
+)
+(connector
+	(text "a[2]" (rect 82 571 100 583)(font "Arial" ))
+	(pt 80 584)
+	(pt 128 584)
+)
+(connector
+	(text "a2n" (rect 186 571 203 583)(font "Arial" ))
+	(pt 184 584)
+	(pt 232 584)
+)
+(connector
+	(text "a[1]" (rect 82 627 100 639)(font "Arial" ))
+	(pt 80 640)
+	(pt 128 640)
+)
+(connector
+	(text "a1n" (rect 186 627 203 639)(font "Arial" ))
+	(pt 184 640)
+	(pt 232 640)
+)
+(connector
+	(text "a[0]" (rect 82 683 100 695)(font "Arial" ))
+	(pt 80 696)
+	(pt 128 696)
+)
+(connector
+	(text "a0n" (rect 186 683 203 695)(font "Arial" ))
+	(pt 184 696)
+	(pt 232 696)
+)
+(connector
+	(text "en" (rect 382 123 393 135)(font "Arial" ))
+	(pt 380 136)
+	(pt 420 136)
+)
+(connector
+	(text "a4n" (rect 326 131 343 143)(font "Arial" ))
+	(pt 324 144)
+	(pt 420 144)
+)
+(connector
+	(text "a3n" (rect 382 139 399 151)(font "Arial" ))
+	(pt 380 152)
+	(pt 420 152)
+)
+(connector
+	(text "a2n" (rect 326 147 343 159)(font "Arial" ))
+	(pt 324 160)
+	(pt 420 160)
+)
+(connector
+	(text "a1n" (rect 382 155 399 167)(font "Arial" ))
+	(pt 380 168)
+	(pt 420 168)
+)
+(connector
+	(text "a0n" (rect 326 163 343 175)(font "Arial" ))
+	(pt 324 176)
+	(pt 420 176)
+)
+(connector
+	(text "eq[0]" (rect 486 143 510 155)(font "Arial" ))
+	(pt 484 156)
+	(pt 540 156)
+)
+(connector
+	(text "en" (rect 382 223 393 235)(font "Arial" ))
+	(pt 380 236)
+	(pt 420 236)
+)
+(connector
+	(text "a4n" (rect 326 231 343 243)(font "Arial" ))
+	(pt 324 244)
+	(pt 420 244)
+)
+(connector
+	(text "a3n" (rect 382 239 399 251)(font "Arial" ))
+	(pt 380 252)
+	(pt 420 252)
+)
+(connector
+	(text "a2n" (rect 326 247 343 259)(font "Arial" ))
+	(pt 324 260)
+	(pt 420 260)
+)
+(connector
+	(text "a1n" (rect 382 255 399 267)(font "Arial" ))
+	(pt 380 268)
+	(pt 420 268)
+)
+(connector
+	(text "a[0]" (rect 326 263 344 275)(font "Arial" ))
+	(pt 324 276)
+	(pt 420 276)
+)
+(connector
+	(text "eq[1]" (rect 486 243 510 255)(font "Arial" ))
+	(pt 484 256)
+	(pt 540 256)
+)
+(connector
+	(text "en" (rect 382 323 393 335)(font "Arial" ))
+	(pt 380 336)
+	(pt 420 336)
+)
+(connector
+	(text "a4n" (rect 326 331 343 343)(font "Arial" ))
+	(pt 324 344)
+	(pt 420 344)
+)
+(connector
+	(text "a3n" (rect 382 339 399 351)(font "Arial" ))
+	(pt 380 352)
+	(pt 420 352)
+)
+(connector
+	(text "a2n" (rect 326 347 343 359)(font "Arial" ))
+	(pt 324 360)
+	(pt 420 360)
+)
+(connector
+	(text "a[1]" (rect 382 355 400 367)(font "Arial" ))
+	(pt 380 368)
+	(pt 420 368)
+)
+(connector
+	(text "a0n" (rect 326 363 343 375)(font "Arial" ))
+	(pt 324 376)
+	(pt 420 376)
+)
+(connector
+	(text "eq[2]" (rect 486 343 510 355)(font "Arial" ))
+	(pt 484 356)
+	(pt 540 356)
+)
+(connector
+	(text "en" (rect 382 423 393 435)(font "Arial" ))
+	(pt 380 436)
+	(pt 420 436)
+)
+(connector
+	(text "a4n" (rect 326 431 343 443)(font "Arial" ))
+	(pt 324 444)
+	(pt 420 444)
+)
+(connector
+	(text "a3n" (rect 382 439 399 451)(font "Arial" ))
+	(pt 380 452)
+	(pt 420 452)
+)
+(connector
+	(text "a2n" (rect 326 447 343 459)(font "Arial" ))
+	(pt 324 460)
+	(pt 420 460)
+)
+(connector
+	(text "a[1]" (rect 382 455 400 467)(font "Arial" ))
+	(pt 380 468)
+	(pt 420 468)
+)
+(connector
+	(text "a[0]" (rect 326 463 344 475)(font "Arial" ))
+	(pt 324 476)
+	(pt 420 476)
+)
+(connector
+	(text "eq[3]" (rect 486 443 510 455)(font "Arial" ))
+	(pt 484 456)
+	(pt 540 456)
+)
+(connector
+	(text "en" (rect 382 523 393 535)(font "Arial" ))
+	(pt 380 536)
+	(pt 420 536)
+)
+(connector
+	(text "a4n" (rect 326 531 343 543)(font "Arial" ))
+	(pt 324 544)
+	(pt 420 544)
+)
+(connector
+	(text "a3n" (rect 382 539 399 551)(font "Arial" ))
+	(pt 380 552)
+	(pt 420 552)
+)
+(connector
+	(text "a[2]" (rect 326 547 344 559)(font "Arial" ))
+	(pt 324 560)
+	(pt 420 560)
+)
+(connector
+	(text "a1n" (rect 382 555 399 567)(font "Arial" ))
+	(pt 380 568)
+	(pt 420 568)
+)
+(connector
+	(text "a0n" (rect 326 563 343 575)(font "Arial" ))
+	(pt 324 576)
+	(pt 420 576)
+)
+(connector
+	(text "eq[4]" (rect 486 543 510 555)(font "Arial" ))
+	(pt 484 556)
+	(pt 540 556)
+)
+(connector
+	(text "en" (rect 382 623 393 635)(font "Arial" ))
+	(pt 380 636)
+	(pt 420 636)
+)
+(connector
+	(text "a4n" (rect 326 631 343 643)(font "Arial" ))
+	(pt 324 644)
+	(pt 420 644)
+)
+(connector
+	(text "a3n" (rect 382 639 399 651)(font "Arial" ))
+	(pt 380 652)
+	(pt 420 652)
+)
+(connector
+	(text "a[2]" (rect 326 647 344 659)(font "Arial" ))
+	(pt 324 660)
+	(pt 420 660)
+)
+(connector
+	(text "a1n" (rect 382 655 399 667)(font "Arial" ))
+	(pt 380 668)
+	(pt 420 668)
+)
+(connector
+	(text "a[0]" (rect 326 663 344 675)(font "Arial" ))
+	(pt 324 676)
+	(pt 420 676)
+)
+(connector
+	(text "eq[5]" (rect 486 643 510 655)(font "Arial" ))
+	(pt 484 656)
+	(pt 540 656)
+)
+(connector
+	(text "en" (rect 382 723 393 735)(font "Arial" ))
+	(pt 380 736)
+	(pt 420 736)
+)
+(connector
+	(text "a4n" (rect 326 731 343 743)(font "Arial" ))
+	(pt 324 744)
+	(pt 420 744)
+)
+(connector
+	(text "a3n" (rect 382 739 399 751)(font "Arial" ))
+	(pt 380 752)
+	(pt 420 752)
+)
+(connector
+	(text "a[2]" (rect 326 747 344 759)(font "Arial" ))
+	(pt 324 760)
+	(pt 420 760)
+)
+(connector
+	(text "a[1]" (rect 382 755 400 767)(font "Arial" ))
+	(pt 380 768)
+	(pt 420 768)
+)
+(connector
+	(text "a0n" (rect 326 763 343 775)(font "Arial" ))
+	(pt 324 776)
+	(pt 420 776)
+)
+(connector
+	(text "eq[6]" (rect 486 743 510 755)(font "Arial" ))
+	(pt 484 756)
+	(pt 540 756)
+)
+(connector
+	(text "en" (rect 382 823 393 835)(font "Arial" ))
+	(pt 380 836)
+	(pt 420 836)
+)
+(connector
+	(text "a4n" (rect 326 831 343 843)(font "Arial" ))
+	(pt 324 844)
+	(pt 420 844)
+)
+(connector
+	(text "a3n" (rect 382 839 399 851)(font "Arial" ))
+	(pt 380 852)
+	(pt 420 852)
+)
+(connector
+	(text "a[2]" (rect 326 847 344 859)(font "Arial" ))
+	(pt 324 860)
+	(pt 420 860)
+)
+(connector
+	(text "a[1]" (rect 382 855 400 867)(font "Arial" ))
+	(pt 380 868)
+	(pt 420 868)
+)
+(connector
+	(text "a[0]" (rect 326 863 344 875)(font "Arial" ))
+	(pt 324 876)
+	(pt 420 876)
+)
+(connector
+	(text "eq[7]" (rect 486 843 510 855)(font "Arial" ))
+	(pt 484 856)
+	(pt 540 856)
+)
+(connector
+	(text "en" (rect 622 123 633 135)(font "Arial" ))
+	(pt 620 136)
+	(pt 660 136)
+)
+(connector
+	(text "a4n" (rect 566 131 583 143)(font "Arial" ))
+	(pt 564 144)
+	(pt 660 144)
+)
+(connector
+	(text "a[3]" (rect 622 139 640 151)(font "Arial" ))
+	(pt 620 152)
+	(pt 660 152)
+)
+(connector
+	(text "a2n" (rect 566 147 583 159)(font "Arial" ))
+	(pt 564 160)
+	(pt 660 160)
+)
+(connector
+	(text "a1n" (rect 622 155 639 167)(font "Arial" ))
+	(pt 620 168)
+	(pt 660 168)
+)
+(connector
+	(text "a0n" (rect 566 163 583 175)(font "Arial" ))
+	(pt 564 176)
+	(pt 660 176)
+)
+(connector
+	(text "eq[8]" (rect 726 143 750 155)(font "Arial" ))
+	(pt 724 156)
+	(pt 780 156)
+)
+(connector
+	(text "en" (rect 622 223 633 235)(font "Arial" ))
+	(pt 620 236)
+	(pt 660 236)
+)
+(connector
+	(text "a4n" (rect 566 231 583 243)(font "Arial" ))
+	(pt 564 244)
+	(pt 660 244)
+)
+(connector
+	(text "a[3]" (rect 622 239 640 251)(font "Arial" ))
+	(pt 620 252)
+	(pt 660 252)
+)
+(connector
+	(text "a2n" (rect 566 247 583 259)(font "Arial" ))
+	(pt 564 260)
+	(pt 660 260)
+)
+(connector
+	(text "a1n" (rect 622 255 639 267)(font "Arial" ))
+	(pt 620 268)
+	(pt 660 268)
+)
+(connector
+	(text "a[0]" (rect 566 263 584 275)(font "Arial" ))
+	(pt 564 276)
+	(pt 660 276)
+)
+(connector
+	(text "eq[9]" (rect 726 243 750 255)(font "Arial" ))
+	(pt 724 256)
+	(pt 780 256)
+)
+(connector
+	(text "en" (rect 622 323 633 335)(font "Arial" ))
+	(pt 620 336)
+	(pt 660 336)
+)
+(connector
+	(text "a4n" (rect 566 331 583 343)(font "Arial" ))
+	(pt 564 344)
+	(pt 660 344)
+)
+(connector
+	(text "a[3]" (rect 622 339 640 351)(font "Arial" ))
+	(pt 620 352)
+	(pt 660 352)
+)
+(connector
+	(text "a2n" (rect 566 347 583 359)(font "Arial" ))
+	(pt 564 360)
+	(pt 660 360)
+)
+(connector
+	(text "a[1]" (rect 622 355 640 367)(font "Arial" ))
+	(pt 620 368)
+	(pt 660 368)
+)
+(connector
+	(text "a0n" (rect 566 363 583 375)(font "Arial" ))
+	(pt 564 376)
+	(pt 660 376)
+)
+(connector
+	(text "eq[10]" (rect 726 343 756 355)(font "Arial" ))
+	(pt 724 356)
+	(pt 780 356)
+)
+(connector
+	(text "en" (rect 622 423 633 435)(font "Arial" ))
+	(pt 620 436)
+	(pt 660 436)
+)
+(connector
+	(text "a4n" (rect 566 431 583 443)(font "Arial" ))
+	(pt 564 444)
+	(pt 660 444)
+)
+(connector
+	(text "a[3]" (rect 622 439 640 451)(font "Arial" ))
+	(pt 620 452)
+	(pt 660 452)
+)
+(connector
+	(text "a2n" (rect 566 447 583 459)(font "Arial" ))
+	(pt 564 460)
+	(pt 660 460)
+)
+(connector
+	(text "a[1]" (rect 622 455 640 467)(font "Arial" ))
+	(pt 620 468)
+	(pt 660 468)
+)
+(connector
+	(text "a[0]" (rect 566 463 584 475)(font "Arial" ))
+	(pt 564 476)
+	(pt 660 476)
+)
+(connector
+	(text "eq[11]" (rect 726 443 756 455)(font "Arial" ))
+	(pt 724 456)
+	(pt 780 456)
+)
+(connector
+	(text "en" (rect 622 523 633 535)(font "Arial" ))
+	(pt 620 536)
+	(pt 660 536)
+)
+(connector
+	(text "a4n" (rect 566 531 583 543)(font "Arial" ))
+	(pt 564 544)
+	(pt 660 544)
+)
+(connector
+	(text "a[3]" (rect 622 539 640 551)(font "Arial" ))
+	(pt 620 552)
+	(pt 660 552)
+)
+(connector
+	(text "a[2]" (rect 566 547 584 559)(font "Arial" ))
+	(pt 564 560)
+	(pt 660 560)
+)
+(connector
+	(text "a1n" (rect 622 555 639 567)(font "Arial" ))
+	(pt 620 568)
+	(pt 660 568)
+)
+(connector
+	(text "a0n" (rect 566 563 583 575)(font "Arial" ))
+	(pt 564 576)
+	(pt 660 576)
+)
+(connector
+	(text "eq[12]" (rect 726 543 756 555)(font "Arial" ))
+	(pt 724 556)
+	(pt 780 556)
+)
+(connector
+	(text "en" (rect 622 623 633 635)(font "Arial" ))
+	(pt 620 636)
+	(pt 660 636)
+)
+(connector
+	(text "a4n" (rect 566 631 583 643)(font "Arial" ))
+	(pt 564 644)
+	(pt 660 644)
+)
+(connector
+	(text "a[3]" (rect 622 639 640 651)(font "Arial" ))
+	(pt 620 652)
+	(pt 660 652)
+)
+(connector
+	(text "a[2]" (rect 566 647 584 659)(font "Arial" ))
+	(pt 564 660)
+	(pt 660 660)
+)
+(connector
+	(text "a1n" (rect 622 655 639 667)(font "Arial" ))
+	(pt 620 668)
+	(pt 660 668)
+)
+(connector
+	(text "a[0]" (rect 566 663 584 675)(font "Arial" ))
+	(pt 564 676)
+	(pt 660 676)
+)
+(connector
+	(text "eq[13]" (rect 726 643 756 655)(font "Arial" ))
+	(pt 724 656)
+	(pt 780 656)
+)
+(connector
+	(text "en" (rect 622 723 633 735)(font "Arial" ))
+	(pt 620 736)
+	(pt 660 736)
+)
+(connector
+	(text "a4n" (rect 566 731 583 743)(font "Arial" ))
+	(pt 564 744)
+	(pt 660 744)
+)
+(connector
+	(text "a[3]" (rect 622 739 640 751)(font "Arial" ))
+	(pt 620 752)
+	(pt 660 752)
+)
+(connector
+	(text "a[2]" (rect 566 747 584 759)(font "Arial" ))
+	(pt 564 760)
+	(pt 660 760)
+)
+(connector
+	(text "a[1]" (rect 622 755 640 767)(font "Arial" ))
+	(pt 620 768)
+	(pt 660 768)
+)
+(connector
+	(text "a0n" (rect 566 763 583 775)(font "Arial" ))
+	(pt 564 776)
+	(pt 660 776)
+)
+(connector
+	(text "eq[14]" (rect 726 743 756 755)(font "Arial" ))
+	(pt 724 756)
+	(pt 780 756)
+)
+(connector
+	(text "en" (rect 622 823 633 835)(font "Arial" ))
+	(pt 620 836)
+	(pt 660 836)
+)
+(connector
+	(text "a4n" (rect 566 831 583 843)(font "Arial" ))
+	(pt 564 844)
+	(pt 660 844)
+)
+(connector
+	(text "a[3]" (rect 622 839 640 851)(font "Arial" ))
+	(pt 620 852)
+	(pt 660 852)
+)
+(connector
+	(text "a[2]" (rect 566 847 584 859)(font "Arial" ))
+	(pt 564 860)
+	(pt 660 860)
+)
+(connector
+	(text "a[1]" (rect 622 855 640 867)(font "Arial" ))
+	(pt 620 868)
+	(pt 660 868)
+)
+(connector
+	(text "a[0]" (rect 566 863 584 875)(font "Arial" ))
+	(pt 564 876)
+	(pt 660 876)
+)
+(connector
+	(text "eq[15]" (rect 726 843 756 855)(font "Arial" ))
+	(pt 724 856)
+	(pt 780 856)
+)
+(connector
+	(text "en" (rect 862 123 873 135)(font "Arial" ))
+	(pt 860 136)
+	(pt 900 136)
+)
+(connector
+	(text "a[4]" (rect 806 131 824 143)(font "Arial" ))
+	(pt 804 144)
+	(pt 900 144)
+)
+(connector
+	(text "a3n" (rect 862 139 879 151)(font "Arial" ))
+	(pt 860 152)
+	(pt 900 152)
+)
+(connector
+	(text "a2n" (rect 806 147 823 159)(font "Arial" ))
+	(pt 804 160)
+	(pt 900 160)
+)
+(connector
+	(text "a1n" (rect 862 155 879 167)(font "Arial" ))
+	(pt 860 168)
+	(pt 900 168)
+)
+(connector
+	(text "a0n" (rect 806 163 823 175)(font "Arial" ))
+	(pt 804 176)
+	(pt 900 176)
+)
+(connector
+	(text "eq[16]" (rect 966 143 996 155)(font "Arial" ))
+	(pt 964 156)
+	(pt 1020 156)
+)
+(connector
+	(text "en" (rect 862 223 873 235)(font "Arial" ))
+	(pt 860 236)
+	(pt 900 236)
+)
+(connector
+	(text "a[4]" (rect 806 231 824 243)(font "Arial" ))
+	(pt 804 244)
+	(pt 900 244)
+)
+(connector
+	(text "a3n" (rect 862 239 879 251)(font "Arial" ))
+	(pt 860 252)
+	(pt 900 252)
+)
+(connector
+	(text "a2n" (rect 806 247 823 259)(font "Arial" ))
+	(pt 804 260)
+	(pt 900 260)
+)
+(connector
+	(text "a1n" (rect 862 255 879 267)(font "Arial" ))
+	(pt 860 268)
+	(pt 900 268)
+)
+(connector
+	(text "a[0]" (rect 806 263 824 275)(font "Arial" ))
+	(pt 804 276)
+	(pt 900 276)
+)
+(connector
+	(text "eq[17]" (rect 966 243 996 255)(font "Arial" ))
+	(pt 964 256)
+	(pt 1020 256)
+)
+(connector
+	(text "en" (rect 862 323 873 335)(font "Arial" ))
+	(pt 860 336)
+	(pt 900 336)
+)
+(connector
+	(text "a[4]" (rect 806 331 824 343)(font "Arial" ))
+	(pt 804 344)
+	(pt 900 344)
+)
+(connector
+	(text "a3n" (rect 862 339 879 351)(font "Arial" ))
+	(pt 860 352)
+	(pt 900 352)
+)
+(connector
+	(text "a2n" (rect 806 347 823 359)(font "Arial" ))
+	(pt 804 360)
+	(pt 900 360)
+)
+(connector
+	(text "a[1]" (rect 862 355 880 367)(font "Arial" ))
+	(pt 860 368)
+	(pt 900 368)
+)
+(connector
+	(text "a0n" (rect 806 363 823 375)(font "Arial" ))
+	(pt 804 376)
+	(pt 900 376)
+)
+(connector
+	(text "eq[18]" (rect 966 343 996 355)(font "Arial" ))
+	(pt 964 356)
+	(pt 1020 356)
+)
+(connector
+	(text "en" (rect 862 423 873 435)(font "Arial" ))
+	(pt 860 436)
+	(pt 900 436)
+)
+(connector
+	(text "a[4]" (rect 806 431 824 443)(font "Arial" ))
+	(pt 804 444)
+	(pt 900 444)
+)
+(connector
+	(text "a3n" (rect 862 439 879 451)(font "Arial" ))
+	(pt 860 452)
+	(pt 900 452)
+)
+(connector
+	(text "a2n" (rect 806 447 823 459)(font "Arial" ))
+	(pt 804 460)
+	(pt 900 460)
+)
+(connector
+	(text "a[1]" (rect 862 455 880 467)(font "Arial" ))
+	(pt 860 468)
+	(pt 900 468)
+)
+(connector
+	(text "a[0]" (rect 806 463 824 475)(font "Arial" ))
+	(pt 804 476)
+	(pt 900 476)
+)
+(connector
+	(text "eq[19]" (rect 966 443 996 455)(font "Arial" ))
+	(pt 964 456)
+	(pt 1020 456)
+)
+(connector
+	(text "en" (rect 862 523 873 535)(font "Arial" ))
+	(pt 860 536)
+	(pt 900 536)
+)
+(connector
+	(text "a[4]" (rect 806 531 824 543)(font "Arial" ))
+	(pt 804 544)
+	(pt 900 544)
+)
+(connector
+	(text "a3n" (rect 862 539 879 551)(font "Arial" ))
+	(pt 860 552)
+	(pt 900 552)
+)
+(connector
+	(text "a[2]" (rect 806 547 824 559)(font "Arial" ))
+	(pt 804 560)
+	(pt 900 560)
+)
+(connector
+	(text "a1n" (rect 862 555 879 567)(font "Arial" ))
+	(pt 860 568)
+	(pt 900 568)
+)
+(connector
+	(text "a0n" (rect 806 563 823 575)(font "Arial" ))
+	(pt 804 576)
+	(pt 900 576)
+)
+(connector
+	(text "eq[20]" (rect 966 543 996 555)(font "Arial" ))
+	(pt 964 556)
+	(pt 1020 556)
+)
+(connector
+	(text "en" (rect 862 623 873 635)(font "Arial" ))
+	(pt 860 636)
+	(pt 900 636)
+)
+(connector
+	(text "a[4]" (rect 806 631 824 643)(font "Arial" ))
+	(pt 804 644)
+	(pt 900 644)
+)
+(connector
+	(text "a3n" (rect 862 639 879 651)(font "Arial" ))
+	(pt 860 652)
+	(pt 900 652)
+)
+(connector
+	(text "a[2]" (rect 806 647 824 659)(font "Arial" ))
+	(pt 804 660)
+	(pt 900 660)
+)
+(connector
+	(text "a1n" (rect 862 655 879 667)(font "Arial" ))
+	(pt 860 668)
+	(pt 900 668)
+)
+(connector
+	(text "a[0]" (rect 806 663 824 675)(font "Arial" ))
+	(pt 804 676)
+	(pt 900 676)
+)
+(connector
+	(text "eq[21]" (rect 966 643 996 655)(font "Arial" ))
+	(pt 964 656)
+	(pt 1020 656)
+)
+(connector
+	(text "en" (rect 862 723 873 735)(font "Arial" ))
+	(pt 860 736)
+	(pt 900 736)
+)
+(connector
+	(text "a[4]" (rect 806 731 824 743)(font "Arial" ))
+	(pt 804 744)
+	(pt 900 744)
+)
+(connector
+	(text "a3n" (rect 862 739 879 751)(font "Arial" ))
+	(pt 860 752)
+	(pt 900 752)
+)
+(connector
+	(text "a[2]" (rect 806 747 824 759)(font "Arial" ))
+	(pt 804 760)
+	(pt 900 760)
+)
+(connector
+	(text "a[1]" (rect 862 755 880 767)(font "Arial" ))
+	(pt 860 768)
+	(pt 900 768)
+)
+(connector
+	(text "a0n" (rect 806 763 823 775)(font "Arial" ))
+	(pt 804 776)
+	(pt 900 776)
+)
+(connector
+	(text "eq[22]" (rect 966 743 996 755)(font "Arial" ))
+	(pt 964 756)
+	(pt 1020 756)
+)
+(connector
+	(text "en" (rect 862 823 873 835)(font "Arial" ))
+	(pt 860 836)
+	(pt 900 836)
+)
+(connector
+	(text "a[4]" (rect 806 831 824 843)(font "Arial" ))
+	(pt 804 844)
+	(pt 900 844)
+)
+(connector
+	(text "a3n" (rect 862 839 879 851)(font "Arial" ))
+	(pt 860 852)
+	(pt 900 852)
+)
+(connector
+	(text "a[2]" (rect 806 847 824 859)(font "Arial" ))
+	(pt 804 860)
+	(pt 900 860)
+)
+(connector
+	(text "a[1]" (rect 862 855 880 867)(font "Arial" ))
+	(pt 860 868)
+	(pt 900 868)
+)
+(connector
+	(text "a[0]" (rect 806 863 824 875)(font "Arial" ))
+	(pt 804 876)
+	(pt 900 876)
+)
+(connector
+	(text "eq[23]" (rect 966 843 996 855)(font "Arial" ))
+	(pt 964 856)
+	(pt 1020 856)
+)
+(connector
+	(text "en" (rect 1102 123 1113 135)(font "Arial" ))
+	(pt 1100 136)
+	(pt 1140 136)
+)
+(connector
+	(text "a[4]" (rect 1046 131 1064 143)(font "Arial" ))
+	(pt 1044 144)
+	(pt 1140 144)
+)
+(connector
+	(text "a[3]" (rect 1102 139 1120 151)(font "Arial" ))
+	(pt 1100 152)
+	(pt 1140 152)
+)
+(connector
+	(text "a2n" (rect 1046 147 1063 159)(font "Arial" ))
+	(pt 1044 160)
+	(pt 1140 160)
+)
+(connector
+	(text "a1n" (rect 1102 155 1119 167)(font "Arial" ))
+	(pt 1100 168)
+	(pt 1140 168)
+)
+(connector
+	(text "a0n" (rect 1046 163 1063 175)(font "Arial" ))
+	(pt 1044 176)
+	(pt 1140 176)
+)
+(connector
+	(text "eq[24]" (rect 1206 143 1236 155)(font "Arial" ))
+	(pt 1204 156)
+	(pt 1260 156)
+)
+(connector
+	(text "en" (rect 1102 223 1113 235)(font "Arial" ))
+	(pt 1100 236)
+	(pt 1140 236)
+)
+(connector
+	(text "a[4]" (rect 1046 231 1064 243)(font "Arial" ))
+	(pt 1044 244)
+	(pt 1140 244)
+)
+(connector
+	(text "a[3]" (rect 1102 239 1120 251)(font "Arial" ))
+	(pt 1100 252)
+	(pt 1140 252)
+)
+(connector
+	(text "a2n" (rect 1046 247 1063 259)(font "Arial" ))
+	(pt 1044 260)
+	(pt 1140 260)
+)
+(connector
+	(text "a1n" (rect 1102 255 1119 267)(font "Arial" ))
+	(pt 1100 268)
+	(pt 1140 268)
+)
+(connector
+	(text "a[0]" (rect 1046 263 1064 275)(font "Arial" ))
+	(pt 1044 276)
+	(pt 1140 276)
+)
+(connector
+	(text "eq[25]" (rect 1206 243 1236 255)(font "Arial" ))
+	(pt 1204 256)
+	(pt 1260 256)
+)
+(connector
+	(text "en" (rect 1102 323 1113 335)(font "Arial" ))
+	(pt 1100 336)
+	(pt 1140 336)
+)
+(connector
+	(text "a[4]" (rect 1046 331 1064 343)(font "Arial" ))
+	(pt 1044 344)
+	(pt 1140 344)
+)
+(connector
+	(text "a[3]" (rect 1102 339 1120 351)(font "Arial" ))
+	(pt 1100 352)
+	(pt 1140 352)
+)
+(connector
+	(text "a2n" (rect 1046 347 1063 359)(font "Arial" ))
+	(pt 1044 360)
+	(pt 1140 360)
+)
+(connector
+	(text "a[1]" (rect 1102 355 1120 367)(font "Arial" ))
+	(pt 1100 368)
+	(pt 1140 368)
+)
+(connector
+	(text "a0n" (rect 1046 363 1063 375)(font "Arial" ))
+	(pt 1044 376)
+	(pt 1140 376)
+)
+(connector
+	(text "eq[26]" (rect 1206 343 1236 355)(font "Arial" ))
+	(pt 1204 356)
+	(pt 1260 356)
+)
+(connector
+	(text "en" (rect 1102 423 1113 435)(font "Arial" ))
+	(pt 1100 436)
+	(pt 1140 436)
+)
+(connector
+	(text "a[4]" (rect 1046 431 1064 443)(font "Arial" ))
+	(pt 1044 444)
+	(pt 1140 444)
+)
+(connector
+	(text "a[3]" (rect 1102 439 1120 451)(font "Arial" ))
+	(pt 1100 452)
+	(pt 1140 452)
+)
+(connector
+	(text "a2n" (rect 1046 447 1063 459)(font "Arial" ))
+	(pt 1044 460)
+	(pt 1140 460)
+)
+(connector
+	(text "a[1]" (rect 1102 455 1120 467)(font "Arial" ))
+	(pt 1100 468)
+	(pt 1140 468)
+)
+(connector
+	(text "a[0]" (rect 1046 463 1064 475)(font "Arial" ))
+	(pt 1044 476)
+	(pt 1140 476)
+)
+(connector
+	(text "eq[27]" (rect 1206 443 1236 455)(font "Arial" ))
+	(pt 1204 456)
+	(pt 1260 456)
+)
+(connector
+	(text "en" (rect 1102 523 1113 535)(font "Arial" ))
+	(pt 1100 536)
+	(pt 1140 536)
+)
+(connector
+	(text "a[4]" (rect 1046 531 1064 543)(font "Arial" ))
+	(pt 1044 544)
+	(pt 1140 544)
+)
+(connector
+	(text "a[3]" (rect 1102 539 1120 551)(font "Arial" ))
+	(pt 1100 552)
+	(pt 1140 552)
+)
+(connector
+	(text "a[2]" (rect 1046 547 1064 559)(font "Arial" ))
+	(pt 1044 560)
+	(pt 1140 560)
+)
+(connector
+	(text "a1n" (rect 1102 555 1119 567)(font "Arial" ))
+	(pt 1100 568)
+	(pt 1140 568)
+)
+(connector
+	(text "a0n" (rect 1046 563 1063 575)(font "Arial" ))
+	(pt 1044 576)
+	(pt 1140 576)
+)
+(connector
+	(text "eq[28]" (rect 1206 543 1236 555)(font "Arial" ))
+	(pt 1204 556)
+	(pt 1260 556)
+)
+(connector
+	(text "en" (rect 1102 623 1113 635)(font "Arial" ))
+	(pt 1100 636)
+	(pt 1140 636)
+)
+(connector
+	(text "a[4]" (rect 1046 631 1064 643)(font "Arial" ))
+	(pt 1044 644)
+	(pt 1140 644)
+)
+(connector
+	(text "a[3]" (rect 1102 639 1120 651)(font "Arial" ))
+	(pt 1100 652)
+	(pt 1140 652)
+)
+(connector
+	(text "a[2]" (rect 1046 647 1064 659)(font "Arial" ))
+	(pt 1044 660)
+	(pt 1140 660)
+)
+(connector
+	(text "a1n" (rect 1102 655 1119 667)(font "Arial" ))
+	(pt 1100 668)
+	(pt 1140 668)
+)
+(connector
+	(text "a[0]" (rect 1046 663 1064 675)(font "Arial" ))
+	(pt 1044 676)
+	(pt 1140 676)
+)
+(connector
+	(text "eq[29]" (rect 1206 643 1236 655)(font "Arial" ))
+	(pt 1204 656)
+	(pt 1260 656)
+)
+(connector
+	(text "en" (rect 1102 723 1113 735)(font "Arial" ))
+	(pt 1100 736)
+	(pt 1140 736)
+)
+(connector
+	(text "a[4]" (rect 1046 731 1064 743)(font "Arial" ))
+	(pt 1044 744)
+	(pt 1140 744)
+)
+(connector
+	(text "a[3]" (rect 1102 739 1120 751)(font "Arial" ))
+	(pt 1100 752)
+	(pt 1140 752)
+)
+(connector
+	(text "a[2]" (rect 1046 747 1064 759)(font "Arial" ))
+	(pt 1044 760)
+	(pt 1140 760)
+)
+(connector
+	(text "a[1]" (rect 1102 755 1120 767)(font "Arial" ))
+	(pt 1100 768)
+	(pt 1140 768)
+)
+(connector
+	(text "a0n" (rect 1046 763 1063 775)(font "Arial" ))
+	(pt 1044 776)
+	(pt 1140 776)
+)
+(connector
+	(text "eq[30]" (rect 1206 743 1236 755)(font "Arial" ))
+	(pt 1204 756)
+	(pt 1260 756)
+)
+(connector
+	(text "en" (rect 1102 823 1113 835)(font "Arial" ))
 	(pt 1100 836)
 	(pt 1140 836)
 )
 (connector
-	(text "a[4]" (rect 1046 831 1070 843)(font "Arial" ))
+	(text "a[4]" (rect 1046 831 1064 843)(font "Arial" ))
 	(pt 1044 844)
 	(pt 1140 844)
 )
 (connector
-	(text "a[3]" (rect 1102 839 1126 851)(font "Arial" ))
+	(text "a[3]" (rect 1102 839 1120 851)(font "Arial" ))
 	(pt 1100 852)
 	(pt 1140 852)
 )
 (connector
-	(text "a[2]" (rect 1046 847 1070 859)(font "Arial" ))
+	(text "a[2]" (rect 1046 847 1064 859)(font "Arial" ))
 	(pt 1044 860)
 	(pt 1140 860)
 )
 (connector
-	(text "a[1]" (rect 1102 855 1126 867)(font "Arial" ))
+	(text "a[1]" (rect 1102 855 1120 867)(font "Arial" ))
 	(pt 1100 868)
 	(pt 1140 868)
 )
 (connector
-	(text "a[0]" (rect 1046 863 1070 875)(font "Arial" ))
+	(text "a[0]" (rect 1046 863 1064 875)(font "Arial" ))
 	(pt 1044 876)
 	(pt 1140 876)
 )
 (connector
-	(text "eq[31]" (rect 1206 843 1242 855)(font "Arial" ))
+	(text "eq[31]" (rect 1206 843 1236 855)(font "Arial" ))
 	(pt 1204 856)
 	(pt 1260 856)
 )

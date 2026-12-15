@@ -23,7 +23,7 @@ applicable agreement for further details.
 	(input)
 	(rect 440 288 608 304)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "clk" (rect 5 0 20 12)(font "Arial" ))
+	(text "clk" (rect 5 0 19 12)(font "Arial" ))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -39,7 +39,7 @@ applicable agreement for further details.
 	(input)
 	(rect 440 304 608 320)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "rst" (rect 5 0 17 10)(font "Arial" (font_size 6)))
+	(text "rst" (rect 5 0 16 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -55,7 +55,7 @@ applicable agreement for further details.
 	(input)
 	(rect 440 320 608 336)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "flush" (rect 5 0 24 10)(font "Arial" (font_size 6)))
+	(text "flush" (rect 5 0 23 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -71,7 +71,7 @@ applicable agreement for further details.
 	(input)
 	(rect 440 336 608 352)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "ctrl_in[9..0]" (rect 5 0 49 10)(font "Arial" (font_size 6)))
+	(text "ctrl_in[9..0]" (rect 5 0 48 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -87,7 +87,7 @@ applicable agreement for further details.
 	(input)
 	(rect 440 352 608 368)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "pc4_in[31..0]" (rect 5 0 55 10)(font "Arial" (font_size 6)))
+	(text "pc4_in[31..0]" (rect 5 0 54 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -103,7 +103,7 @@ applicable agreement for further details.
 	(input)
 	(rect 440 368 608 384)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "rd1_in[31..0]" (rect 5 0 54 10)(font "Arial" (font_size 6)))
+	(text "rd1_in[31..0]" (rect 5 0 53 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -119,7 +119,7 @@ applicable agreement for further details.
 	(input)
 	(rect 440 384 608 400)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "rd2_in[31..0]" (rect 5 0 54 10)(font "Arial" (font_size 6)))
+	(text "rd2_in[31..0]" (rect 5 0 53 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -135,7 +135,7 @@ applicable agreement for further details.
 	(input)
 	(rect 440 400 608 416)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "imm_in[31..0]" (rect 5 0 57 10)(font "Arial" (font_size 6)))
+	(text "imm_in[31..0]" (rect 5 0 56 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -151,7 +151,7 @@ applicable agreement for further details.
 	(input)
 	(rect 440 416 608 432)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "rs_in[4..0]" (rect 5 0 44 10)(font "Arial" (font_size 6)))
+	(text "rs_in[4..0]" (rect 5 0 43 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -167,7 +167,7 @@ applicable agreement for further details.
 	(input)
 	(rect 440 432 608 448)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "rt_in[4..0]" (rect 5 0 42 10)(font "Arial" (font_size 6)))
+	(text "rt_in[4..0]" (rect 5 0 41 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -183,7 +183,7 @@ applicable agreement for further details.
 	(input)
 	(rect 440 448 608 464)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
-	(text "rd_in[4..0]" (rect 5 0 44 10)(font "Arial" (font_size 6)))
+	(text "rd_in[4..0]" (rect 5 0 43 10)(font "Arial" (font_size 6)))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -261,7 +261,7 @@ applicable agreement for further details.
 )
 (pin
 	(output)
-	(rect 888 744 1064 760)
+	(rect 1360 224 1536 240)
 	(text "OUTPUT" (rect 1 0 39 10)(font "Arial" (font_size 6)))
 	(text "ID_EX_Imm[31..0]" (rect 90 0 160 10)(font "Arial" (font_size 6)))
 	(pt 0 8)
@@ -277,7 +277,7 @@ applicable agreement for further details.
 )
 (pin
 	(output)
-	(rect 888 872 1064 888)
+	(rect 1360 352 1536 368)
 	(text "OUTPUT" (rect 1 0 39 10)(font "Arial" (font_size 6)))
 	(text "ID_EX_Rs[4..0]" (rect 90 0 151 10)(font "Arial" (font_size 6)))
 	(pt 0 8)
@@ -293,7 +293,7 @@ applicable agreement for further details.
 )
 (pin
 	(output)
-	(rect 888 1000 1064 1016)
+	(rect 1360 480 1536 496)
 	(text "OUTPUT" (rect 1 0 39 10)(font "Arial" (font_size 6)))
 	(text "ID_EX_Rt[4..0]" (rect 90 0 149 10)(font "Arial" (font_size 6)))
 	(pt 0 8)
@@ -309,7 +309,7 @@ applicable agreement for further details.
 )
 (pin
 	(output)
-	(rect 888 1128 1064 1144)
+	(rect 1360 608 1536 624)
 	(text "OUTPUT" (rect 1 0 39 10)(font "Arial" (font_size 6)))
 	(text "ID_EX_Rd[4..0]" (rect 90 0 151 10)(font "Arial" (font_size 6)))
 	(pt 0 8)
@@ -524,7 +524,7 @@ applicable agreement for further details.
 	)
 )
 (symbol
-	(rect 760 720 888 848)
+	(rect 1232 200 1360 328)
 	(text "reg32" (rect 5 0 38 14)(font "Arial" (font_size 8)))
 	(text "inst4" (rect 8 112 26 122)(font "Arial" (font_size 6)))
 	(port
@@ -574,7 +574,7 @@ applicable agreement for further details.
 	)
 )
 (symbol
-	(rect 760 848 888 976)
+	(rect 1232 328 1360 456)
 	(text "reg5" (rect 5 0 30 14)(font "Arial" (font_size 8)))
 	(text "inst5" (rect 8 112 26 122)(font "Arial" (font_size 6)))
 	(port
@@ -624,7 +624,7 @@ applicable agreement for further details.
 	)
 )
 (symbol
-	(rect 760 976 888 1104)
+	(rect 1232 456 1360 584)
 	(text "reg5" (rect 5 0 30 14)(font "Arial" (font_size 8)))
 	(text "inst6" (rect 8 112 26 122)(font "Arial" (font_size 6)))
 	(port
@@ -674,7 +674,7 @@ applicable agreement for further details.
 	)
 )
 (symbol
-	(rect 760 1104 888 1232)
+	(rect 1232 584 1360 712)
 	(text "reg5" (rect 5 0 30 14)(font "Arial" (font_size 8)))
 	(text "inst7" (rect 8 112 26 122)(font "Arial" (font_size 6)))
 	(port
@@ -741,24 +741,7 @@ applicable agreement for further details.
 	)
 )
 (symbol
-	(rect 1400 1072 1432 1104)
-	(text "GND" (rect 8 16 29 26)(font "Arial" (font_size 6)))
-	(text "inst11" (rect 3 21 26 31)(font "Arial" (font_size 6))(invisible))
-	(port
-		(pt 16 0)
-		(output)
-		(text "1" (rect 18 0 23 12)(font "Courier New" (bold))(invisible))
-		(text "1" (rect 18 0 23 12)(font "Courier New" (bold))(invisible))
-		(line (pt 16 8)(pt 16 0))
-	)
-	(drawing
-		(line (pt 8 8)(pt 16 16))
-		(line (pt 16 16)(pt 24 8))
-		(line (pt 8 8)(pt 24 8))
-	)
-)
-(symbol
-	(rect 568 96 600 112)
+	(rect 544 192 576 208)
 	(text "VCC" (rect 7 0 27 10)(font "Arial" (font_size 6)))
 	(text "inst111" (rect 3 5 38 17)(font "Arial" )(invisible))
 	(port
@@ -881,44 +864,44 @@ applicable agreement for further details.
 	(pt 760 688)
 )
 (connector
-	(text "rst" (rect 720 792 731 802)(font "Arial" (font_size 6)))
-	(pt 712 800)
-	(pt 760 800)
+	(text "rst" (rect 1192 272 1203 282)(font "Arial" (font_size 6)))
+	(pt 1184 280)
+	(pt 1232 280)
 )
 (connector
-	(text "clk" (rect 721 808 731 818)(font "Arial" (font_size 6)))
-	(pt 720 816)
-	(pt 760 816)
+	(text "clk" (rect 1193 288 1203 298)(font "Arial" (font_size 6)))
+	(pt 1192 296)
+	(pt 1232 296)
 )
 (connector
-	(text "rst" (rect 720 920 731 930)(font "Arial" (font_size 6)))
-	(pt 712 928)
-	(pt 760 928)
+	(text "rst" (rect 1192 400 1203 410)(font "Arial" (font_size 6)))
+	(pt 1184 408)
+	(pt 1232 408)
 )
 (connector
-	(text "clk" (rect 721 936 731 946)(font "Arial" (font_size 6)))
-	(pt 720 944)
-	(pt 760 944)
+	(text "clk" (rect 1193 416 1203 426)(font "Arial" (font_size 6)))
+	(pt 1192 424)
+	(pt 1232 424)
 )
 (connector
-	(text "rst" (rect 720 1048 731 1058)(font "Arial" (font_size 6)))
-	(pt 712 1056)
-	(pt 760 1056)
+	(text "rst" (rect 1192 528 1203 538)(font "Arial" (font_size 6)))
+	(pt 1184 536)
+	(pt 1232 536)
 )
 (connector
-	(text "clk" (rect 721 1064 731 1074)(font "Arial" (font_size 6)))
-	(pt 720 1072)
-	(pt 760 1072)
+	(text "clk" (rect 1193 544 1203 554)(font "Arial" (font_size 6)))
+	(pt 1192 552)
+	(pt 1232 552)
 )
 (connector
-	(text "rst" (rect 720 1176 731 1186)(font "Arial" (font_size 6)))
-	(pt 712 1184)
-	(pt 760 1184)
+	(text "rst" (rect 1192 656 1203 666)(font "Arial" (font_size 6)))
+	(pt 1184 664)
+	(pt 1232 664)
 )
 (connector
-	(text "clk" (rect 721 1192 731 1202)(font "Arial" (font_size 6)))
-	(pt 720 1200)
-	(pt 760 1200)
+	(text "clk" (rect 1193 672 1203 682)(font "Arial" (font_size 6)))
+	(pt 1192 680)
+	(pt 1232 680)
 )
 (connector
 	(text "en" (rect 728 248 737 258)(font "Arial" (font_size 6)))
@@ -926,9 +909,9 @@ applicable agreement for further details.
 	(pt 720 256)
 )
 (connector
-	(text "en" (rect 576 120 586 129)(font "Arial" (font_size 6))(vertical))
-	(pt 584 112)
-	(pt 584 144)
+	(text "en" (rect 552 216 562 225)(font "Arial" (font_size 6))(vertical))
+	(pt 560 208)
+	(pt 560 240)
 )
 (connector
 	(text "en" (rect 728 376 737 386)(font "Arial" (font_size 6)))
@@ -946,24 +929,24 @@ applicable agreement for further details.
 	(pt 720 640)
 )
 (connector
-	(text "en" (rect 728 760 737 770)(font "Arial" (font_size 6)))
-	(pt 760 768)
-	(pt 720 768)
+	(text "en" (rect 1200 240 1209 250)(font "Arial" (font_size 6)))
+	(pt 1232 248)
+	(pt 1192 248)
 )
 (connector
-	(text "en" (rect 728 888 737 898)(font "Arial" (font_size 6)))
-	(pt 760 896)
-	(pt 720 896)
+	(text "en" (rect 1200 368 1209 378)(font "Arial" (font_size 6)))
+	(pt 1232 376)
+	(pt 1192 376)
 )
 (connector
-	(text "en" (rect 728 1016 737 1026)(font "Arial" (font_size 6)))
-	(pt 760 1024)
-	(pt 720 1024)
+	(text "en" (rect 1200 496 1209 506)(font "Arial" (font_size 6)))
+	(pt 1232 504)
+	(pt 1192 504)
 )
 (connector
-	(text "en" (rect 728 1144 737 1154)(font "Arial" (font_size 6)))
-	(pt 760 1152)
-	(pt 720 1152)
+	(text "en" (rect 1200 624 1209 634)(font "Arial" (font_size 6)))
+	(pt 1232 632)
+	(pt 1192 632)
 )
 (connector
 	(text "clrn" (rect 608 199 618 214)(font "Arial" (font_size 6))(vertical))
@@ -986,24 +969,24 @@ applicable agreement for further details.
 	(pt 720 656)
 )
 (connector
-	(text "clrn" (rect 728 776 743 786)(font "Arial" (font_size 6)))
-	(pt 760 784)
-	(pt 720 784)
+	(text "clrn" (rect 1200 256 1215 266)(font "Arial" (font_size 6)))
+	(pt 1232 264)
+	(pt 1192 264)
 )
 (connector
-	(text "clrn" (rect 728 904 743 914)(font "Arial" (font_size 6)))
-	(pt 760 912)
-	(pt 720 912)
+	(text "clrn" (rect 1200 384 1215 394)(font "Arial" (font_size 6)))
+	(pt 1232 392)
+	(pt 1192 392)
 )
 (connector
-	(text "clrn" (rect 728 1032 743 1042)(font "Arial" (font_size 6)))
-	(pt 760 1040)
-	(pt 720 1040)
+	(text "clrn" (rect 1200 512 1215 522)(font "Arial" (font_size 6)))
+	(pt 1232 520)
+	(pt 1192 520)
 )
 (connector
-	(text "clrn" (rect 728 1160 743 1170)(font "Arial" (font_size 6)))
-	(pt 760 1168)
-	(pt 720 1168)
+	(text "clrn" (rect 1200 640 1215 650)(font "Arial" (font_size 6)))
+	(pt 1232 648)
+	(pt 1192 648)
 )
 (connector
 	(text "ctrl_in[9..0]" (rect 720 232 763 242)(font "Arial" (font_size 6)))
@@ -1030,27 +1013,27 @@ applicable agreement for further details.
 	(bus)
 )
 (connector
-	(text "imm_in[31..0]" (rect 720 744 771 754)(font "Arial" (font_size 6)))
-	(pt 712 752)
-	(pt 760 752)
+	(text "imm_in[31..0]" (rect 1192 224 1243 234)(font "Arial" (font_size 6)))
+	(pt 1184 232)
+	(pt 1232 232)
 	(bus)
 )
 (connector
-	(text "rs_in[4..0]" (rect 720 872 758 882)(font "Arial" (font_size 6)))
-	(pt 712 880)
-	(pt 760 880)
+	(text "rs_in[4..0]" (rect 1192 352 1230 362)(font "Arial" (font_size 6)))
+	(pt 1184 360)
+	(pt 1232 360)
 	(bus)
 )
 (connector
-	(text "rt_in[4..0]" (rect 720 1000 756 1010)(font "Arial" (font_size 6)))
-	(pt 712 1008)
-	(pt 760 1008)
+	(text "rt_in[4..0]" (rect 1192 480 1228 490)(font "Arial" (font_size 6)))
+	(pt 1184 488)
+	(pt 1232 488)
 	(bus)
 )
 (connector
-	(text "rd_in[4..0]" (rect 720 1128 758 1138)(font "Arial" (font_size 6)))
-	(pt 712 1136)
-	(pt 760 1136)
+	(text "rd_in[4..0]" (rect 1192 608 1230 618)(font "Arial" (font_size 6)))
+	(pt 1184 616)
+	(pt 1232 616)
 	(bus)
 )
 (connector
