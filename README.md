@@ -27,6 +27,11 @@ docs/tv2_thang/                   sổ tay, nhật ký, bảng chân, báo cáo 
 docs/                             tài liệu, ảnh sơ đồ, waveform, báo cáo
 ```
 
+## Nạp kit DE2
+
+- Revision `de2_top` (Project → Revisions), chương trình demo `mif/demo8_de2.mif` (đủ 8 trường hợp xung đột).
+- Các bước nạp: `docs/DE2_huong_dan.md`. Bảng đối chiếu từng lần nhấn, giải thích và bảng chân: `docs/DE2_doi_chieu_khi_test_kit.md`.
+
 ## Quy tắc làm việc
 
 - Mỗi người làm trên branch riêng, mỗi file `.bdf` chỉ một người sửa.
