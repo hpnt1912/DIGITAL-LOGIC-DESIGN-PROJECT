@@ -919,7 +919,7 @@ applicable agreement for further details.
 	)
 )
 (symbol
-	(rect 3488 136 3752 296)
+	(rect 3376 136 3640 296)
 	(text "mem_wb_reg" (rect 5 0 58 10)(font "Arial" (font_size 6)))
 	(text "inst7" (rect 8 146 31 158)(font "Arial" ))
 	(port
@@ -997,7 +997,7 @@ applicable agreement for further details.
 	)
 )
 (symbol
-	(rect 3912 152 4128 248)
+	(rect 3800 152 4016 248)
 	(text "wb_stage" (rect 5 0 62 14)(font "Arial" (font_size 8)))
 	(text "inst8" (rect 8 80 31 92)(font "Arial" ))
 	(port
@@ -1419,22 +1419,6 @@ applicable agreement for further details.
 (connector
 	(pt 3072 64)
 	(pt 3072 176)
-)
-(connector
-	(pt 2560 64)
-	(pt 3072 64)
-)
-(connector
-	(pt 3072 64)
-	(pt 3440 64)
-)
-(connector
-	(pt 3440 64)
-	(pt 3440 184)
-)
-(connector
-	(pt 3440 184)
-	(pt 3488 184)
 )
 (connector
 	(pt 328 176)
@@ -2007,41 +1991,9 @@ applicable agreement for further details.
 	(bus)
 )
 (connector
-	(pt 3256 176)
-	(pt 3384 176)
-	(bus)
-)
-(connector
-	(pt 3384 216)
-	(pt 3384 176)
-	(bus)
-)
-(connector
-	(pt 3384 216)
-	(pt 3488 216)
-	(bus)
-)
-(connector
-	(text "MEM_WB_ctrl[9..8]" (rect 3775 152 3869 164)(font "Arial" ))
-	(pt 3752 168)
-	(pt 3800 168)
-	(bus)
-)
-(connector
-	(text "MEM_WB_ctrl[8]" (rect 3891 168 3972 180)(font "Arial" ))
-	(pt 3912 184)
-	(pt 3880 184)
-)
-(connector
 	(text "MEM_WB_ctrl[9]" (rect 1164 176 1245 188)(font "Arial" ))
 	(pt 1120 192)
 	(pt 1216 192)
-)
-(connector
-	(text "MEM_WB_WriteReg[4..0]" (rect 3774 200 3899 212)(font "Arial" ))
-	(pt 3752 216)
-	(pt 3800 216)
-	(bus)
 )
 (connector
 	(text "MEM_WB_WriteReg[4..0]" (rect 1143 192 1268 204)(font "Arial" ))
@@ -2050,48 +2002,10 @@ applicable agreement for further details.
 	(bus)
 )
 (connector
-	(text "WB_Data[31..0]" (rect 4151 168 4230 180)(font "Arial" ))
-	(pt 4128 184)
-	(pt 4224 184)
-	(bus)
-)
-(connector
 	(text "WB_Data[31..0]" (rect 1162 208 1241 220)(font "Arial" ))
 	(pt 1216 224)
 	(pt 1120 224)
 	(bus)
-)
-(connector
-	(pt 3752 184)
-	(pt 3856 184)
-	(bus)
-)
-(connector
-	(pt 3856 184)
-	(pt 3856 216)
-	(bus)
-)
-(connector
-	(pt 3856 216)
-	(pt 3912 216)
-	(bus)
-)
-(connector
-	(pt 3752 200)
-	(pt 3912 200)
-	(bus)
-)
-(connector
-	(pt 3488 80)
-	(pt 3488 168)
-)
-(connector
-	(pt 1640 80)
-	(pt 2552 80)
-)
-(connector
-	(pt 2552 80)
-	(pt 3488 80)
 )
 (connector
 	(text "PC[9..0]" (rect -20 450 21 462)(font "Arial" ))
@@ -2222,21 +2136,9 @@ applicable agreement for further details.
 	(bus)
 )
 (connector
-	(text "EX_MEM_WriteReg[4..0]" (rect 3465 232 3585 244)(font "Arial" ))
-	(pt 3488 248)
-	(pt 3440 248)
-	(bus)
-)
-(connector
 	(text "EX_MEM_ALU[31..0]" (rect 2917 152 3018 164)(font "Arial" ))
 	(pt 3000 168)
 	(pt 2856 168)
-	(bus)
-)
-(connector
-	(text "EX_MEM_ALU[31..0]" (rect 3451 216 3552 228)(font "Arial" ))
-	(pt 3488 232)
-	(pt 3448 232)
 	(bus)
 )
 (connector
@@ -2326,12 +2228,6 @@ applicable agreement for further details.
 	(pt 696 168)
 )
 (connector
-	(text "EX_MEM_ctrl[9..8]" (rect 3428 184 3517 196)(font "Arial" ))
-	(pt 3424 200)
-	(pt 3488 200)
-	(bus)
-)
-(connector
 	(pt 1872 256)
 	(pt 2024 256)
 	(bus)
@@ -2376,6 +2272,110 @@ applicable agreement for further details.
 	(text "IF_ID_Instr[20..16]" (rect 1275 496 1369 508)(font "Arial" ))
 	(pt 1320 512)
 	(pt 1256 512)
+	(bus)
+)
+(connector
+	(pt 3328 64)
+	(pt 3328 184)
+)
+(connector
+	(pt 3328 184)
+	(pt 3376 184)
+)
+(connector
+	(pt 3256 176)
+	(pt 3272 176)
+	(bus)
+)
+(connector
+	(pt 3272 176)
+	(pt 3272 216)
+	(bus)
+)
+(connector
+	(pt 3272 216)
+	(pt 3376 216)
+	(bus)
+)
+(connector
+	(text "MEM_WB_ctrl[9..8]" (rect 3663 152 3757 164)(font "Arial" ))
+	(pt 3640 168)
+	(pt 3688 168)
+	(bus)
+)
+(connector
+	(text "MEM_WB_ctrl[8]" (rect 3779 168 3860 180)(font "Arial" ))
+	(pt 3800 184)
+	(pt 3768 184)
+)
+(connector
+	(text "MEM_WB_WriteReg[4..0]" (rect 3662 200 3787 212)(font "Arial" ))
+	(pt 3640 216)
+	(pt 3688 216)
+	(bus)
+)
+(connector
+	(text "WB_Data[31..0]" (rect 4039 168 4118 180)(font "Arial" ))
+	(pt 4016 184)
+	(pt 4112 184)
+	(bus)
+)
+(connector
+	(pt 3640 184)
+	(pt 3744 184)
+	(bus)
+)
+(connector
+	(pt 3744 184)
+	(pt 3744 216)
+	(bus)
+)
+(connector
+	(pt 3376 80)
+	(pt 3376 168)
+)
+(connector
+	(text "EX_MEM_WriteReg[4..0]" (rect 3353 232 3473 244)(font "Arial" ))
+	(pt 3376 248)
+	(pt 3328 248)
+	(bus)
+)
+(connector
+	(text "EX_MEM_ALU[31..0]" (rect 3339 216 3440 228)(font "Arial" ))
+	(pt 3376 232)
+	(pt 3336 232)
+	(bus)
+)
+(connector
+	(text "EX_MEM_ctrl[9..8]" (rect 3316 184 3405 196)(font "Arial" ))
+	(pt 3312 200)
+	(pt 3376 200)
+	(bus)
+)
+(connector
+	(pt 2560 64)
+	(pt 3072 64)
+)
+(connector
+	(pt 3072 64)
+	(pt 3328 64)
+)
+(connector
+	(pt 1640 80)
+	(pt 2552 80)
+)
+(connector
+	(pt 2552 80)
+	(pt 3376 80)
+)
+(connector
+	(pt 3640 200)
+	(pt 3800 200)
+	(bus)
+)
+(connector
+	(pt 3744 216)
+	(pt 3800 216)
 	(bus)
 )
 (junction (pt 336 64))
