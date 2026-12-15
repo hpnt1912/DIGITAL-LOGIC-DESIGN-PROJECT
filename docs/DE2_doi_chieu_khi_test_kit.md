@@ -14,7 +14,7 @@ Cách nạp: xem `docs/DE2_huong_dan.md`.
 5. Chương trình demo8_de2 và 8 trường hợp
 6. Bảng đối chiếu từng lần nhấn KEY[1]
 7. Giải thích từng lần nhấn – tại sao kit hiện như vậy
-8. Giản đồ pipeline
+8. Giản đồ pipeline (hình CC1, CC2 … như báo cáo)
 9. Giải thích từng trường hợp xung đột trên kit
 10. Bảng tự kiểm tra kết quả cuối
 11. Kit ra sai thì sai ở đâu (bảng chẩn đoán)
@@ -68,6 +68,8 @@ Mã máy hiện ở SW 1 cũng chính là cột thứ hai của dòng đó trong
 | C8 | Gạt SW = 4 (`00100`) … 10 (`01010`). | 00000000 | \$1 … \$7 = 0 sau reset. Nếu có số khác 0 thì reset chưa ăn, làm lại C3 – C5. |
 
 ### 0.4 Chạy từng lần nhấn
+
+Mỗi lần nhấn ứng với một cột trong giản đồ: **lần nhấn k = cột CC(k+1)**. Hình toàn chương trình ở mục 8.2; hình chi tiết: lần 4 – 5 → *hinh_1_forwarding*, lần 6 – 8 → *hinh_2_stall*, lần 8 – 9 → *hinh_3_jump*, lần 10 – 12 → *hinh_4_beq*, lần 15 – 20 → *hinh_5_vong_done* (mục 9).
 
 Mỗi lần: **nhấn – thả KEY[1] một lần**, rồi gạt SW theo thứ tự ghi trong bảng (số trong ngoặc là SW4 … SW0). Nếu muốn chắc không nhấn nhầm, gạt SW = 11 (`01011`): HEX phải bằng số lần đã nhấn.
 
@@ -463,7 +465,20 @@ Tại sao phải xóa 1C? IF luôn nạp lệnh kế tiếp ngay khi j còn đan
 
 ---
 
-## 8. Giản đồ pipeline (cột = o_cycle)
+## 8. Giản đồ pipeline
+
+### 8.1 Cách đọc hình
+
+- **Mỗi hàng** là một lần nạp lệnh (cột đầu ghi PC, lệnh và dòng trong `demo8_de2.mif`). **Mỗi cột** là một chu kỳ **CCn**; dưới CCn ghi o_cycle = n − 1, tức **số lần đã nhấn KEY[1]** khi kit đang ở chu kỳ đó.
+- **Đọc theo cột dọc** = toàn bộ pipeline trong chu kỳ đó = những gì kit hiện sau lần nhấn tương ứng. Ví dụ cột CC9 (o_cycle 8): sub ở EX, j ở ID, 1C ở IF, lw ở WB – đúng như SW 2 = 00000003, SW 1 = 08000009, SW 0 = 0000001C, SW 7 = 00000008.
+- Màu ô: IF xanh dương, ID xanh lá, EX cam, MEM tím, WB xám. **× hủy** = lệnh bị xóa (thành nop). Ô gạch chéo = **bubble** (ctrl = 0, không ghi gì). Ô chấm = lệnh **bị giữ lại** do stall.
+- Mũi tên trong cùng một cột: **đỏ** = forward từ EX/MEM (TH4), **xanh** = forward từ MEM/WB (TH5), **lá** = ghi trước – đọc sau ở Register File (TH2). Hàng vàng dưới cùng ghi trường hợp xung đột xảy ra ở chu kỳ đó.
+
+### 8.2 Toàn chương trình (CC1 – CC20)
+
+![Giản đồ pipeline toàn chương trình demo8](hinh_de2/hinh_0_toan_chuong_trinh.png)
+
+### 8.3 Bảng dạng chữ (cột = o_cycle)
 
 Cột đầu: PC · dòng trong `demo8_de2.mif` (ô 10, 11 ở PC 40, 44 là vùng 0 – dòng 28 `[10..FF]`). ✗ = lệnh bị xóa (thành nop/bubble). Dòng `sub` có ID 2 lần: lần thứ 2 là do stall. Dòng `j` có IF 2 lần vì PC bị giữ khi stall.
 
@@ -520,20 +535,37 @@ Cột đầu: PC · dòng trong `demo8_de2.mif` (ô 10, 11 ở PC 40, 44 là vù
 - **Phần cứng:** điều kiện như TH4 nhưng với MEM_WB, và chỉ dùng khi TH4 không khớp (EX/MEM ưu tiên vì mới hơn) → MUX chọn WB_Data.
 - **Trên kit:** o_cycle 4 (A = 01), o_cycle 8 (A = 01, lấy giá trị lw vừa đọc từ RAM, SW 14 = 4).
 
+
+![TH4 + TH5 forwarding](hinh_de2/hinh_1_forwarding.png)
+
 ### TH6 – Dữ liệu: stall khi load-use
 - **Vấn đề:** lw có dữ liệu ở cuối MEM; lệnh ngay sau cần nó ở đầu EX – sớm hơn 1 chu kỳ, forward không giải quyết được.
 - **Phần cứng:** hazard_unit sinh Stall = ID_EX_MemRead · (ID_EX_Rt ≠ 0) · (ID_EX_Rt = IF_ID_Rs hoặc IF_ID_Rt). Branch unit: PCWrite = Stall′ (giữ PC, giữ IF/ID), IDEX_Flush = Stall (chèn bubble).
 - **Trên kit:** o_cycle 6 LEDG[0] sáng; o_cycle 7 PC vẫn 18, ID vẫn 00812822, EX là bubble; o_cycle 8 sub nhận \$4 qua TH5. Mất đúng 1 chu kỳ.
+
+
+![TH6 stall](hinh_de2/hinh_2_stall.png)
 
 ### TH7 – Điều khiển: flush 2 lệnh khi beq/bne nhảy
 - **Vấn đề:** beq/bne biết nhảy hay không ở EX (cần ALU so sánh). Trong lúc đó IF đã nạp 2 lệnh kế tiếp theo dự đoán "không nhảy".
 - **Phần cứng:** Taken = Branch · Zero + BranchNE · Zero′; IFID_Flush = IDEX_Flush = Taken; MUX Taken đứng sau MUX Jump → Taken được ưu tiên.
 - **Trên kit:** o_cycle 11 LEDG[1] sáng; o_cycle 12 PC = 34, ID = 00000000, EX = bubble. Vòng `done`: LEDG[1] sáng mỗi 3 lần nhấn.
 
+
+![TH7 + TH2 beq flush](hinh_de2/hinh_4_beq.png)
+
 ### TH8 – Điều khiển: flush 1 lệnh khi gặp j
 - **Vấn đề:** j biết ở ID, nhưng IF đã nạp 1 lệnh kế tiếp.
 - **Phần cứng:** control unit sinh Jump ở ID; MUX Jump chọn JTarget = {PC+4[31..28], Instr[25..0], 00}; IFID_Flush = Jump · Stall′ (nếu đang stall thì j chờ).
 - **Trên kit:** o_cycle 8 ID = 08000009; o_cycle 9 PC = 24 (qua 20), ID = 00000000. Mất đúng 1 chu kỳ.
+
+
+![TH8 j flush](hinh_de2/hinh_3_jump.png)
+
+
+### TH4 lần cuối và vòng dừng `done`
+
+![TH4 và vòng done](hinh_de2/hinh_5_vong_done.png)
 
 ---
 
