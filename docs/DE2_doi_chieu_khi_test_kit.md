@@ -472,7 +472,11 @@ Tại sao phải xóa 1C? IF luôn nạp lệnh kế tiếp ngay khi j còn đan
 - **Mỗi hàng** là một lần nạp lệnh (cột đầu ghi PC, lệnh và dòng trong `demo8_de2.mif`). **Mỗi cột** là một chu kỳ **CCn**; dưới CCn ghi o_cycle = n − 1, tức **số lần đã nhấn KEY[1]** khi kit đang ở chu kỳ đó.
 - **Đọc theo cột dọc** = toàn bộ pipeline trong chu kỳ đó = những gì kit hiện sau lần nhấn tương ứng. Ví dụ cột CC9 (o_cycle 8): sub ở EX, j ở ID, 1C ở IF, lw ở WB – đúng như SW 2 = 00000003, SW 1 = 08000009, SW 0 = 0000001C, SW 7 = 00000008.
 - Màu ô: IF xanh dương, ID xanh lá, EX cam, MEM tím, WB xám. **× hủy** = lệnh bị xóa (thành nop). Ô gạch chéo = **bubble** (ctrl = 0, không ghi gì). Ô chấm = lệnh **bị giữ lại** do stall.
-- Mũi tên trong cùng một cột: **đỏ** = forward từ EX/MEM (TH4), **xanh** = forward từ MEM/WB (TH5), **lá** = ghi trước – đọc sau ở Register File (TH2). Hàng vàng dưới cùng ghi trường hợp xung đột xảy ra ở chu kỳ đó.
+- Mũi tên forwarding vẽ **chéo** giống trong sách: chấm tròn ở cuối ô của lệnh trước (chính là thanh ghi pipeline chứa kết quả), mũi tên chỉ vào **đầu ô EX** của lệnh sau ở chu kỳ kế tiếp.
+  - **Đỏ – EX/MEM (TH4, mã 10):** từ cuối ô **EX** của lệnh ngay trước. Ví dụ `addi $2` tính xong 3 ở cuối CC4 (EX), giá trị được chốt vào EX/MEM, đầu CC5 `add` lấy luôn vào ALU.
+  - **Xanh – MEM/WB (TH5, mã 01):** từ cuối ô **MEM** của lệnh cách 2. Ví dụ `addi $1` xong MEM ở CC4, giá trị nằm trong MEM/WB, đầu CC5 `add` lấy vào ALU (lúc đó `addi $1` mới ghi Register File ở WB).
+  - **Lá – TH2:** trong cùng một cột, từ ô WB (ghi nửa đầu chu kỳ) xuống ô ID (đọc nửa sau).
+- Hàng vàng dưới cùng ghi trường hợp xung đột xảy ra ở chu kỳ đó.
 
 ### 8.2 Toàn chương trình (CC1 – CC20)
 

@@ -118,14 +118,28 @@ def draw(rows, cc0, cc1, arrows, events, title, fname, notes=None, label_w=4.3, 
         x = label_w + (cc - cc0) * cw
         ya = top - rh * (ra + 2) + rh / 2; yb = top - rh * (rb + 2) + rh / 2
         colr = {'exmem': '#C00000', 'memwb': '#0050B0', 'rf': '#2E7D32', 'haz': '#B8860B'}[kind]
-        xa = x + cw * 0.30; xb = x + cw * 0.30
-        ar = FancyArrowPatch((xa, ya - rh * 0.28), (xb, yb + rh * 0.30), arrowstyle='-|>', mutation_scale=14, lw=2.0, color=colr,
-                             connectionstyle='arc3,rad=-0.35' if kind != 'rf' else 'arc3,rad=-0.25', zorder=5)
-        ax.add_patch(ar)
+        if kind in ('exmem', 'memwb'):
+            # cheo: tu cuoi o EX (EX/MEM) hoac cuoi o MEM (MEM/WB) cua lenh truoc o chu ky cc-1
+            #       sang dau o EX cua lenh sau o chu ky cc (giong hinh trong sach)
+            n_in = sum(1 for a in arrows if a[2] == cc and a[1] == jb and a[3] in ('exmem', 'memwb'))
+            k_in = [a for a in arrows if a[2] == cc and a[1] == jb and a[3] in ('exmem', 'memwb')].index((ja, jb, cc, kind, lab))
+            xs = x - cw * 0.03; ys = ya - rh * 0.05
+            xe = x + cw * (0.16 + 0.20 * k_in); ye = yb + rh * 0.12
+            ar = FancyArrowPatch((xs, ys), (xe, ye), arrowstyle='-|>', mutation_scale=18, lw=2.8, color=colr,
+                                 connectionstyle='arc3,rad=0.0', zorder=5)
+            ax.add_patch(ar)
+            ax.add_patch(plt.Circle((xs, ys), 0.07, color=colr, zorder=6))
+            bx, by = x - cw * 0.17, ya - rh * 0.33
+        else:
+            xa = x + cw * 0.30; xb = x + cw * 0.30
+            ar = FancyArrowPatch((xa, ya - rh * 0.28), (xb, yb + rh * 0.30), arrowstyle='-|>', mutation_scale=14, lw=2.0, color=colr,
+                                 connectionstyle='arc3,rad=-0.25', zorder=5)
+            ax.add_patch(ar)
+            bx, by = x + cw * 0.08, (ya + yb) / 2
         if lab:
             badge = str(len(badges) + 1)
             badges.append((badge, lab, colr))
-            ax.text(x + cw * 0.08, (ya + yb) / 2, badge, ha='center', va='center', fontsize=fs - 1, color='white', fontweight='bold',
+            ax.text(bx, by, badge, ha='center', va='center', fontsize=fs - 1, color='white', fontweight='bold',
                     bbox=dict(facecolor=colr, edgecolor='white', boxstyle='circle,pad=0.18'), zorder=7)
     # legend (2 dong)
     ly = -0.55
@@ -158,7 +172,8 @@ if __name__ == '__main__':
           11: 'TH2', 12: 'TH7\nTH3', 13: 'hủy 2\nPC=34', 16: 'TH4', 17: 'TH7', 18: 'hủy 2\nPC=3C', 20: 'TH7'}
     arrows = [(0, 2, 5, 'memwb', ''), (1, 2, 5, 'exmem', ''), (2, 3, 6, 'exmem', ''), (4, 5, 9, 'memwb', ''), (5, 9, 11, 'rf', ''), (12, 13, 16, 'exmem', '')]
     draw(R, 1, 20, arrows, ev, 'Giản đồ pipeline toàn chương trình demo8_de2.mif (CC n = chu kỳ n, o_cycle = n − 1)', out + '/hinh_0_toan_chuong_trinh.png',
-         notes=['Mũi tên: dữ liệu đi từ lệnh trước xuống tầng EX (forward) hoặc tầng ID (TH2) của lệnh sau trong cùng chu kỳ. TH1: ROM và RAM riêng nên sw/lw ở MEM không chặn IF. TH3: CC12 tính ALU, PC + 4 và địa chỉ đích cùng lúc.',
+         notes=['Mũi tên đỏ: kết quả vừa tính ở cuối ô EX được chốt vào EX/MEM rồi đưa thẳng vào đầu EX của lệnh ngay sau (TH4). Mũi tên xanh: từ cuối ô MEM (thanh ghi MEM/WB) vào EX của lệnh cách 2 (TH5).',
+                'Mũi tên lá: TH2 (ghi nửa đầu, đọc nửa sau). TH1: ROM và RAM riêng nên sw/lw ở MEM không chặn IF. TH3: CC12 tính ALU, PC + 4 và địa chỉ đích cùng lúc.',
                 'Kết quả cuối: $1 = 5, $2 = 3, $3 = 8, $4 = 8, $5 = 3, $6 = 7, $7 = F, RAM[0] = 8. Lệnh cuối (or $7) ghi xong ở CC18 (o_cycle 17); từ CC15 trở đi là vòng done lặp mỗi 3 chu kỳ.'], label_w=5.2)
     # 1 forwarding
     draw(R, 1, 8, [(0, 2, 5, 'memwb', 'ForwardA = 01: $1 lấy từ MEM/WB'), (1, 2, 5, 'exmem', 'ForwardB = 10: $2 lấy từ EX/MEM'),
