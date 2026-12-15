@@ -1,4 +1,6 @@
--- Chuong trinh kiem thu: test0_nop (8 lenh)
+-- Chuong trinh demo tren kit DE2: du 8 truong hop xung dot (16 lenh)
+-- Ket qua cuoi: $1=5 $2=3 $3=8 $4=8 $5=3 $6=7 $7=F, RAM[0]=8
+-- Giai thich tung chu ky: docs/DE2_doi_chieu_khi_test_kit.md
 -- Dung cho ROM: 1-PORT 32 bit x 256 tu
 WIDTH=32;
 DEPTH=256;
@@ -7,13 +9,21 @@ ADDRESS_RADIX=HEX;
 DATA_RADIX=HEX;
 
 CONTENT BEGIN
-	00  :   20080005;   -- addi $t0, $zero, 5
-	01  :   20090003;   -- addi $t1, $zero, 3
-	02  :   00000000;   -- nop
-	03  :   00000000;   -- nop
-	04  :   01095020;   -- add $t2, $t0, $t1
-	05  :   00000000;   -- nop
-	06  :   00000000;   -- nop
-	07  :   01495822;   -- sub $t3, $t2, $t1
-	[08..FF]  :   00000000;
+	00  :   20010005;   -- addi $1, $0, 5         TH5 nguon: $1 = 5
+	01  :   20020003;   -- addi $2, $0, 3         TH4 nguon: $2 = 3
+	02  :   00221820;   -- add $3, $1, $2         TH4 ($2 tu EX/MEM) + TH5 ($1 tu MEM/WB): $3 = 8
+	03  :   AC030000;   -- sw $3, 0($0)           TH4 (forward du lieu ghi $3) + TH1: RAM[0] = 8
+	04  :   8C040000;   -- lw $4, 0($0)           TH1: doc RAM trong khi IF doc ROM: $4 = 8
+	05  :   00812822;   -- sub $5, $4, $1         TH6 load-use: stall 1 chu ky, roi TH5: $5 = 3
+	06  :   08000009;   -- j    0x24              TH8: j -> 0x24, xoa 1 lenh da nap (1C)
+	07  :   200100FF;   -- addi $1, $0, 255       bi xoa boi j (neu $1 = FF la sai)
+	08  :   200400AA;   -- addi $4, $0, 170       bi nhay qua, khong duoc nap (neu $4 = AA la sai)
+	09  :   10A20003;   -- beq $5, $2, 3          TH2 (doc $5 vua ghi) + TH7: nhay -> 0x34, xoa 2 lenh
+	0A  :   200200EE;   -- addi $2, $0, 238       bi xoa boi beq (neu $2 = EE la sai)
+	0B  :   200400DD;   -- addi $4, $0, 221       bi xoa boi beq (neu $4 = DD la sai)
+	0C  :   200100CC;   -- addi $1, $0, 204       bi nhay qua, khong duoc nap (neu $1 = CC la sai)
+	0D  :   20A60004;   -- addi $6, $5, 4         $6 = 7
+	0E  :   00C33825;   -- or $7, $6, $3          TH4 ($6 tu EX/MEM): $7 = F
+	0F  :   1000FFFF;   -- beq $0, $0, -1         done: dung tai cho (TH7 lap lai)
+	[10..FF]  :   00000000;
 END;
