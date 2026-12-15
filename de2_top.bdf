@@ -1237,7 +1237,7 @@ applicable agreement for further details.
 	(output)
 	(rect 976 72 1152 88)
 	(text "OUTPUT" (rect 1 0 39 10)(font "Arial" (font_size 6)))
-	(text "LEDG[3..0]" (rect 90 0 152 12)(font "Arial" ))
+	(text "LEDG[8..0]" (rect 90 0 152 12)(font "Arial" ))
 	(pt 0 8)
 	(drawing
 		(line (pt 0 8)(pt 52 8))
@@ -1250,31 +1250,10 @@ applicable agreement for further details.
 	)
 )
 (connector
-	(text "LEDG[3..0]" (rect 923 66 987 78)(font "Arial" ))
+	(text "LEDG[8..0]" (rect 923 66 987 78)(font "Arial" ))
 	(pt 976 80)
 	(pt 920 80)
 	(bus)
-)
-(pin
-	(output)
-	(rect 976 104 1152 120)
-	(text "OUTPUT" (rect 1 0 39 10)(font "Arial" (font_size 6)))
-	(text "LEDG[8]" (rect 90 0 134 12)(font "Arial" ))
-	(pt 0 8)
-	(drawing
-		(line (pt 0 8)(pt 52 8))
-		(line (pt 52 4)(pt 78 4))
-		(line (pt 52 12)(pt 78 12))
-		(line (pt 52 12)(pt 52 4))
-		(line (pt 78 4)(pt 82 8))
-		(line (pt 82 8)(pt 78 12))
-		(line (pt 78 12)(pt 82 8))
-	)
-)
-(connector
-	(text "LEDG[8]" (rect 923 98 969 110)(font "Arial" ))
-	(pt 976 112)
-	(pt 920 112)
 )
 (pin
 	(output)

@@ -8,7 +8,7 @@ Khi bấm kit, mở song song file **`docs/DE2_doi_chieu_khi_test_kit.md`**: fil
 | Revision | Top-level | Dùng để |
 |---|---|---|
 | `mips_pipeline` | `mips_pipeline.bdf` | Mô phỏng bằng các file VWF (không gán chân, 440 chân quan sát) |
-| `de2_top` | `de2_top.bdf` | Nạp kit: bọc `mips_pipeline` bên trong, chỉ đưa ra **83 chân** (nút, công tắc, đèn, LED 7 đoạn) |
+| `de2_top` | `de2_top.bdf` | Nạp kit: bọc `mips_pipeline` bên trong, chỉ đưa ra **87 chân** (nút, công tắc, đèn, LED 7 đoạn) |
 
 ## 2. Chương trình dùng trên kit
 
@@ -125,14 +125,14 @@ Diễn biến từng lần nhấn: bảng ở bước E phía trên.
 
 ## 6. Gán chân (có sẵn trong `de2_top.qsf`)
 
-Cả 83 phép gán đã được đối chiếu với `DE2_pin_assignments.csv` của kit DE2 (khớp 83 / 83). Bảng từng bit kèm ý nghĩa xem mục 3 của file đối chiếu.
+Cả 87 phép gán đã được đối chiếu với `DE2_pin_assignments.csv` của kit DE2 (khớp 87 / 87). Bảng từng bit kèm ý nghĩa xem mục 3 của file đối chiếu.
 
 | Tín hiệu | Chân FPGA (thứ tự bit 0, 1, 2, …) |
 |---|---|
 | KEY[1..0] | KEY[0] = G26, KEY[1] = N23 |
 | SW[4..0] | N25, N26, P25, AE14, AF14 |
 | LEDR[14..0] | AE23, AF23, AB21, AC22, AD22, AD23, AD21, AC21, AA14, Y13, AA13, AC14, AD15, AE15, AF13 |
-| LEDG[3..0], LEDG[8] | AE22, AF22, W19, V18; LEDG[8] = Y12 |
+| LEDG[8..0] | AE22, AF22, W19, V18, U18, U17, AA20, Y18, Y12 (LEDG[4..7] không dùng, luôn tắt) |
 | HEX0[6..0] | AF10, AB12, AC12, AD11, AE11, V14, V13 |
 | HEX1[6..0] | V20, V21, W21, Y22, AA24, AA23, AB24 |
 | HEX2[6..0] | AB23, V22, AC25, AC26, AB26, AB25, Y24 |
