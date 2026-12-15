@@ -6,6 +6,7 @@ Chương trình dùng: `mif/demo8_de2.mif` – 16 lệnh, chạy đủ **8 trư�
 Cách nạp: xem `docs/DE2_huong_dan.md`.
 
 **Mục lục**
+0. **Quy trình thao tác đầy đủ trên kit (làm theo từng bước)**
 1. Kit chạy như thế nào và tại sao làm như vậy
 2. Sơ đồ khối `de2_top`
 3. Bảng chân đầy đủ (input / output, từng bit)
@@ -21,6 +22,161 @@ Cách nạp: xem `docs/DE2_huong_dan.md`.
 13. Chương trình phụ lab6_de2
 
 Quy ước: **o_cycle** là số hiện trên HEX khi gạt SW = 11. Sau khi reset, mỗi lần nhấn rồi thả KEY[1] thì o_cycle tăng 1, nên **o_cycle = số lần đã nhấn KEY[1]**. Bảng giá trị được tính bằng mô hình chu kỳ của chính mạch này; mô hình đã chạy lại 8 chương trình test và khớp 100 % với kết quả mô phỏng trên Quartus (tổng chu kỳ, chu kỳ stall, chu kỳ nhảy, giá trị ghi). Mô hình nằm ở `sim/model/pipe_model.py` (chạy: `python sim/model/pipe_model.py mif/demo8_de2.mif 25`).
+
+---
+
+## 0. Quy trình thao tác đầy đủ trên kit (làm theo từng bước)
+
+### 0.1 Ba quy tắc cần nhớ trước khi bấm
+
+| Quy tắc | Tại sao |
+|---|---|
+| **Chỉ KEY[1] làm CPU chạy.** Gạt SW bao nhiêu lần cũng được, không ảnh hưởng chương trình. | SW chỉ nối vào chân chọn của MUX hiển thị trong `de2_top`, không đi vào CPU. Vì vậy sau mỗi lần nhấn có thể gạt SW qua nhiều vị trí để xem nhiều giá trị của **cùng một chu kỳ**. |
+| **Nhấn rồi thả hẳn KEY[1], sau đó mới đọc.** | Nhấn là cạnh lên: PC, thanh ghi pipeline và o_cycle cập nhật. Thả là cạnh xuống: Register File mới ghi, ROM mới chốt lệnh. Đọc lúc đang giữ nút thì \$1 … \$7 chưa đổi. |
+| **Không chạm KEY[0] khi đang chạy.** | KEY[0] là reset: PC, pipeline, o_cycle, \$1 … \$7 về 0, phải chạy lại từ đầu. |
+
+### 0.2 Cách đọc địa chỉ ↔ dòng trong file `.mif`
+
+File `.mif` đánh số theo **ô nhớ** (mỗi ô 1 lệnh 32 bit), còn PC đếm theo **byte** (mỗi lệnh 4 byte). Vì vậy:
+
+> **ô trong .mif = PC ÷ 4**, và **dòng trong file `demo8_de2.mif` = 12 + ô** (ô đổi sang thập phân; 11 dòng đầu là chú thích và khai báo).
+
+| PC (SW 0) | Ô trong .mif | Dòng | Lệnh | PC (SW 0) | Ô trong .mif | Dòng | Lệnh |
+|---|---|---|---|---|---|---|---|
+| 00 | 00 | 12 | `addi $1, $0, 5` | 20 | 08 | 20 | `addi $4, $0, 0xAA` (bị nhảy qua) |
+| 04 | 01 | 13 | `addi $2, $0, 3` | 24 | 09 | 21 | `beq $5, $2, 3` |
+| 08 | 02 | 14 | `add $3, $1, $2` | 28 | 0A | 22 | `addi $2, $0, 0xEE` (bị xóa) |
+| 0C | 03 | 15 | `sw $3, 0($0)` | 2C | 0B | 23 | `addi $4, $0, 0xDD` (bị xóa) |
+| 10 | 04 | 16 | `lw $4, 0($0)` | 30 | 0C | 24 | `addi $1, $0, 0xCC` (bị nhảy qua) |
+| 14 | 05 | 17 | `sub $5, $4, $1` | 34 | 0D | 25 | `addi $6, $5, 4` |
+| 18 | 06 | 18 | `j 0x24` | 38 | 0E | 26 | `or $7, $6, $3` |
+| 1C | 07 | 19 | `addi $1, $0, 0xFF` (bị xóa) | 3C | 0F | 27 | `done: beq $0, $0, done` |
+
+Mã máy hiện ở SW 1 cũng chính là cột thứ hai của dòng đó trong file `.mif` (ví dụ SW 1 = 00812822 là dòng 17).
+
+### 0.3 Chuẩn bị (sau khi Programmer báo 100 %)
+
+| Bước | Thao tác | Phải thấy | Tại sao |
+|---|---|---|---|
+| C1 | Gạt **SW4 … SW0 xuống hết** (SW = 0). SW5 – SW17 để tùy ý. | HEX hiện PC | SW = 0 chọn PC, là giá trị dễ theo dõi nhất. Các SW từ 5 trở lên không được dùng. |
+| C2 | Chưa nhấn gì. | Đèn và HEX đứng yên | CPU chỉ chạy khi có cạnh clock từ KEY[1]; nạp xong kit đứng chờ. |
+| C3 | **Giữ KEY[0]** (không thả). | – | Bật reset = 1: PC, 4 thanh ghi pipeline, bộ đếm o_cycle và Register File bị xóa. |
+| C4 | Trong lúc vẫn giữ KEY[0]: **nhấn rồi thả KEY[1] một lần**. | LEDG[8] chớp | ROM là bộ nhớ đồng bộ: phải có 1 cạnh xuống thì ROM mới chốt địa chỉ 0 và đưa lệnh đầu tiên (dòng 12) ra. Giống waveform mô phỏng: reset = 1 trong 2 chu kỳ đầu. |
+| C5 | **Thả KEY[0].** | – | Kết thúc reset; CPU ở chu kỳ 1. |
+| C6 | Gạt SW = 11 (`01011`). | 00000000 | o_cycle = 0: chưa nhấn lần nào sau reset. |
+| C7 | Gạt SW = 0 (`00000`). | 00000000 | PC = 0: IF đang đọc ô 00 (dòng 12). |
+| C8 | Gạt SW = 4 (`00100`) … 10 (`01010`). | 00000000 | \$1 … \$7 = 0 sau reset. Nếu có số khác 0 thì reset chưa ăn, làm lại C3 – C5. |
+
+### 0.4 Chạy từng lần nhấn
+
+Mỗi lần: **nhấn – thả KEY[1] một lần**, rồi gạt SW theo thứ tự ghi trong bảng (số trong ngoặc là SW4 … SW0). Nếu muốn chắc không nhấn nhầm, gạt SW = 11 (`01011`): HEX phải bằng số lần đã nhấn.
+
+**Lần nhấn 1 → o_cycle 1**
+- Lệnh: ô 00 · dòng 12 · `addi $1, $0, 5` vừa vào **ID**.
+- SW 1 (`00001`) → **20010005**. SW 0 (`00000`) → **00000004**.
+- Tại sao: lúc nhấn, IF/ID nhận lệnh IF vừa đọc (dòng 12), PC tăng 4 để IF đọc ô 01 (dòng 13).
+
+**Lần nhấn 2 → o_cycle 2**
+- Lệnh: dòng 12 `addi $1` ở **EX**; dòng 13 `addi $2` ở ID.
+- SW 2 (`00010`) → **00000005**. SW 1 → **20020003**.
+- Tại sao: ALU tính \$0 + 5 = 5. Kết quả chưa vào \$1 vì còn phải qua MEM, WB: SW 4 vẫn = 0.
+
+**Lần nhấn 3 → o_cycle 3**
+- Lệnh: dòng 13 `addi $2` ở EX; dòng 14 `add` ở ID.
+- SW 2 → **00000003**. SW 1 → **00221820**. **LEDG[2] sáng.**
+- Tại sao LEDG[2] sáng mà \$1 … \$7 vẫn 0: lệnh đang ở WB là nop (00000000 có sẵn trong IF/ID lúc reset). nop là lệnh R nên RegWrite = 1, nhưng nó ghi vào \$0.
+
+**Lần nhấn 4 → o_cycle 4 · TH4 + TH5**
+- Lệnh: dòng 14 `add $3, $1, $2` ở **EX**; dòng 12 `addi $1` ở WB.
+- SW 14 (`01110`) → **6**. SW 2 → **00000008**. SW 4 (`00100`) → **00000005**.
+- Tại sao: add đọc thanh ghi ở lần nhấn 3, lúc đó \$1 và \$2 chưa được ghi. Forwarding unit lấy \$1 từ MEM/WB (ForwardA = 01, vì dòng 12 đã tới WB) và \$2 từ EX/MEM (ForwardB = 10, vì dòng 13 đang ở MEM). 01·4 + 10 = 6, ALU = 5 + 3 = 8. Cùng chu kỳ, dòng 12 ghi xong \$1 = 5.
+
+**Lần nhấn 5 → o_cycle 5 · TH4**
+- Lệnh: dòng 15 `sw $3, 0($0)` ở EX; dòng 13 ở WB.
+- SW 14 → **2**. SW 5 (`00101`) → **00000003**.
+- Tại sao: dữ liệu sw cần ghi là \$3, do dòng 14 vừa tính xong (đang ở MEM), nên ForwardB = 10. Forwarding dùng được cả cho dữ liệu ghi bộ nhớ, không chỉ cho phép tính.
+
+**Lần nhấn 6 → o_cycle 6 · TH6 (phát hiện) + TH1**
+- Lệnh: dòng 16 `lw $4` ở EX; dòng 17 `sub $5, $4, $1` ở ID; dòng 15 `sw` ở MEM; dòng 14 ở WB.
+- **LEDG[0] sáng** (Stall). **LEDG[3] sáng** (MemWrite).
+- SW 1 → **00812822**. SW 12 (`01100`) → **00000000**. SW 13 (`01101`) → **00000008**. SW 6 (`00110`) → **00000008**.
+- Tại sao: sub cần \$4 mà lw chỉ có \$4 sau khi đọc RAM ở MEM, quá muộn để forward, nên Hazard unit bật Stall. Cùng lúc sw ghi RAM[0] = 8 trong khi IF vẫn đọc ROM (TH1: hai bộ nhớ riêng nên không tranh nhau). \$3 = 8 vừa được ghi.
+
+**Lần nhấn 7 → o_cycle 7 · TH6 (kết quả)**
+- Lệnh: dòng 17 `sub` **vẫn ở ID**; EX là bubble; dòng 16 `lw` ở MEM.
+- SW 0 → **00000018** (giống lần 6). SW 1 → **00812822** (giống lần 6). LEDG[0] tắt.
+- Tại sao: PCWrite = 0 nên PC đứng yên, IF/ID giữ sub, ID/EX bị xóa phần điều khiển thành bubble. Đây là 1 chu kỳ chờ. SW 14 có thể hiện 8: bubble còn giữ Rs = 4 của sub, nhưng nó không ghi gì nên không ảnh hưởng.
+
+**Lần nhấn 8 → o_cycle 8 · TH5 + TH8 (phát hiện)**
+- Lệnh: dòng 17 `sub` ở EX; dòng 18 `j 0x24` ở **ID**; dòng 19 đang ở IF; dòng 16 `lw` ở WB.
+- SW 14 → **4**. SW 2 → **00000003**. SW 7 (`00111`) → **00000008**. SW 1 → **08000009**. SW 0 → **0000001C**.
+- Tại sao: lw đã tới WB nên \$4 = 8 đi vào sub qua MEM/WB (ForwardA = 01): 8 − 5 = 3. j được nhận ra ngay ở ID vì địa chỉ đích nằm sẵn trong lệnh. Lúc này IF đã lỡ nạp dòng 19 (`addi $1, 0xFF`).
+
+**Lần nhấn 9 → o_cycle 9 · TH8 (kết quả)**
+- SW 0 → **00000024**: nhảy tới ô 09 (dòng 21). **Không** qua 20 (dòng 20 bị nhảy qua).
+- SW 1 → **00000000**: dòng 19 đã bị xóa thành nop. LEDG[2] tắt (bubble của stall đang ở WB).
+- Tại sao: IFID_Flush = Jump · Stall′ = 1 xóa IF/ID; MUX Jump chọn JTarget. Chỉ mất 1 chu kỳ.
+
+**Lần nhấn 10 → o_cycle 10 · TH2**
+- Lệnh: dòng 21 `beq $5, $2, 3` ở ID; dòng 17 `sub` ở WB.
+- SW 1 → **10A20003**. SW 8 (`01000`) → **00000003**.
+- Tại sao: sub ghi \$5 ở nửa đầu chu kỳ (cạnh xuống), beq đọc \$5 ở nửa sau, nên nhận ngay 3. sub cách beq 3 vị trí (sub, j, nop, beq) nên không có đường forward nào; chỉ TH2 giúp được.
+
+**Lần nhấn 11 → o_cycle 11 · TH7 (phát hiện) + TH3**
+- Lệnh: dòng 21 `beq` ở **EX**; dòng 22 ở ID; dòng 23 ở IF.
+- **LEDG[1] sáng** (Taken). SW 2 → **00000000**. SW 1 → **200200EE**. SW 0 → **0000002C**.
+- Tại sao: ALU tính 3 − 3 = 0, Zero = 1, Branch = 1 nên Taken = 1. Cùng chu kỳ, add32 tính đích 0x28 + 3 × 4 = 0x34 và incre32 tính 0x2C + 4 = 0x30 (TH3: 3 bộ cộng riêng). Dòng 22 và 23 đã được nạp theo dự đoán "không nhảy", giờ phải xóa.
+
+**Lần nhấn 12 → o_cycle 12 · TH7 (kết quả)**
+- SW 0 → **00000034**: tới ô 0D (dòng 25); **không** qua 30 (dòng 24 bị nhảy qua).
+- SW 1 → **00000000**; EX là bubble: dòng 22 và 23 đã bị xóa. Mất 2 chu kỳ.
+
+**Lần nhấn 13 → o_cycle 13**
+- SW 1 → **20A60004** (dòng 25 `addi $6, $5, 4` ở ID). LEDG[2] tắt: beq đang ở WB, beq không ghi thanh ghi.
+
+**Lần nhấn 14 → o_cycle 14**
+- SW 2 → **00000007** (dòng 25 ở EX: 3 + 4). SW 1 → **00C33825** (dòng 26 `or` ở ID).
+
+**Lần nhấn 15 → o_cycle 15 · TH4**
+- Lệnh: dòng 26 `or $7, $6, $3` ở EX; dòng 25 ở MEM; dòng 27 `done` ở ID.
+- SW 14 → **8**. SW 2 → **0000000F**. SW 1 → **1000FFFF**.
+- Tại sao: \$6 do dòng 25 vừa tính, đang ở MEM, nên ForwardA = 10: 7 OR 8 = F.
+
+**Lần nhấn 16 → o_cycle 16**
+- **LEDG[1] sáng**: dòng 27 `done` ở EX nhảy về chính nó. SW 9 (`01001`) → **00000007**.
+
+**Lần nhấn 17 → o_cycle 17 · chương trình xong**
+- SW 10 (`01010`) → **0000000F**: dòng 26 ghi \$7, đây là lần ghi cuối. SW 0 → **0000003C**.
+
+**Lần nhấn 18, 19, 20 … → vòng `done`**
+- SW 0 lặp **40 → 44 → 3C**; LEDG[1] sáng ở o_cycle 19, 22, 25 … (cứ 3 lần nhấn 1 lần).
+- Tại sao: mỗi vòng, `done` (dòng 27) đi IF → ID → EX rồi nhảy, xóa 2 nop ở ô 10, 11 (PC 40, 44). \$1 … \$7 không đổi nữa.
+
+### 0.5 Kiểm tra kết quả cuối (sau ≥ 20 lần nhấn)
+
+| Gạt SW | SW4 … SW0 | Phải thấy | Do dòng nào ghi |
+|---|---|---|---|
+| 4 | 00100 | 00000005 | \$1 – dòng 12 |
+| 5 | 00101 | 00000003 | \$2 – dòng 13 |
+| 6 | 00110 | 00000008 | \$3 – dòng 14 |
+| 7 | 00111 | 00000008 | \$4 – dòng 16 (lw đọc RAM[0] do dòng 15 ghi) |
+| 8 | 01000 | 00000003 | \$5 – dòng 17 |
+| 9 | 01001 | 00000007 | \$6 – dòng 25 |
+| 10 | 01010 | 0000000F | \$7 – dòng 26 |
+
+Có giá trị FF, AA, EE, DD, CC hoặc FFFFFFFB → tra mục 11. Ví dụ \$1 = FF nghĩa là dòng 19 đã chạy, tức flush khi gặp j bị hỏng.
+
+### 0.6 Chạy lại / quay video
+
+- **Chạy lại từ đầu:** làm lại C3 – C5. Register File cũng bị xóa, nên \$1 … \$7 về 0. RAM không bị xóa (RAM[0] vẫn 8), nhưng không sao vì dòng 15 ghi lại RAM[0] trước khi dòng 16 đọc.
+- **Quay video (khoảng 2 phút):** quay 4 đoạn:
+  1. Lần nhấn 4 với SW 14 = 6 (forwarding 2 nguồn).
+  2. Lần 6 → 7: LEDG[0] sáng, PC đứng ở 18 (stall).
+  3. Lần 8 → 9: PC 1C → 24 (j).
+  4. Lần 11 → 12: LEDG[1] sáng, PC 2C → 34 (beq).
+
+  Cuối video gạt SW 4 → 10 để đọc kết quả.
+- **Chạy nhanh để chỉ xem kết quả:** reset (C3 – C5), nhấn KEY[1] 20 lần, rồi làm mục 0.5.
 
 ---
 
@@ -181,24 +337,24 @@ HEX0 = ForwardA × 4 + ForwardB (các HEX khác = 0). Nguồn của mỗi ngõ A
 
 ## 5. Chương trình demo8_de2 và 8 trường hợp
 
-| Địa chỉ | Mã máy | Lệnh | Vai trò |
-|---|---|---|---|
-| 00 | 20010005 | `addi $1, $0, 5` | \$1 = 5 |
-| 04 | 20020003 | `addi $2, $0, 3` | \$2 = 3 |
-| 08 | 00221820 | `add $3, $1, $2` | **TH4** (\$2 từ EX/MEM) + **TH5** (\$1 từ MEM/WB) → \$3 = 8 |
-| 0C | AC030000 | `sw $3, 0($0)` | **TH4** (dữ liệu ghi \$3 lấy từ EX/MEM) + **TH1** → RAM[0] = 8 |
-| 10 | 8C040000 | `lw $4, 0($0)` | **TH1** (đọc RAM trong khi IF đọc ROM) → \$4 = 8 |
-| 14 | 00812822 | `sub $5, $4, $1` | **TH6** stall 1 chu kỳ, rồi **TH5** (\$4 từ MEM/WB) → \$5 = 3 |
-| 18 | 08000009 | `j 0x24` | **TH8**: nhảy ở ID, xóa 1 lệnh đã nạp |
-| 1C | 200100FF | `addi $1, $0, 0xFF` | bị j xóa (đã nạp rồi bị xóa) |
-| 20 | 200400AA | `addi $4, $0, 0xAA` | bị j nhảy qua (không được nạp) |
-| 24 | 10A20003 | `beq $5, $2, 3` | **TH2** (đọc \$5 vừa ghi cùng chu kỳ) + **TH7** nhảy tới 0x34, xóa 2 lệnh; **TH3** tính địa chỉ đích |
-| 28 | 200200EE | `addi $2, $0, 0xEE` | bị beq xóa |
-| 2C | 200400DD | `addi $4, $0, 0xDD` | bị beq xóa |
-| 30 | 200100CC | `addi $1, $0, 0xCC` | bị beq nhảy qua |
-| 34 | 20A60004 | `addi $6, $5, 4` | \$6 = 7 |
-| 38 | 00C33825 | `or $7, $6, $3` | **TH4** (\$6 từ EX/MEM) → \$7 = F |
-| 3C | 1000FFFF | `done: beq $0, $0, done` | dừng tại chỗ; **TH7** lặp lại mỗi 3 lần nhấn |
+| Địa chỉ (PC) | Ô .mif | Dòng | Mã máy | Lệnh | Vai trò |
+|---|---|---|---|---|---|
+| 00 | 00 | 12 | 20010005 | `addi $1, $0, 5` | \$1 = 5 |
+| 04 | 01 | 13 | 20020003 | `addi $2, $0, 3` | \$2 = 3 |
+| 08 | 02 | 14 | 00221820 | `add $3, $1, $2` | **TH4** (\$2 từ EX/MEM) + **TH5** (\$1 từ MEM/WB) → \$3 = 8 |
+| 0C | 03 | 15 | AC030000 | `sw $3, 0($0)` | **TH4** (dữ liệu ghi \$3 lấy từ EX/MEM) + **TH1** → RAM[0] = 8 |
+| 10 | 04 | 16 | 8C040000 | `lw $4, 0($0)` | **TH1** (đọc RAM trong khi IF đọc ROM) → \$4 = 8 |
+| 14 | 05 | 17 | 00812822 | `sub $5, $4, $1` | **TH6** stall 1 chu kỳ, rồi **TH5** (\$4 từ MEM/WB) → \$5 = 3 |
+| 18 | 06 | 18 | 08000009 | `j 0x24` | **TH8**: nhảy ở ID, xóa 1 lệnh đã nạp |
+| 1C | 07 | 19 | 200100FF | `addi $1, $0, 0xFF` | bị j xóa (đã nạp rồi bị xóa) |
+| 20 | 08 | 20 | 200400AA | `addi $4, $0, 0xAA` | bị j nhảy qua (không được nạp) |
+| 24 | 09 | 21 | 10A20003 | `beq $5, $2, 3` | **TH2** (đọc \$5 vừa ghi cùng chu kỳ) + **TH7** nhảy tới 0x34, xóa 2 lệnh; **TH3** tính địa chỉ đích |
+| 28 | 0A | 22 | 200200EE | `addi $2, $0, 0xEE` | bị beq xóa |
+| 2C | 0B | 23 | 200400DD | `addi $4, $0, 0xDD` | bị beq xóa |
+| 30 | 0C | 24 | 200100CC | `addi $1, $0, 0xCC` | bị beq nhảy qua |
+| 34 | 0D | 25 | 20A60004 | `addi $6, $5, 4` | \$6 = 7 |
+| 38 | 0E | 26 | 00C33825 | `or $7, $6, $3` | **TH4** (\$6 từ EX/MEM) → \$7 = F |
+| 3C | 0F | 27 | 1000FFFF | `done: beq $0, $0, done` | dừng tại chỗ; **TH7** lặp lại mỗi 3 lần nhấn |
 
 **Kết quả cuối:** \$1 = 5, \$2 = 3, \$3 = 8, \$4 = 8, \$5 = 3, \$6 = 7, \$7 = F, RAM[0] = 8. Chạy xong ở o_cycle = 17; sau đó CPU đứng ở vòng `done`.
 
@@ -309,29 +465,29 @@ Tại sao phải xóa 1C? IF luôn nạp lệnh kế tiếp ngay khi j còn đan
 
 ## 8. Giản đồ pipeline (cột = o_cycle)
 
-✗ = lệnh bị xóa (thành nop/bubble). Dòng `sub` có ID 2 lần: lần thứ 2 là do stall. Dòng `j` có IF 2 lần vì PC bị giữ khi stall.
+Cột đầu: PC · dòng trong `demo8_de2.mif` (ô 10, 11 ở PC 40, 44 là vùng 0 – dòng 28 `[10..FF]`). ✗ = lệnh bị xóa (thành nop/bubble). Dòng `sub` có ID 2 lần: lần thứ 2 là do stall. Dòng `j` có IF 2 lần vì PC bị giữ khi stall.
 
 | Lệnh (địa chỉ) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 00: `addi $1, $0, 5` | IF | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 04: `addi $2, $0, 3` |  | IF | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 08: `add $3, $1, $2` |  |  | IF | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 0C: `sw $3, 0($0)` |  |  |  | IF | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |  |  |  |  |
-| 10: `lw $4, 0($0)` |  |  |  |  | IF | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |  |  |  |
-| 14: `sub $5, $4, $1` |  |  |  |  |  | IF | ID | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |  |
-| 18: `j 0x24` |  |  |  |  |  |  | IF | IF | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |
-| 1C: `addi $1, $0, 255` |  |  |  |  |  |  |  |  | IF | ✗ |  |  |  |  |  |  |  |  |  |  |
-| 24: `beq $5, $2, 3` |  |  |  |  |  |  |  |  |  | IF | ID | EX | MEM | WB |  |  |  |  |  |  |
-| 28: `addi $2, $0, 238` |  |  |  |  |  |  |  |  |  |  | IF | ID | ✗ |  |  |  |  |  |  |  |
-| 2C: `addi $4, $0, 221` |  |  |  |  |  |  |  |  |  |  |  | IF | ✗ |  |  |  |  |  |  |  |
-| 34: `addi $6, $5, 4` |  |  |  |  |  |  |  |  |  |  |  |  | IF | ID | EX | MEM | WB |  |  |  |
-| 38: `or $7, $6, $3` |  |  |  |  |  |  |  |  |  |  |  |  |  | IF | ID | EX | MEM | WB |  |  |
-| 3C: `beq $0, $0, -1` |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IF | ID | EX | MEM | WB |  |
-| 40: `nop` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IF | ID | ✗ |  |  |
-| 44: `nop` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IF | ✗ |  |  |
-| 3C: `beq $0, $0, -1` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IF | ID | EX |
-| 40: `nop` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IF | ID |
-| 44: `nop` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IF |
+| 00 · dòng 12: `addi $1, $0, 5` | IF | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 04 · dòng 13: `addi $2, $0, 3` |  | IF | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 08 · dòng 14: `add $3, $1, $2` |  |  | IF | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 0C · dòng 15: `sw $3, 0($0)` |  |  |  | IF | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |  |  |  |  |
+| 10 · dòng 16: `lw $4, 0($0)` |  |  |  |  | IF | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |  |  |  |
+| 14 · dòng 17: `sub $5, $4, $1` |  |  |  |  |  | IF | ID | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |  |
+| 18 · dòng 18: `j 0x24` |  |  |  |  |  |  | IF | IF | ID | EX | MEM | WB |  |  |  |  |  |  |  |  |
+| 1C · dòng 19: `addi $1, $0, 255` |  |  |  |  |  |  |  |  | IF | ✗ |  |  |  |  |  |  |  |  |  |  |
+| 24 · dòng 21: `beq $5, $2, 3` |  |  |  |  |  |  |  |  |  | IF | ID | EX | MEM | WB |  |  |  |  |  |  |
+| 28 · dòng 22: `addi $2, $0, 238` |  |  |  |  |  |  |  |  |  |  | IF | ID | ✗ |  |  |  |  |  |  |  |
+| 2C · dòng 23: `addi $4, $0, 221` |  |  |  |  |  |  |  |  |  |  |  | IF | ✗ |  |  |  |  |  |  |  |
+| 34 · dòng 25: `addi $6, $5, 4` |  |  |  |  |  |  |  |  |  |  |  |  | IF | ID | EX | MEM | WB |  |  |  |
+| 38 · dòng 26: `or $7, $6, $3` |  |  |  |  |  |  |  |  |  |  |  |  |  | IF | ID | EX | MEM | WB |  |  |
+| 3C · dòng 27: `beq $0, $0, -1` |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IF | ID | EX | MEM | WB |  |
+| 40 · dòng 28 (vùng [10..FF]): `nop` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IF | ID | ✗ |  |  |
+| 44 · dòng 28 (vùng [10..FF]): `nop` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IF | ✗ |  |  |
+| 3C · dòng 27: `beq $0, $0, -1` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IF | ID | EX |
+| 40 · dòng 28 (vùng [10..FF]): `nop` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IF | ID |
+| 44 · dòng 28 (vùng [10..FF]): `nop` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | IF |
 
 Đếm chu kỳ: 16 lệnh có 11 lệnh thật chạy tới WB. Tổng = 5 + 11 − 1 (pipeline đầy) + 1 (stall) + 1 (j) + 2 (beq nhảy) = **19 chu kỳ** = o_cycle 18 khi lệnh `done` đầu tiên ở WB, đúng như giản đồ.
 

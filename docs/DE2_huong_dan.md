@@ -38,10 +38,44 @@ Cả hai đều kết thúc bằng `done: beq $0, $0, done` để CPU dừng t�
 8. Tools → Programmer → Hardware Setup → chọn **USB-Blaster** → Close. Mode: **JTAG**.
 9. Add File → `output_files/de2_top.sof` → tích **Program/Configure** → **Start**, chờ Progress 100 %.
 
-**E. Chạy**
-10. **Reset:** giữ KEY[0], nhấn rồi thả KEY[1] một lần, rồi thả KEY[0]. Gạt SW = 11 (01011): HEX phải hiện 00000000.
-11. Mỗi lần **nhấn rồi thả** KEY[1] là 1 chu kỳ (LEDG[8] sáng khi đang giữ). **Đọc giá trị sau khi thả nút.**
-12. Theo dõi từng lần nhấn bằng bảng ở mục 6 của file đối chiếu; sau ≥ 20 lần nhấn đọc kết quả cuối (mục 5 bên dưới).
+**E. Chạy – quy trình thao tác trên kit**
+
+Ba quy tắc: (1) **chỉ KEY[1] làm CPU chạy**, gạt SW bao nhiêu cũng được vì SW chỉ chọn giá trị hiển thị; (2) **nhấn rồi thả hẳn KEY[1] rồi mới đọc** vì Register File và ROM cập nhật ở lúc thả (cạnh xuống); (3) **không chạm KEY[0]** khi đang chạy vì đó là reset.
+
+Đổi địa chỉ sang dòng trong file: **ô .mif = PC ÷ 4**, **dòng trong `demo8_de2.mif` = 12 + ô** (ô đổi sang thập phân). Ví dụ PC = 18 → ô 06 → dòng 18 (`j 0x24`).
+
+| Bước | Thao tác | Phải thấy | Tại sao |
+|---|---|---|---|
+| C1 | Gạt SW4 … SW0 xuống hết (SW = 0) | HEX = PC | SW = 0 chọn PC |
+| C2 | Giữ KEY[0] | – | reset = 1: xóa PC, pipeline, o_cycle, \$1 … \$7 |
+| C3 | Vẫn giữ KEY[0], nhấn – thả KEY[1] một lần | LEDG[8] chớp | ROM đồng bộ cần 1 cạnh xuống để chốt địa chỉ 0 (dòng 12) |
+| C4 | Thả KEY[0] | – | hết reset, CPU ở chu kỳ 1 |
+| C5 | SW = 11, rồi SW = 0, rồi SW = 4 … 10 | 00000000 cả 3 | o_cycle = 0, PC = 0, \$1 … \$7 = 0 |
+
+Sau đó mỗi dòng dưới đây là **1 lần nhấn – thả KEY[1]**, rồi gạt SW để kiểm tra (o_cycle = số lần đã nhấn, xem ở SW = 11):
+
+| Nhấn lần | Gạt SW (SW4…SW0) → phải thấy | Đèn | Dòng .mif · lệnh đang xem | Trường hợp |
+|---|---|---|---|---|
+| 1 | 1 (00001) → 20010005; 0 → 00000004 | – | 12 · `addi $1` vào ID | – |
+| 2 | 2 (00010) → 00000005 | – | 12 · `addi $1` ở EX | – |
+| 3 | 2 → 00000003; 1 → 00221820 | G2 (nop ở WB) | 13 · `addi $2` ở EX | – |
+| 4 | **14 (01110) → 6**; 2 → 00000008; 4 (00100) → 00000005 | G2 | 14 · `add $3, $1, $2` ở EX | **TH4 + TH5** |
+| 5 | **14 → 2**; 5 (00101) → 00000003 | G2 | 15 · `sw $3` ở EX | **TH4** |
+| 6 | 1 → 00812822; 12 (01100) → 0; 13 (01101) → 8; 6 (00110) → 8 | **G0** G2 **G3** | 16 · `lw` ở EX, 17 · `sub` ở ID, 15 · `sw` ở MEM | **TH6 + TH1** |
+| 7 | **0 → 00000018 (không đổi)**; 1 → 00812822 (không đổi) | – | 17 · `sub` bị giữ ở ID | **TH6** |
+| 8 | 14 → 4; 2 → 00000003; 7 (00111) → 8; **1 → 08000009**; 0 → 0000001C | G2 | 17 · `sub` ở EX, 18 · `j` ở ID | **TH5, TH8** |
+| 9 | **0 → 00000024**; **1 → 00000000** | – | dòng 19 bị xóa, dòng 20 bị nhảy qua | **TH8** |
+| 10 | 1 → 10A20003; 8 (01000) → 00000003 | G2 | 21 · `beq` ở ID, 17 · `sub` ở WB | **TH2** |
+| 11 | 2 → 00000000; 1 → 200200EE; 0 → 0000002C | **G1** | 21 · `beq` ở EX | **TH7 + TH3** |
+| 12 | **0 → 00000034**; **1 → 00000000** | G2 | dòng 22, 23 bị xóa, dòng 24 bị nhảy qua | **TH7** |
+| 13 | 1 → 20A60004 | – | 25 · `addi $6` vào ID | – |
+| 14 | 2 → 00000007; 1 → 00C33825 | – | 25 · `addi $6` ở EX | – |
+| 15 | **14 → 8**; 2 → 0000000F; 1 → 1000FFFF | G2 | 26 · `or $7` ở EX | **TH4** |
+| 16 | 9 (01001) → 00000007 | **G1** G2 | 27 · `done` ở EX nhảy | TH7 |
+| 17 | 10 (01010) → 0000000F; 0 → 0000003C | G2 | 26 · `or` ghi \$7 – **chương trình xong** | – |
+| 18 – 20 | 0 → 40, 44, 3C lặp lại | G1 ở lần 19, 22 … | 27 · vòng `done` | TH7 |
+
+Giải thích chi tiết **tại sao** ở từng lần nhấn: mục 0.4 của `docs/DE2_doi_chieu_khi_test_kit.md`.
 
 **F. Hoàn thiện**
 13. Quay video các mốc chính (mục 6), điền mục IX của báo cáo.
@@ -81,21 +115,7 @@ Cả hai đều kết thúc bằng `done: beq $0, $0, done` để CPU dừng t�
 
 PC (SW = 0) lặp 3C → 40 → 44; LEDG[1] sáng mỗi 3 lần nhấn.
 
-**Các mốc chính** (o_cycle = số lần đã nhấn, xem ở SW = 11):
-
-| o_cycle | Trường hợp | Thấy trên kit |
-|---|---|---|
-| 4 | TH4 + TH5 | SW 14 = 6 (A từ MEM/WB, B từ EX/MEM), SW 2 = 00000008 |
-| 5 | TH4 (sw) | SW 14 = 2 |
-| 6 | TH6 + TH1 | LEDG[0] Stall sáng, LEDG[3] MemWrite sáng (SW 12 = 0, SW 13 = 8) |
-| 7 | TH6 | PC vẫn 18, SW 1 vẫn 00812822 (sub bị giữ lại) |
-| 8 | TH5, TH8 | SW 14 = 4; SW 1 = 08000009 (j ở ID) |
-| 9 | TH8 | PC = 24 (nhảy qua 20), SW 1 = 00000000 (lệnh 1C bị xóa) |
-| 10 | TH2 | WB ghi \$5 = 3, beq ở ID đọc được ngay |
-| 11 | TH7 + TH3 | LEDG[1] Taken sáng |
-| 12 | TH7 | PC = 34 (nhảy qua 30), SW 1 = 00000000 |
-| 15 | TH4 | SW 14 = 8, SW 2 = 0000000F |
-| 17 | – | WB ghi \$7 = F, chương trình xong |
+Diễn biến từng lần nhấn: bảng ở bước E phía trên.
 
 **lab6_de2.mif** (sau ≈ 30 lần nhấn): \$1 … \$7 = 00000000, 00000002, 00000008, 0000000A, 0000000B, 0000000C, 0000000E; PC lặp 60 → 64 → 68.
 
