@@ -1,0 +1,23 @@
+-- Chuong trinh kiem thu: test3_branch (12 lenh)
+-- Dung cho ROM: 1-PORT 32 bit x 256 tu
+WIDTH=32;
+DEPTH=256;
+
+ADDRESS_RADIX=HEX;
+DATA_RADIX=HEX;
+
+CONTENT BEGIN
+	00  :   20080000;   -- addi $t0, $zero, 0
+	01  :   20090005;   -- addi $t1, $zero, 5
+	02  :   200A0000;   -- addi $t2, $zero, 0
+	03  :   01485020;   -- add $t2, $t2, $t0
+	04  :   21080001;   -- addi $t0, $t0, 1
+	05  :   1509FFFD;   -- bne $t0, $t1, loop
+	06  :   11090002;   -- beq $t0, $t1, skip
+	07  :   200B0063;   -- addi $t3, $zero, 99
+	08  :   200C0063;   -- addi $t4, $zero, 99
+	09  :   200D0001;   -- addi $t5, $zero, 1
+	0A  :   11A0FFFE;   -- beq $t5, $zero, skip
+	0B  :   200E0002;   -- addi $t6, $zero, 2
+	[0C..FF]  :   00000000;
+END;

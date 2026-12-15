@@ -1,0 +1,29 @@
+-- Chuong trinh kiem thu: test6_logic_shift (18 lenh)
+-- Dung cho ROM: 1-PORT 32 bit x 256 tu
+WIDTH=32;
+DEPTH=256;
+
+ADDRESS_RADIX=HEX;
+DATA_RADIX=HEX;
+
+CONTENT BEGIN
+	00  :   2008FFFF;   -- addi $t0, $zero, -1
+	01  :   3109FFFF;   -- andi $t1, $t0, 0xFFFF
+	02  :   340A8000;   -- ori  $t2, $zero, 0x8000
+	03  :   012A5827;   -- nor  $t3, $t1, $t2
+	04  :   00096100;   -- sll  $t4, $t1, 4
+	05  :   000B6C02;   -- srl  $t5, $t3, 16
+	06  :   000877C0;   -- sll  $t6, $t0, 31
+	07  :   000E7FC2;   -- srl  $t7, $t6, 31
+	08  :   31900F0F;   -- andi $s0, $t4, 0x0F0F
+	09  :   361100FF;   -- ori  $s1, $s0, 0x00FF
+	0A  :   AC0D0000;   -- sw   $t5, 0($zero)
+	0B  :   8C120000;   -- lw   $s2, 0($zero)
+	0C  :   00129A00;   -- sll  $s3, $s2, 8
+	0D  :   0260A027;   -- nor  $s4, $s3, $zero
+	0E  :   00000000;   -- sll  $zero, $zero, 0
+	0F  :   15E00001;   -- bne  $t7, $zero, done
+	10  :   20150063;   -- addi $s5, $zero, 99
+	11  :   0014A902;   -- srl  $s5, $s4, 4
+	[12..FF]  :   00000000;
+END;

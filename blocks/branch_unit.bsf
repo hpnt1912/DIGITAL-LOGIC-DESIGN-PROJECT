@@ -72,6 +72,23 @@ applicable agreement for further details.
 		(text "IDEX_Flush" (rect 92 43 155 57)(font "Arial" (font_size 8)))
 		(line (pt 176 48)(pt 160 48))
 	)
+<<<<<<< HEAD
+=======
+	(port
+		(pt 176 64)
+		(output)
+		(text "Taken" (rect 0 0 35 14)(font "Arial" (font_size 8)))
+		(text "Taken" (rect 120 59 155 73)(font "Arial" (font_size 8)))
+		(line (pt 176 64)(pt 160 64))
+	)
+	(port
+		(pt 176 80)
+		(output)
+		(text "PCWrite" (rect 0 0 47 14)(font "Arial" (font_size 8)))
+		(text "PCWrite" (rect 108 75 155 89)(font "Arial" (font_size 8)))
+		(line (pt 176 80)(pt 160 80))
+	)
+>>>>>>> main
 	(drawing
 		(rectangle (rect 16 16 160 112))
 	)
