@@ -13,4 +13,4 @@ Mỗi khối gồm file `.bdf` (sơ đồ) và `.bsf` (symbol). **Mỗi file ch�
 | mux2_1, mux4_1 (1 bit, dùng trong alu1) | TV2 – Thắng | ☑ |
 | eq5, nz5, mux4, mux4_32 | TV3 | ☐ |
 
-Chân chuẩn của các khối TV2: xem `docs/tv2_thang/ports.md`.
+Chân chuẩn của các khối TV2: xem `docs/thanh_vien/tv2_thang/ports.md`.

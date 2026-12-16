@@ -9,8 +9,8 @@ blocks/basic/   ha, fa, add4, add32, incre32, dec5_32 (.bdf + .bsf)
 blocks/         alu1, alu4, alu32, alu_control, reg_file, (hex7seg) (.bdf + .bsf)
 ip/             mux32_32 (LPM_MUX), zero32 (nếu cần)
 sim/tv2/        *.vwf unit test + test_vectors.md
-docs/tv2_thang/ sổ tay, ports.md, nhat_ky.md, bao_cao_datapath.md, tai_nguyen.md
-docs/tv2_thang/images/  ảnh sơ đồ từng khối, ảnh VWF, ảnh báo cáo tài nguyên
+docs/thanh_vien/tv2_thang/ sổ tay, ports.md, nhat_ky.md, bao_cao_datapath.md, tai_nguyen.md
+docs/thanh_vien/tv2_thang/images/  ảnh sơ đồ từng khối, ảnh VWF, ảnh báo cáo tài nguyên
 ```
 
 ## Checklist

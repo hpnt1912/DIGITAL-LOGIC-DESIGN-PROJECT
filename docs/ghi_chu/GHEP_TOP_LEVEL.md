@@ -262,4 +262,4 @@ Tầng WB: MUX chọn kết quả ALU hay dữ liệu RAM.
 2. Bỏ GND tạm của ForwardA/B, đặt `forwarding_unit` → Test 1.
 3. Bỏ các dây tạm còn lại, đặt `hazard_unit` và `branch_unit` → Test 2, 3, 4, 5, rồi `lab6_ce118` và `test6_logic_shift`.
 
-Kết quả mong đợi của từng chương trình: xem `docs/MO_RONG_LAB06.md` (lab6, test6) và chương 5 tài liệu hướng dẫn (test0–5).
+Kết quả mong đợi của từng chương trình: xem `docs/ghi_chu/MO_RONG_LAB06.md` (lab6, test6) và chương 5 tài liệu hướng dẫn (test0–5).

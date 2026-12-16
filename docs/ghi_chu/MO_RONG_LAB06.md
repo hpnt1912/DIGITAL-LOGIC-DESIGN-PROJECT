@@ -167,6 +167,6 @@ Kiểm tra: andi/ori **mở rộng 0** với số tức thời có bit 15 = 1, n
 
 Không có Quartus khi soạn, nên mạch được kiểm tra bằng cách đọc thẳng các file .bdf và mô phỏng ở mức cổng:
 - Từng khối mới: `ext16`, `alu_control` (mọi tổ hợp), `not32`, `shifter32` (mọi số bit dịch, cả 2 chiều), `control_unit`, `eq5`, `nz5`.
-- Ghép 12 khối theo đúng `docs/GHEP_TOP_LEVEL.md` rồi chạy cả 8 chương trình (test0–test5, lab6, test6): mọi lần ghi thanh ghi và bộ nhớ **khớp giá trị, thứ tự và số chu kỳ** với mô hình tham chiếu.
+- Ghép 12 khối theo đúng `docs/ghi_chu/GHEP_TOP_LEVEL.md` rồi chạy cả 8 chương trình (test0–test5, lab6, test6): mọi lần ghi thanh ghi và bộ nhớ **khớp giá trị, thứ tự và số chu kỳ** với mô hình tham chiếu.
 
 Khi mở bằng Quartus vẫn cần: biên dịch, đọc Warning, và mô phỏng VWF lại `control_unit`, `alu_control`, `ext16`, `shifter32` trước khi ghép.

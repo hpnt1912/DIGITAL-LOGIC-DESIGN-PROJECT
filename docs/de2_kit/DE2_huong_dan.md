@@ -1,7 +1,7 @@
 # Nạp CPU lên kit DE2
 
 Hướng dẫn từng bước nạp bộ xử lý MIPS pipeline lên kit DE2 (Cyclone II EP2C35F672C6) và chạy chương trình demo đủ **8 trường hợp xung đột**.
-Khi bấm kit, mở song song file **`docs/DE2_doi_chieu_khi_test_kit.md`**: file đó có bảng giá trị cho từng lần nhấn, giải thích tại sao kit hiện như vậy, bảng chân đầy đủ và bảng chẩn đoán lỗi.
+Khi bấm kit, mở song song file **`docs/de2_kit/DE2_doi_chieu_khi_test_kit.md`**: file đó có bảng giá trị cho từng lần nhấn, giải thích tại sao kit hiện như vậy, bảng chân đầy đủ và bảng chẩn đoán lỗi.
 
 ## 1. Project có 2 revision (Project → Revisions)
 
@@ -75,11 +75,11 @@ Sau đó mỗi dòng dưới đây là **1 lần nhấn – thả KEY[1]**, rồ
 | 17 | 10 (01010) → 0000000F; 0 → 0000003C | G2 | 26 · `or` ghi \$7 – **chương trình xong** | – |
 | 18 – 20 | 0 → 40, 44, 3C lặp lại | G1 ở lần 19, 22 … | 27 · vòng `done` | TH7 |
 
-Giải thích chi tiết **tại sao** ở từng lần nhấn: mục 0.4 của `docs/DE2_doi_chieu_khi_test_kit.md`.
+Giải thích chi tiết **tại sao** ở từng lần nhấn: mục 0.4 của `docs/de2_kit/DE2_doi_chieu_khi_test_kit.md`.
 
-Giản đồ pipeline dạng CC1, CC2 … (như hình trong báo cáo) cho toàn chương trình và cho từng trường hợp: thư mục `docs/hinh_de2/`, giải thích ở mục 8, 9 của file đối chiếu. **Lần nhấn k = cột CC(k+1)** trong hình.
+Giản đồ pipeline dạng CC1, CC2 … (như hình trong báo cáo) cho toàn chương trình và cho từng trường hợp: thư mục `docs/de2_kit/hinh/`, giải thích ở mục 8, 9 của file đối chiếu. **Lần nhấn k = cột CC(k+1)** trong hình.
 
-![Giản đồ pipeline toàn chương trình demo8](hinh_de2/hinh_0_toan_chuong_trinh.png)
+![Giản đồ pipeline toàn chương trình demo8](hinh/hinh_0_toan_chuong_trinh.png)
 
 **F. Hoàn thiện**
 13. Quay video các mốc chính (mục 6), điền mục IX của báo cáo.

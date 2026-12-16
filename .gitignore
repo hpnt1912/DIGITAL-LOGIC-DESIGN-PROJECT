@@ -23,3 +23,10 @@ Thumbs.db
 
 # File tạm của trình mô phỏng VWF
 *.vwf.temp
+
+# File thừa khi merge Git
+*.orig
+*_BACKUP_*
+*_BASE_*
+*_LOCAL_*
+*_REMOTE_*

@@ -3,7 +3,7 @@
 File này để **mở song song khi bấm kit**. Mỗi lần nhấn KEY[1] bạn so giá trị trên kit với bảng ở mục 6, đồng thời đọc mục 7 để hiểu **tại sao** kit hiện như vậy.
 
 Chương trình dùng: `mif/demo8_de2.mif` – 16 lệnh, chạy đủ **8 trường hợp xung đột** mà bộ xử lý tự xử lý bằng phần cứng.
-Cách nạp: xem `docs/DE2_huong_dan.md`.
+Cách nạp: xem `docs/de2_kit/DE2_huong_dan.md`.
 
 **Mục lục**
 0. **Quy trình thao tác đầy đủ trên kit (làm theo từng bước)**
@@ -481,7 +481,7 @@ Tại sao phải xóa 1C? IF luôn nạp lệnh kế tiếp ngay khi j còn đan
 
 ### 8.2 Toàn chương trình (CC1 – CC20)
 
-![Giản đồ pipeline toàn chương trình demo8](hinh_de2/hinh_0_toan_chuong_trinh.png)
+![Giản đồ pipeline toàn chương trình demo8](hinh/hinh_0_toan_chuong_trinh.png)
 
 ### 8.3 Bảng dạng chữ (cột = o_cycle)
 
@@ -541,7 +541,7 @@ Cột đầu: PC · dòng trong `demo8_de2.mif` (ô 10, 11 ở PC 40, 44 là vù
 - **Trên kit:** o_cycle 4 (A = 01), o_cycle 8 (A = 01, lấy giá trị lw vừa đọc từ RAM, SW 14 = 4).
 
 
-![TH4 + TH5 forwarding](hinh_de2/hinh_1_forwarding.png)
+![TH4 + TH5 forwarding](hinh/hinh_1_forwarding.png)
 
 ### TH6 – Dữ liệu: stall khi load-use
 - **Vấn đề:** lw có dữ liệu ở cuối MEM; lệnh ngay sau cần nó ở đầu EX – sớm hơn 1 chu kỳ, forward không giải quyết được.
@@ -549,7 +549,7 @@ Cột đầu: PC · dòng trong `demo8_de2.mif` (ô 10, 11 ở PC 40, 44 là vù
 - **Trên kit:** o_cycle 6 LEDG[0] sáng; o_cycle 7 PC vẫn 18, ID vẫn 00812822, EX là bubble; o_cycle 8 sub nhận \$4 qua TH5. Mất đúng 1 chu kỳ.
 
 
-![TH6 stall](hinh_de2/hinh_2_stall.png)
+![TH6 stall](hinh/hinh_2_stall.png)
 
 ### TH7 – Điều khiển: flush 2 lệnh khi beq/bne nhảy
 - **Vấn đề:** beq/bne biết nhảy hay không ở EX (cần ALU so sánh). Trong lúc đó IF đã nạp 2 lệnh kế tiếp theo dự đoán "không nhảy".
@@ -557,7 +557,7 @@ Cột đầu: PC · dòng trong `demo8_de2.mif` (ô 10, 11 ở PC 40, 44 là vù
 - **Trên kit:** o_cycle 11 LEDG[1] sáng; o_cycle 12 PC = 34, ID = 00000000, EX = bubble. Vòng `done`: LEDG[1] sáng mỗi 3 lần nhấn.
 
 
-![TH7 + TH2 beq flush](hinh_de2/hinh_4_beq.png)
+![TH7 + TH2 beq flush](hinh/hinh_4_beq.png)
 
 ### TH8 – Điều khiển: flush 1 lệnh khi gặp j
 - **Vấn đề:** j biết ở ID, nhưng IF đã nạp 1 lệnh kế tiếp.
@@ -565,12 +565,12 @@ Cột đầu: PC · dòng trong `demo8_de2.mif` (ô 10, 11 ở PC 40, 44 là vù
 - **Trên kit:** o_cycle 8 ID = 08000009; o_cycle 9 PC = 24 (qua 20), ID = 00000000. Mất đúng 1 chu kỳ.
 
 
-![TH8 j flush](hinh_de2/hinh_3_jump.png)
+![TH8 j flush](hinh/hinh_3_jump.png)
 
 
 ### TH4 lần cuối và vòng dừng `done`
 
-![TH4 và vòng done](hinh_de2/hinh_5_vong_done.png)
+![TH4 và vòng done](hinh/hinh_5_vong_done.png)
 
 ---
 
