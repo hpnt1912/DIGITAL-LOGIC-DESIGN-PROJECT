@@ -21,7 +21,7 @@ applicable agreement for further details.
 (header "graphic" (version "1.4"))
 (pin
 	(input)
-	(rect 40 40 208 56)
+	(rect 48 104 216 120)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
 	(text "clk" (rect 5 0 19 12)(font "Arial" ))
 	(pt 168 8)
@@ -37,7 +37,7 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect 40 72 208 88)
+	(rect 48 136 216 152)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
 	(text "reset" (rect 5 0 29 12)(font "Arial" ))
 	(pt 168 8)
@@ -53,7 +53,7 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect 40 104 208 120)
+	(rect 48 168 216 184)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
 	(text "PCWrite" (rect 5 0 46 12)(font "Arial" ))
 	(pt 168 8)
@@ -69,7 +69,7 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect 40 136 208 152)
+	(rect 48 200 216 216)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
 	(text "Jump" (rect 5 0 32 12)(font "Arial" ))
 	(pt 168 8)
@@ -85,7 +85,7 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect 40 168 208 184)
+	(rect 48 232 216 248)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
 	(text "Taken" (rect 5 0 34 12)(font "Arial" ))
 	(pt 168 8)
@@ -101,7 +101,7 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect 40 200 208 216)
+	(rect 48 264 216 280)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
 	(text "BrTarget[31..0]" (rect 5 0 78 12)(font "Arial" ))
 	(pt 168 8)
@@ -117,7 +117,7 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect 40 232 208 248)
+	(rect 48 296 216 312)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
 	(text "IF_ID_PC4[31..0]" (rect 5 0 92 12)(font "Arial" ))
 	(pt 168 8)
@@ -133,7 +133,7 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect 40 264 208 280)
+	(rect 48 328 216 344)
 	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
 	(text "IF_ID_Instr[31..0]" (rect 5 0 93 12)(font "Arial" ))
 	(pt 168 8)
@@ -149,7 +149,7 @@ applicable agreement for further details.
 )
 (pin
 	(output)
-	(rect 976 40 1152 56)
+	(rect 824 320 1000 336)
 	(text "OUTPUT" (rect 1 0 39 10)(font "Arial" (font_size 6)))
 	(text "PC[31..0]" (rect 90 0 137 12)(font "Arial" ))
 	(pt 0 8)
@@ -165,7 +165,7 @@ applicable agreement for further details.
 )
 (pin
 	(output)
-	(rect 976 72 1152 88)
+	(rect 824 352 1000 368)
 	(text "OUTPUT" (rect 1 0 39 10)(font "Arial" (font_size 6)))
 	(text "PC4[31..0]" (rect 90 0 143 12)(font "Arial" ))
 	(pt 0 8)
@@ -181,7 +181,7 @@ applicable agreement for further details.
 )
 (pin
 	(output)
-	(rect 976 104 1152 120)
+	(rect 824 384 1000 400)
 	(text "OUTPUT" (rect 1 0 39 10)(font "Arial" (font_size 6)))
 	(text "Instr[31..0]" (rect 90 0 144 12)(font "Arial" ))
 	(pt 0 8)
@@ -357,7 +357,7 @@ applicable agreement for further details.
 	)
 )
 (symbol
-	(rect 504 528 720 656)
+	(rect 504 496 720 624)
 	(text "rom256x32" (rect 68 0 143 16)(font "Arial" (font_size 10)))
 	(text "inst6" (rect 8 112 31 124)(font "Arial" ))
 	(port
@@ -437,73 +437,8 @@ applicable agreement for further details.
 	(rotate270)
 )
 (connector
-	(text "PCWrite" (rect 211 98 252 110)(font "Arial" ))
-	(pt 208 112)
-	(pt 264 112)
-)
-(connector
-	(text "Jump" (rect 211 130 238 142)(font "Arial" ))
-	(pt 208 144)
-	(pt 264 144)
-)
-(connector
-	(text "Taken" (rect 211 162 240 174)(font "Arial" ))
-	(pt 208 176)
-	(pt 264 176)
-)
-(connector
-	(text "BrTarget[31..0]" (rect 211 194 284 206)(font "Arial" ))
-	(pt 208 208)
-	(pt 264 208)
-	(bus)
-)
-(connector
-	(text "IF_ID_PC4[31..0]" (rect 219 226 306 238)(font "Arial" ))
-	(pt 208 240)
-	(pt 264 240)
-	(bus)
-)
-(connector
-	(text "IF_ID_Instr[31..0]" (rect 211 250 299 262)(font "Arial" ))
-	(pt 208 272)
-	(pt 264 272)
-	(bus)
-)
-(connector
-	(text "PC[31..0]" (rect 923 34 970 46)(font "Arial" ))
-	(pt 976 48)
-	(pt 920 48)
-	(bus)
-)
-(connector
-	(text "PC4[31..0]" (rect 923 66 976 78)(font "Arial" ))
-	(pt 976 80)
-	(pt 920 80)
-	(bus)
-)
-(connector
-	(text "Instr[31..0]" (rect 923 98 977 110)(font "Arial" ))
-	(pt 976 112)
-	(pt 920 112)
-	(bus)
-)
-(connector
-	(text "<<__$DEF_ALIAS2136>>" (rect 291 34 414 46)(font "Arial" )(invisible))
-	(pt 464 48)
-	(pt 208 48)
-)
-(connector
-	(text "<<__$DEF_ALIAS2495>>" (rect 211 66 334 78)(font "Arial" )(invisible))
-	(pt 208 80)
-	(pt 456 80)
-)
-(connector
 	(pt 464 296)
 	(pt 504 296)
-)
-(connector
-	(pt 456 80)
-	(pt 456 280)
 )
 (connector
 	(pt 456 280)
@@ -542,7 +477,6 @@ applicable agreement for further details.
 	(pt 456 392)
 )
 (connector
-	(text "<<__$DEF_ALIAS2883>>" (rect 661 376 784 388)(font "Arial" )(invisible))
 	(pt 696 392)
 	(pt 640 392)
 	(bus)
@@ -572,38 +506,10 @@ applicable agreement for further details.
 	(pt 192 520)
 )
 (connector
-	(pt 504 640)
-	(pt 464 640)
-)
-(connector
-	(text "Instr[31..0]" (rect 750 544 804 556)(font "Arial" ))
-	(pt 720 560)
-	(pt 776 560)
-	(bus)
-)
-(connector
-	(text "PC[9..2]" (rect 448 544 489 556)(font "Arial" ))
-	(pt 504 560)
-	(pt 432 560)
-	(bus)
-)
-(connector
 	(text "BrTarget[31..0]" (rect 436 408 509 420)(font "Arial" ))
 	(pt 504 424)
 	(pt 432 424)
 	(bus)
-)
-(connector
-	(pt 464 48)
-	(pt 464 296)
-)
-(connector
-	(pt 464 296)
-	(pt 464 464)
-)
-(connector
-	(pt 464 512)
-	(pt 464 640)
 )
 (connector
 	(text "PCWrite" (rect 479 232 520 244)(font "Arial" ))
@@ -632,5 +538,98 @@ applicable agreement for further details.
 	(pt 264 424)
 	(pt 216 424)
 	(bus)
+)
+(connector
+	(text "PCWrite" (rect 219 162 260 174)(font "Arial" ))
+	(pt 216 176)
+	(pt 272 176)
+)
+(connector
+	(text "Jump" (rect 219 194 246 206)(font "Arial" ))
+	(pt 216 208)
+	(pt 272 208)
+)
+(connector
+	(text "Taken" (rect 219 226 248 238)(font "Arial" ))
+	(pt 216 240)
+	(pt 272 240)
+)
+(connector
+	(text "BrTarget[31..0]" (rect 219 258 292 270)(font "Arial" ))
+	(pt 216 272)
+	(pt 272 272)
+	(bus)
+)
+(connector
+	(text "IF_ID_PC4[31..0]" (rect 227 290 314 302)(font "Arial" ))
+	(pt 216 304)
+	(pt 272 304)
+	(bus)
+)
+(connector
+	(text "IF_ID_Instr[31..0]" (rect 219 314 307 326)(font "Arial" ))
+	(pt 216 336)
+	(pt 272 336)
+	(bus)
+)
+(connector
+	(text "<<__$DEF_ALIAS2136>>" (rect 299 98 422 110)(font "Arial" )(invisible))
+	(pt 464 112)
+	(pt 216 112)
+)
+(connector
+	(text "<<__$DEF_ALIAS2495>>" (rect 219 130 342 142)(font "Arial" )(invisible))
+	(pt 456 144)
+	(pt 216 144)
+)
+(connector
+	(pt 456 280)
+	(pt 456 144)
+)
+(connector
+	(pt 464 112)
+	(pt 464 296)
+)
+(connector
+	(pt 464 296)
+	(pt 464 464)
+)
+(connector
+	(text "PC[31..0]" (rect 771 314 818 326)(font "Arial" ))
+	(pt 824 328)
+	(pt 768 328)
+	(bus)
+)
+(connector
+	(text "PC4[31..0]" (rect 771 346 824 358)(font "Arial" ))
+	(pt 824 360)
+	(pt 768 360)
+	(bus)
+)
+(connector
+	(text "Instr[31..0]" (rect 771 378 825 390)(font "Arial" ))
+	(pt 824 392)
+	(pt 768 392)
+	(bus)
+)
+(connector
+	(pt 464 608)
+	(pt 504 608)
+)
+(connector
+	(text "Instr[31..0]" (rect 750 512 804 524)(font "Arial" ))
+	(pt 720 528)
+	(pt 776 528)
+	(bus)
+)
+(connector
+	(text "PC[9..2]" (rect 448 512 489 524)(font "Arial" ))
+	(pt 504 528)
+	(pt 432 528)
+	(bus)
+)
+(connector
+	(pt 464 512)
+	(pt 464 608)
 )
 (junction (pt 464 296))

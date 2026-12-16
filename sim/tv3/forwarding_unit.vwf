@@ -357,11 +357,16 @@ TRANSITION_LIST("EX_MEM_RegWrite")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 1 FOR 100.0;
+		LEVEL 0 FOR 900.0;
+=======
 		LEVEL 0 FOR 10.0;
 		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 10.0;
 		LEVEL 1 FOR 30.0;
 		LEVEL 0 FOR 940.0;
+>>>>>>> main
 	}
 }
 
@@ -379,11 +384,20 @@ TRANSITION_LIST("EX_MEM_WriteReg[3]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 900.0;
+=======
 		LEVEL 1 FOR 40.0;
 		LEVEL 0 FOR 10.0;
 		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 70.0;
 		LEVEL 1 FOR 870.0;
+>>>>>>> main
 	}
 }
 
@@ -392,7 +406,14 @@ TRANSITION_LIST("EX_MEM_WriteReg[2]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 940.0;
+=======
 		LEVEL 0 FOR 1000.0;
+>>>>>>> main
 	}
 }
 
@@ -401,9 +422,13 @@ TRANSITION_LIST("EX_MEM_WriteReg[1]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 0 FOR 1000.0;
+=======
 		LEVEL 0 FOR 50.0;
 		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 940.0;
+>>>>>>> main
 	}
 }
 
@@ -412,7 +437,14 @@ TRANSITION_LIST("EX_MEM_WriteReg[0]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 80.0;
+=======
 		LEVEL 0 FOR 140.0;
+>>>>>>> main
 		LEVEL 1 FOR 860.0;
 	}
 }
@@ -422,9 +454,13 @@ TRANSITION_LIST("ForwardA[1]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL X FOR 1000.0;
+=======
 		LEVEL X FOR 60.0;
 		LEVEL 0 FOR 70.0;
 		LEVEL X FOR 870.0;
+>>>>>>> main
 	}
 }
 
@@ -433,9 +469,13 @@ TRANSITION_LIST("ForwardA[0]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL X FOR 1000.0;
+=======
 		LEVEL X FOR 60.0;
 		LEVEL 0 FOR 70.0;
 		LEVEL X FOR 870.0;
+>>>>>>> main
 	}
 }
 
@@ -444,9 +484,13 @@ TRANSITION_LIST("ForwardB[1]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL X FOR 1000.0;
+=======
 		LEVEL X FOR 60.0;
 		LEVEL 0 FOR 70.0;
 		LEVEL X FOR 870.0;
+>>>>>>> main
 	}
 }
 
@@ -455,9 +499,13 @@ TRANSITION_LIST("ForwardB[0]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL X FOR 1000.0;
+=======
 		LEVEL X FOR 60.0;
 		LEVEL 0 FOR 70.0;
 		LEVEL X FOR 870.0;
+>>>>>>> main
 	}
 }
 
@@ -475,11 +523,17 @@ TRANSITION_LIST("ID_EX_Rs[3]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 1 FOR 80.0;
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 40.0;
+=======
 		LEVEL 1 FOR 40.0;
 		LEVEL 0 FOR 10.0;
 		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 70.0;
 		LEVEL 1 FOR 10.0;
+>>>>>>> main
 		LEVEL 0 FOR 860.0;
 	}
 }
@@ -525,11 +579,17 @@ TRANSITION_LIST("ID_EX_Rt[3]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 1 FOR 80.0;
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 40.0;
+=======
 		LEVEL 1 FOR 40.0;
 		LEVEL 0 FOR 10.0;
 		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 70.0;
 		LEVEL 1 FOR 10.0;
+>>>>>>> main
 		LEVEL 0 FOR 860.0;
 	}
 }
@@ -557,10 +617,17 @@ TRANSITION_LIST("ID_EX_Rt[0]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 1 FOR 60.0;
+		LEVEL 0 FOR 40.0;
+		LEVEL 1 FOR 20.0;
+		LEVEL 0 FOR 880.0;
+=======
 		LEVEL 1 FOR 30.0;
 		LEVEL 0 FOR 20.0;
 		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 940.0;
+>>>>>>> main
 	}
 }
 
@@ -569,9 +636,14 @@ TRANSITION_LIST("MEM_WB_RegWrite")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 1 FOR 120.0;
+		LEVEL 0 FOR 880.0;
+=======
 		LEVEL 0 FOR 20.0;
 		LEVEL 1 FOR 40.0;
 		LEVEL 0 FOR 940.0;
+>>>>>>> main
 	}
 }
 
@@ -589,11 +661,18 @@ TRANSITION_LIST("MEM_WB_WriteReg[3]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 0 FOR 40.0;
+		LEVEL 1 FOR 40.0;
+		LEVEL 0 FOR 20.0;
+		LEVEL 1 FOR 40.0;
+=======
 		LEVEL 1 FOR 40.0;
 		LEVEL 0 FOR 10.0;
 		LEVEL 1 FOR 10.0;
 		LEVEL 0 FOR 70.0;
 		LEVEL 1 FOR 10.0;
+>>>>>>> main
 		LEVEL 0 FOR 860.0;
 	}
 }
@@ -603,7 +682,12 @@ TRANSITION_LIST("MEM_WB_WriteReg[2]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 1 FOR 40.0;
+		LEVEL 0 FOR 960.0;
+=======
 		LEVEL 0 FOR 1000.0;
+>>>>>>> main
 	}
 }
 
@@ -612,7 +696,12 @@ TRANSITION_LIST("MEM_WB_WriteReg[1]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 1 FOR 40.0;
+		LEVEL 0 FOR 960.0;
+=======
 		LEVEL 0 FOR 1000.0;
+>>>>>>> main
 	}
 }
 
@@ -621,9 +710,14 @@ TRANSITION_LIST("MEM_WB_WriteReg[0]")
 	NODE
 	{
 		REPEAT = 1;
+<<<<<<< HEAD
+		LEVEL 0 FOR 40.0;
+		LEVEL 1 FOR 20.0;
+=======
 		LEVEL 1 FOR 30.0;
 		LEVEL 0 FOR 20.0;
 		LEVEL 1 FOR 10.0;
+>>>>>>> main
 		LEVEL 0 FOR 940.0;
 	}
 }
@@ -639,12 +733,30 @@ DISPLAY_LINE
 
 DISPLAY_LINE
 {
+<<<<<<< HEAD
+	CHANNEL = "MEM_WB_RegWrite";
+	EXPAND_STATUS = COLLAPSED;
+	RADIX = Binary;
+	TREE_INDEX = 1;
+	TREE_LEVEL = 0;
+}
+
+DISPLAY_LINE
+{
+	CHANNEL = "EX_MEM_WriteReg";
+	EXPAND_STATUS = COLLAPSED;
+	RADIX = Unsigned;
+	TREE_INDEX = 2;
+	TREE_LEVEL = 0;
+	CHILDREN = 3, 4, 5, 6, 7;
+=======
 	CHANNEL = "EX_MEM_WriteReg";
 	EXPAND_STATUS = COLLAPSED;
 	RADIX = Unsigned;
 	TREE_INDEX = 1;
 	TREE_LEVEL = 0;
 	CHILDREN = 2, 3, 4, 5, 6;
+>>>>>>> main
 }
 
 DISPLAY_LINE
@@ -652,9 +764,15 @@ DISPLAY_LINE
 	CHANNEL = "EX_MEM_WriteReg[4]";
 	EXPAND_STATUS = COLLAPSED;
 	RADIX = Unsigned;
+<<<<<<< HEAD
+	TREE_INDEX = 3;
+	TREE_LEVEL = 1;
+	PARENT = 2;
+=======
 	TREE_INDEX = 2;
 	TREE_LEVEL = 1;
 	PARENT = 1;
+>>>>>>> main
 }
 
 DISPLAY_LINE
@@ -662,9 +780,15 @@ DISPLAY_LINE
 	CHANNEL = "EX_MEM_WriteReg[3]";
 	EXPAND_STATUS = COLLAPSED;
 	RADIX = Unsigned;
+<<<<<<< HEAD
+	TREE_INDEX = 4;
+	TREE_LEVEL = 1;
+	PARENT = 2;
+=======
 	TREE_INDEX = 3;
 	TREE_LEVEL = 1;
 	PARENT = 1;
+>>>>>>> main
 }
 
 DISPLAY_LINE
@@ -672,9 +796,15 @@ DISPLAY_LINE
 	CHANNEL = "EX_MEM_WriteReg[2]";
 	EXPAND_STATUS = COLLAPSED;
 	RADIX = Unsigned;
+<<<<<<< HEAD
+	TREE_INDEX = 5;
+	TREE_LEVEL = 1;
+	PARENT = 2;
+=======
 	TREE_INDEX = 4;
 	TREE_LEVEL = 1;
 	PARENT = 1;
+>>>>>>> main
 }
 
 DISPLAY_LINE
@@ -682,9 +812,15 @@ DISPLAY_LINE
 	CHANNEL = "EX_MEM_WriteReg[1]";
 	EXPAND_STATUS = COLLAPSED;
 	RADIX = Unsigned;
+<<<<<<< HEAD
+	TREE_INDEX = 6;
+	TREE_LEVEL = 1;
+	PARENT = 2;
+=======
 	TREE_INDEX = 5;
 	TREE_LEVEL = 1;
 	PARENT = 1;
+>>>>>>> main
 }
 
 DISPLAY_LINE
@@ -692,6 +828,11 @@ DISPLAY_LINE
 	CHANNEL = "EX_MEM_WriteReg[0]";
 	EXPAND_STATUS = COLLAPSED;
 	RADIX = Unsigned;
+<<<<<<< HEAD
+	TREE_INDEX = 7;
+	TREE_LEVEL = 1;
+	PARENT = 2;
+=======
 	TREE_INDEX = 6;
 	TREE_LEVEL = 1;
 	PARENT = 1;
@@ -704,6 +845,7 @@ DISPLAY_LINE
 	RADIX = Binary;
 	TREE_INDEX = 7;
 	TREE_LEVEL = 0;
+>>>>>>> main
 }
 
 DISPLAY_LINE
@@ -888,7 +1030,11 @@ DISPLAY_LINE
 
 DISPLAY_LINE
 {
+<<<<<<< HEAD
+	CHANNEL = "ForwardB";
+=======
 	CHANNEL = "ForwardA";
+>>>>>>> main
 	EXPAND_STATUS = COLLAPSED;
 	RADIX = Binary;
 	TREE_INDEX = 26;
@@ -898,7 +1044,11 @@ DISPLAY_LINE
 
 DISPLAY_LINE
 {
+<<<<<<< HEAD
+	CHANNEL = "ForwardB[1]";
+=======
 	CHANNEL = "ForwardA[1]";
+>>>>>>> main
 	EXPAND_STATUS = COLLAPSED;
 	RADIX = Binary;
 	TREE_INDEX = 27;
@@ -908,7 +1058,11 @@ DISPLAY_LINE
 
 DISPLAY_LINE
 {
+<<<<<<< HEAD
+	CHANNEL = "ForwardB[0]";
+=======
 	CHANNEL = "ForwardA[0]";
+>>>>>>> main
 	EXPAND_STATUS = COLLAPSED;
 	RADIX = Binary;
 	TREE_INDEX = 28;
@@ -918,7 +1072,11 @@ DISPLAY_LINE
 
 DISPLAY_LINE
 {
+<<<<<<< HEAD
+	CHANNEL = "ForwardA";
+=======
 	CHANNEL = "ForwardB";
+>>>>>>> main
 	EXPAND_STATUS = COLLAPSED;
 	RADIX = Binary;
 	TREE_INDEX = 29;
@@ -928,7 +1086,11 @@ DISPLAY_LINE
 
 DISPLAY_LINE
 {
+<<<<<<< HEAD
+	CHANNEL = "ForwardA[1]";
+=======
 	CHANNEL = "ForwardB[1]";
+>>>>>>> main
 	EXPAND_STATUS = COLLAPSED;
 	RADIX = Binary;
 	TREE_INDEX = 30;
@@ -938,7 +1100,11 @@ DISPLAY_LINE
 
 DISPLAY_LINE
 {
+<<<<<<< HEAD
+	CHANNEL = "ForwardA[0]";
+=======
 	CHANNEL = "ForwardB[0]";
+>>>>>>> main
 	EXPAND_STATUS = COLLAPSED;
 	RADIX = Binary;
 	TREE_INDEX = 31;
