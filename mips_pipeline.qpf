@@ -18,14 +18,14 @@
 #
 # Quartus II 64-Bit
 # Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
-# Date created = 11:19:11  December 15, 2026
+# Date created = 22:22:21  December 16, 2026
 #
 # -------------------------------------------------------------------------- #
 
 QUARTUS_VERSION = "13.0"
-DATE = "11:19:11  December 15, 2026"
+DATE = "22:22:21  December 16, 2026"
 
 # Revisions
 
-PROJECT_REVISION = "de2_top"
 PROJECT_REVISION = "mips_pipeline"
+PROJECT_REVISION = "de2_top"
