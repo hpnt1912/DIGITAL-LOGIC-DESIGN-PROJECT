@@ -1,0 +1,26 @@
+-- Chuong trinh kiem thu: test8_loop (vong lap: bne nhay lui 2 lan, beq nhay toi, j nhay lui)
+-- Dung cho ROM: 1-PORT 32 bit x 256 tu
+WIDTH=32;
+DEPTH=256;
+
+ADDRESS_RADIX=HEX;
+DATA_RADIX=HEX;
+
+CONTENT BEGIN
+	00  :   20010000;   -- addi $1, $0, 0         -- $1 = i = 0
+	01  :   20020003;   -- addi $2, $0, 3         -- $2 = 3 (so vong)
+	02  :   20030000;   -- addi $3, $0, 0         -- $3 = tong = 0
+	03  :   20210001;   -- addi $1, $1, 1         -- i = i + 1
+	04  :   00611820;   -- add $3, $3, $1         -- tong = tong + i
+	05  :   1422FFFD;   -- bne $1, $2, loop       -- i != 3 -> nhay LUI ve loop (0x0C)
+	06  :   20050004;   -- addi $5, $0, 4         -- $5 = bo dem = 4
+	07  :   10A00004;   -- beq $5, $0, done       -- $5 = 0 -> nhay TOI done (0x30)
+	08  :   20A5FFFF;   -- addi $5, $5, -1        -- $5 = $5 - 1
+	09  :   20C60002;   -- addi $6, $6, 2         -- $6 = $6 + 2
+	0A  :   08000007;   -- j down                 -- nhay LUI ve down (0x1C)
+	0B  :   20070063;   -- addi $7, $0, 99        -- bay: luon bi xoa
+	0C  :   00662020;   -- add $4, $3, $6         -- $4 = 6 + 8 = 14
+	0D  :   20070007;   -- addi $7, $0, 7         -- $7 = 7: chay dung toi cuoi
+	0E  :   1000FFFF;   -- beq $0, $0, halt       -- dung tai cho
+	[0F..FF]  :   00000000;
+END;
